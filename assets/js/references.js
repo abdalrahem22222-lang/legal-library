@@ -1,118 +1,85 @@
-/* قسم مراجع المحامين — بيانات المراجع بس، من غير نشر نصوص محمية */
+/* مصادر رسمية للرجوع إليها — روابط الجهات المنشورة، دون نشر نصوص محمية */
 window.REF_GROUPS = [
   {
-    id: 'commentaries',
-    title: 'شروح ومراجع كبرى',
-    sub: 'المراجع اللي بترجع لها لما تحتاج تحلل مادة أو تبني دفاع.',
+    id: 'legislation',
+    title: 'مصادر التشريع الرسمية',
+    sub: 'الرجوع إلى النص المنشور رسميًا قبل الاستشهاد بأي مادة أو تعديل.',
     items: [
       {
-        title: 'الوسيط في شرح القانون المدني',
-        author: 'عبد الرازق أحمد السنهوري',
-        edition: 'بيانات الطبعة محتاجة تأكيد',
-        use: 'المرجع الأساسي في المدني: نظرية الالتزام، والعقود المسماة، والحقوق العينية. بيفيدك في تفسير المادة وأصلها الفقهي.',
-        rights: 'حقوق محفوظة للمؤلف ودار النشر — مش منشور على الموقع',
-        verify: true
-      },
-      {
-        title: 'شرح قانون العقوبات',
-        author: 'محمود نجيب حسني',
-        edition: 'بيانات الطبعة محتاجة تأكيد',
-        use: 'القسم العام والعقوبات الخاصة، وأركان الجريمة والمسؤولية الجنائية.',
-        rights: 'حقوق محفوظة — متاح في المكتبات',
-        verify: true
-      },
-      {
-        title: 'التعليق على نصوص قانون المرافعات',
-        author: 'أحمد أبو الوفا',
-        edition: 'بيانات الطبعة محتاجة تأكيد',
-        use: 'شرح مواد المرافعات مادة مادة، وبيفيد في الإجراءات والمواعيد والاختصاص.',
-        rights: 'حقوق محفوظة — متاح في المكتبات',
-        verify: true
+        title: 'البوابة القانونية للتشريعات المصرية',
+        org: 'مجلس الوزراء — مركز المعلومات ودعم اتخاذ القرار',
+        what: 'بوابة رسمية تنشر التشريعات المصرية ويمكن البحث فيها بالرقم والسنة؛ تُستخدم لمعرفة آخر نص منشور وللتحقق من رقم القانون وتاريخه.',
+        link: 'https://elpai.idsc.gov.eg/',
+        linkLabel: 'البوابة ←'
       }
     ]
   },
   {
-    id: 'manuals',
-    title: 'أدلة عملية',
-    sub: 'كتب بتشرح الشغل اليومي: صياغة، إجراءات، ومرافعة.',
+    id: 'judiciary',
+    title: 'القضاء والمبادئ',
+    sub: 'أحكام ومبادئ المحاكم، والوصول إلى النص الكامل يحتاج اشتراكًا في بعضها.',
     items: [
       {
-        title: 'دليل صياغة العقود والمذكرات',
-        author: 'محتاج تحديد مرجع معتمد',
-        edition: '—',
-        use: 'قوالب الصياغة وشروط العقد وبنية المذكرة. مكانه هنا كمرجع عملي، ومش بديل عن صيغ القسم.',
-        rights: 'لسه محتاج مرجع مصرح',
-        verify: true
-      },
-      {
-        title: 'دليل إجراءات التقاضي على درجات',
-        author: 'محتاج تحديد مرجع معتمد',
-        edition: '—',
-        use: 'خطوات الدعوى من أول الإنذار لحد التنفيذ، ومواعيد كل مرحلة.',
-        rights: 'لسه محتاج مرجع مصرح',
-        verify: true
+        title: 'محكمة النقض المصرية — المبادئ والأحكام',
+        org: 'محكمة النقض',
+        what: 'الموقع الرسمي للمحكمة، وفيه البحث في مبادئ وأحكام النقض المدنية والجنائية. الوصول إلى النصوص الكاملة يحتاج اشتراكًا سنويًا يُستعلم عن قيمته وإجراءاته من مكتب الخدمات القضائية بدار القضاء العالي.',
+        link: 'https://cc.gov.eg/',
+        linkLabel: 'موقع المحكمة ←'
       }
     ]
   },
   {
-    id: 'citation',
-    title: 'أدوات التوثيق والاستشهاد',
-    sub: 'مصادر رسمية ترجع لها عشان تستشهد بنص أو حكم.',
+    id: 'fatwa',
+    title: 'الفتوى الشرعية',
+    sub: 'للرجوع في المسائل التي تُبنى على الحكم الشرعي.',
     items: [
       {
-        title: 'الجريدة الرسمية والوقائع المصرية',
-        author: 'مصدر رسمي',
-        edition: 'النشر الرسمي للقوانين',
-        use: 'الاستشهاد بنص القانون لازم يرجع لرقم العدد وتاريخ النشر في الجريدة الرسمية.',
-        rights: 'مصدر رسمي عام',
-        link: '',
-        verify: false
-      },
+        title: 'دار الإفتاء المصرية',
+        org: 'دار الإفتاء المصرية',
+        what: 'الموقع الرسمي للدار، وفيه الفتاوى والأبحاث الشرعية. يُستأنس به في المسائل الشرعية، ولا يُغني عن النص القانوني في المسائل التي يحكمها قانون.',
+        link: 'https://www.dar-alifta.org/',
+        linkLabel: 'الموقع ←'
+      }
+    ]
+  },
+  {
+    id: 'digital',
+    title: 'مكتبات رقمية للتحقق',
+    sub: 'مصادر غير رسمية تُستأنس بها في تتبع النصوص القديمة، ويُرجع إلى الأصل الرسمي عند الاستشهاد.',
+    items: [
       {
-        title: 'مركز معلومات محكمة النقض',
-        author: 'مصدر رسمي',
-        edition: 'أحكام ومبادئ',
-        use: 'الاستشهاد بالمبادئ وأرقام الطعون، ومراجعة آخر نص منشور للقانون.',
-        rights: 'مصدر رسمي عام',
-        link: 'https://alhasswalawfirm.com/law-library/law-131-1948',
-        verify: false
-      },
-      {
-        title: 'نسخة القانون من مصلحة الضرائب المصرية',
-        author: 'مصدر رسمي',
-        edition: 'نص القانون المدني الأصلي ١٩٤٨',
-        use: 'مقارنة النص الأصلي بأي تعديل لاحق قبل الاستشهاد.',
-        rights: 'مصدر رسمي عام',
-        link: 'https://www.eta.gov.eg/sites/default/files/2024-10/law-131-1948.pdf',
-        verify: false
+        title: 'منشورات قانونية',
+        org: 'مكتبة رقمية غير رسمية',
+        what: 'تضم صورًا للجريدة الرسمية ونسخًا لقوانين قديمة يصعب الوصول إلى أصلها. تُستخدم للتحقق من نص أو تاريخ، ولا تُعد بديلًا عن الجريدة الرسمية.',
+        link: 'https://manshurat.org/',
+        linkLabel: 'المكتبة ←'
       }
     ]
   }
 ];
 
 (function () {
+  if (typeof document === 'undefined') return;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var host = document.getElementById('ref-groups');
-  if (!host) return;
-  host.innerHTML = window.REF_GROUPS.map(function (g) {
-    return '<section class="ref-group" id="' + g.id + '">' +
-      '<div class="ref-group__head"><h2>' + esc(g.title) + '</h2><p>' + esc(g.sub) + '</p></div>' +
-      '<div class="ref-cards">' + g.items.map(function (it) {
-        return '<article class="ref-card">' +
-          '<div class="ref-card__top">' +
-            (it.verify ? '<span class="chip chip--demo">بيانات محتاجة تأكيد</span>' : '<span class="chip chip--ok">مصدر رسمي</span>') +
-          '</div>' +
-          '<h3>' + esc(it.title) + '</h3>' +
-          '<dl class="ref-card__meta">' +
-            '<div><dt>المؤلف</dt><dd>' + esc(it.author) + '</dd></div>' +
-            '<div><dt>الطبعة</dt><dd>' + esc(it.edition) + '</dd></div>' +
-          '</dl>' +
-          '<p class="ref-card__use"><b>بيفيدك في إيه:</b> ' + esc(it.use) + '</p>' +
-          '<div class="ref-card__foot">' +
-            '<span>' + esc(it.rights) + '</span>' +
-            (it.link ? '<a class="btn btn--ghost btn--sm" href="' + esc(it.link) + '" target="_blank" rel="noopener">الرابط ←</a>' : '') +
-          '</div>' +
-        '</article>';
-      }).join('') + '</div></section>';
-  }).join('');
+  function render() {
+    var host = document.getElementById('ref-groups');
+    if (!host) return;
+    host.innerHTML = (window.REF_GROUPS || []).map(function (g) {
+      return '<section class="ref-group" id="' + g.id + '">' +
+        '<div class="ref-group__head"><h2>' + esc(g.title) + '</h2><p>' + esc(g.sub) + '</p></div>' +
+        '<div class="ref-cards">' + g.items.map(function (it) {
+          return '<article class="ref-card">' +
+            '<div class="ref-card__top"><span class="chip chip--ok">مصدر رسمي</span></div>' +
+            '<h3>' + esc(it.title) + '</h3>' +
+            '<dl class="ref-card__meta"><div><dt>الجهة</dt><dd>' + esc(it.org) + '</dd></div></dl>' +
+            '<p class="ref-card__use"><b>ما يتيحه:</b> ' + esc(it.what) + '</p>' +
+            '<div class="ref-card__foot">' +
+              '<a class="btn btn--ghost btn--sm" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.linkLabel || 'الرابط ←') + '</a>' +
+            '</div>' +
+          '</article>';
+        }).join('') + '</div></section>';
+    }).join('');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+  else render();
 })();

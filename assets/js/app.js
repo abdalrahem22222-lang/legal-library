@@ -339,7 +339,8 @@
     { name: 'مراجع المحامين', href: 'references.html' },
     { name: 'المبادئ', href: 'principles.html' },
     { name: 'الخدمات والمصادر', href: 'services.html' },
-    { name: 'الصكوك الدولية', href: 'international.html' }
+    { name: 'الصكوك الدولية', href: 'international.html' },
+    { name: 'الحاسبات القانونية', href: 'calculators.html' }
   ];
   var MENU_LAWS = [
     { name: 'الدستور', href: 'document.html?id=constitution-2014' },

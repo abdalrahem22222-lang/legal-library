@@ -1154,6 +1154,29 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .intro-card .owner-name{color:var(--ink);font-weight:700;margin:0 0 7px;line-height:1.9}
 .intro-card h2{font-family:var(--font-display);font-size:14px;margin:0 0 8px;color:var(--ink)}
 
+/* ---------- شروح القوانين ---------- */
+.sum-grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:700px){.sum-grid{grid-template-columns:1fr 1fr}}
+.sum-law{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px 15px;text-decoration:none;color:inherit}
+.sum-law h3{font-family:var(--font-display);font-size:15.5px;margin:8px 0 4px;color:var(--ink);line-height:1.7}
+.sum-law p{margin:0;font-size:12.5px;color:var(--ink-3)}
+.sum-law__top{display:flex;gap:6px;flex-wrap:wrap}
+.sum-head h2{font-family:var(--font-display);font-size:19px;margin:0 0 6px;color:var(--ink);line-height:1.6}
+.sum-head p{margin:0 0 12px;font-size:13px;color:var(--ink-3)}
+.sum-head a{color:var(--brand)}
+.sum-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sum-tools select,.sum-tools input{font:inherit;font-size:13.5px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+.sum-tools select{flex:1 1 100%}
+.sum-tools input{flex:1 1 100%}
+.sum-count{margin:0 0 10px;font-size:12.5px;color:var(--ink-3)}
+.sum-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:9px}
+.sum-item__head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sum-item__n{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--brand)}
+.sum-item p{margin:0;font-size:14px;line-height:1.95;color:var(--ink-2)}
+.sum-item .xref{font-size:12px;color:var(--ink-3);text-decoration:none;white-space:nowrap}
+.xrefs--topic{flex-wrap:wrap}
+.xrefs__note{font-size:11.5px;color:var(--ink-3);margin-inline-start:4px}
+
 /* ---- نسخة أوفلاين ---- */
 .offline-bar{position:sticky;top:0;z-index:50;background:#0d4a41;color:#f6f1e3;padding:9px 0}
 .offline-bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}

@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=214d2a928e">
+<link rel="stylesheet" href="assets/css/style.css?v=c06e4ac717">
 </head>
 <body data-page="calculators">
 
@@ -119,10 +119,24 @@
       <a class="xref" href="document.html?id=civil-procedure#a227">المادة ٢٢٧ من قانون المرافعات ←</a>
     </div>
 
-    <h2 class="about-h2" style="margin-top:26px">نهاية الخدمة والتعويضات العمالية</h2>
+    <h2 class="about-h2" style="margin-top:26px">مكافأة نهاية الخدمة</h2>
+    <p class="doc-sub">على المادة ١٢٦ من قانون العمل ١٢/٢٠٠٣ والمادة ١٧٢ من قانون العمل ١٤/٢٠٢٥، ونصّهما في هذا الشأن واحد.</p>
     <div class="sum-law">
-      <p>هذه الحاسبة تحتاج قراءة المواد المنظمة لمكافأة نهاية الخدمة في القانون ١٢/٢٠٠٣ والقانون ١٤/٢٠٢٥، وتوزيع المدة بين القانونين. ولم تُنشر بعد، ولم تُوضع لها معادلة من غير نص يسندها.</p>
+      <label for="eos-wage" style="font-size:13px;color:var(--ink-3)">آخر أجر شهري</label>
+      <input id="eos-wage" type="number" min="0" step="100" placeholder="مثال: 8000" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+      <label for="eos-years" style="font-size:13px;color:var(--ink-3)">عدد سنوات الخدمة التي تُحسب عنها المكافأة</label>
+      <input id="eos-years" type="number" min="0" step="0.5" placeholder="مثال: 7" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-3);margin:4px 0 10px">
+        <input id="eos-insured" type="checkbox" style="margin-top:3px">
+        <span>له حقوق عن هذه المدة وفق تأمين الشيخوخة والعجز والوفاة</span>
+      </label>
+      <div id="eos-out" class="doc-sub" style="font-size:14px;color:var(--ink)">أدخل الأجر والسنوات لعرض المكافأة.</div>
+      <div id="eos-steps" class="cat-note" style="margin-top:8px"></div>
+      <p class="cat-note" style="margin-top:8px">المادة ١٢٦ (٢٠٠٣) والمادة ١٧٢ (٢٠٢٥): «يستحق العامل عن مدة عمله بعد سن الستين مكافأة بواقع أجر نصف شهر عن كل سنة من السنوات الخمس الأولى، وأجر شهر عن كل سنة من السنوات التالية لها، وذلك إذا لم تكن له حقوق عن هذه المدة وفقًا لأحكام تأمين الشيخوخة والعجز والوفاة». وتُحسب على أساس آخر أجر.</p>
+      <p class="cat-note">القانون ١٤/٢٠٢٥ ساري من ١ سبتمبر ٢٠٢٥، والقانون ١٢/٢٠٠٣ كان ساريًا قبله. والنصان في هذه المكافأة متطابقان، فالمكافأة تُحسب على مجموع المدة بذات القاعدة، ويُذكر القانونان لأن كل مدة تُنسب إلى القانون الساري فيها.</p>
+      <p class="cat-note">الحاسبة لا تشمل غير هذه المكافأة: لا تعويض الفصل، ولا بدل الإجازة، ولا المكافأة الاتفاقية الأفضل، ولا أحكام قانون التأمينات. وإن كانت للعامل حقوق تأمينية عن المدة فلا مكافأة عنها بمقتضى المادتين، وهو ما يعرضه المربع أعلاه.</p>
       <a class="xref" href="document.html?id=labor-law-2025#a172">المادة ١٧٢ من قانون العمل ٢٠٢٥ ←</a>
+      <a class="xref" href="document.html?id=labor-law#a126">المادة ١٢٦ من قانون العمل ٢٠٠٣ ←</a>
     </div>
   </div>
 </main>
@@ -175,9 +189,9 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=214d2a928e"></script>
-<script src="assets/js/app.js?v=214d2a928e"></script>
-<script src="assets/js/pwa.js?v=214d2a928e" defer></script>
+<script src="assets/js/library.js?v=c06e4ac717"></script>
+<script src="assets/js/app.js?v=c06e4ac717"></script>
+<script src="assets/js/pwa.js?v=c06e4ac717" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -220,6 +234,32 @@
     }
     if (d) d.addEventListener('change', deadline);
     if (k) k.addEventListener('change', deadline);
+
+    var w = document.getElementById('eos-wage');
+    var y = document.getElementById('eos-years');
+    var ins = document.getElementById('eos-insured');
+    var eo = document.getElementById('eos-out');
+    var es = document.getElementById('eos-steps');
+    function eos() {
+      if (!eo) return;
+      var wage = parseFloat((w && w.value) || '0');
+      var years = parseFloat((y && y.value) || '0');
+      if (!wage || !years) { eo.textContent = 'أدخل الأجر والسنوات لعرض المكافأة.'; es.textContent = ''; return; }
+      if (ins && ins.checked) {
+        eo.innerHTML = 'لا مكافأة عن هذه المدة بمقتضى المادتين، لأن للعامل حقوقًا تأمينية عنها.';
+        es.textContent = '';
+        return;
+      }
+      var first = Math.min(years, 5);
+      var rest = Math.max(years - 5, 0);
+      var total = first * (wage / 2) + rest * wage;
+      eo.innerHTML = 'المكافأة التقديرية: <b>' + money(total) + ' جنيه</b>';
+      es.innerHTML = '<div>الخمس سنوات الأولى: ' + money(first) + ' × نصف شهر = ' + money(first * wage / 2) + ' جنيه</div>' +
+        (rest > 0 ? '<div>ما بعد الخمس: ' + money(rest) + ' × شهر = ' + money(rest * wage) + ' جنيه</div>' : '');
+    }
+    if (w) w.addEventListener('input', eos);
+    if (y) y.addEventListener('input', eos);
+    if (ins) ins.addEventListener('change', eos);
   })();
   </script>
 </body>

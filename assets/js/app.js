@@ -621,7 +621,7 @@
       html += '<div class="summary">' +
         '<div class="summary__head">' +
           '<span class="summary__title">ملخص للطلبة</span>' +
-          (full ? '<span class="chip">ملخص تحريري — مش نص القانون</span>' : '<span class="chip chip--demo">نموذج</span>') +
+          (full ? '<span class="chip">ملخص تحريري — ليس نص القانون</span>' : '<span class="chip chip--demo">نموذج</span>') +
         '</div>' +
         '<ul class="summary__list">' + points.map(function (p) {
           return '<li>' + escapeHtml(p) + '</li>';
@@ -643,7 +643,7 @@
           return '<li><b>' + escapeHtml(it.y) + '</b><span>' + escapeHtml(it.note) + '</span></li>';
         }).join('') + '</ol>' +
         '<div class="amend__foot">' + ((L.docSources || {})[d.id]
-          ? 'السجل ده مبني على اللي بتذكره النسخة المنشورة. التعديلات التفصيلية وأرقام القوانين المعدِّلة تُراجع من الجريدة الرسمية.'
+          ? 'هذا السجل مبني على ما تذكره النسخة المنشورة. أما التعديلات التفصيلية وأرقام القوانين المعدِّلة فتُراجع من الجريدة الرسمية.'
           : 'سجل التعديلات هنا نموذجي للتوضيح فقط. التواريخ وأرقام القوانين الحقيقية تُراجع من الجريدة الرسمية عند الإطلاق.') + '</div>' +
       '</div>';
     }
@@ -682,7 +682,7 @@
             return '<li><a href="' + so.url + '" target="_blank" rel="noopener">' + escapeHtml(so.name) + '</a></li>';
           }).join('') +
         '</ol>' +
-        ((mm.gaps || []).length ? '<p class="srcbox__gaps"><b>مواد مش موجودة في المصدر:</b> ' + mm.gaps.map(escapeHtml).join(' · ') + '</p>' : '') +
+        ((mm.gaps || []).length ? '<p class="srcbox__gaps"><b>مواد غير موجودة في المصدر:</b> ' + mm.gaps.map(escapeHtml).join(' · ') + '</p>' : '') +
         '<p class="srcbox__method">' + escapeHtml(mm.method) + '</p>' +
       '</div>';
     } else if (srcInfo) {
@@ -690,7 +690,7 @@
         '<div class="srcbox__head">' +
           '<span class="srcbox__title">' + escapeHtml(srcInfo.title) + '</span>' +
           '<span class="status-pill status-pill--ok">موثّق</span>' +
-          '<span class="chip chip--demo">المواد ' + toArabicDigits(srcInfo.verifiedCount + 1) + '–' + toArabicDigits(srcInfo.totalCount) + ' لسه نماذج</span>' +
+          '<span class="chip chip--demo">المواد ' + toArabicDigits(srcInfo.verifiedCount + 1) + '–' + toArabicDigits(srcInfo.totalCount) + ' منها نماذج</span>' +
         '</div>' +
         '<dl class="srcbox__meta">' +
           '<div><dt>النسخة</dt><dd>' + escapeHtml(srcInfo.version) + '</dd></div>' +
@@ -783,7 +783,7 @@
             '</div>' +
             (a.text && a.text.length
               ? a.text.map(function (t) { return '<p>' + escapeHtml(t) + '</p>'; }).join('')
-              : '<p class="rep-missing">النص الأصلي للمادة دي مش متاح من مصدر موثّق لحد الآن، فما بنكتبهوش. الإلغاء نفسه مثبت في المصدر.</p>') +
+              : '<p class="rep-missing">النص الأصلي لهذه المادة غير متاح من مصدر موثّق، فلا يُكتب. والإلغاء نفسه مثبت في المصدر.</p>') +
             (a._showNote ? '<div class="article__repealnote"><b>سبب الإلغاء:</b> ' + escapeHtml(cleanRepealNote(a.note)) + '</div>' : '') +
           '</article>';
         }).join('') +
@@ -997,8 +997,8 @@
               : (h.art.verified ? '<span class="chip chip--ok">' + levelLabel(h.doc, h.art.level) + '</span>' : '<span class="chip chip--demo">نموذج</span>')) +
           '</div>' +
           '<h2>' + escapeHtml(h.doc.title) + '</h2>' +
-          '<p class="result__snippet">' + (body ? escapeHtml(body) : '<i>النص الأصلي للمادة دي مش متاح من مصدر موثّق، بس الإلغاء مثبت.</i>') + '</p>' +
-          '<div class="result__foot"><span>' + (isRep ? 'مادة ملغاة — مش جزء من القانون الساري' : 'الشرح: ' + escapeHtml(explainLabel(h.doc))) + '</span><span class="go">افتح المادة ←</span></div>' +
+          '<p class="result__snippet">' + (body ? escapeHtml(body) : '<i>النص الأصلي لهذه المادة غير متاح من مصدر موثّق، لكن الإلغاء مثبت.</i>') + '</p>' +
+          '<div class="result__foot"><span>' + (isRep ? 'مادة ملغاة — ليست جزءًا من القانون الساري' : 'الشرح: ' + escapeHtml(explainLabel(h.doc))) + '</span><span class="go">افتح المادة ←</span></div>' +
         '</a>';
       }).join('');
       return;
@@ -1271,7 +1271,7 @@
           '<button class="btn btn--ghost btn--sm" data-form-copy="' + f.id + '">' + icon('link') + ' نسخ النص</button>' +
           '<button class="btn btn--ghost btn--sm" data-form-print="' + f.id + '">' + icon('print') + ' طباعة</button>' +
           '<button class="btn btn--ghost btn--sm" data-form-reset="' + f.id + '">' + icon('refresh') + ' تفريغ</button>' +
-          '<span class="form-tools__hint">المستطيلات دي قابلة للتعديل — اكتب مكان النقط</span>' +
+          '<span class="form-tools__hint">المستطيلات قابلة للتعديل — اكتب مكان النقط</span>' +
         '</div>' +
         '<div class="form-doc" id="doc-' + f.id + '" contenteditable="true" spellcheck="false" dir="rtl">' +
           (f.lines || []).map(function (l) { return '<p>' + escapeHtml(l) + '</p>'; }).join('') +
@@ -1290,7 +1290,7 @@
         var el = document.getElementById('doc-' + cp.getAttribute('data-form-copy'));
         var txt = el.innerText.replace(/\u00a0/g, ' ');
         if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast('تم نسخ نص الصيغة'); });
-        else toast('النسخ مش متاح في المتصفح ده');
+        else toast('النسخ غير متاح في هذا المتصفح');
       }
       if (pr) {
         var box = document.getElementById('doc-' + pr.getAttribute('data-form-print'));

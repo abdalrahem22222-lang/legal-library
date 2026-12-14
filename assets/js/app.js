@@ -1527,7 +1527,34 @@
         }).join('') + '</div>';
     }).join('') +
     renderCourts(D) +
-    renderNotary(D);
+    renderNotary(D) +
+    renderNotary2021(D);
+  }
+
+  function renderNotary2021(D) {
+    var N = D.notary2021;
+    if (!N || !(N.items || []).length) return '';
+    var groups = {};
+    (N.items || []).forEach(function (o) { (groups[o.gov] = groups[o.gov] || []).push(o); });
+    var govs = Object.keys(groups);
+    return '<h2 class="about-h2" style="margin-top:30px">' + escapeHtml(N.title) + '</h2>' +
+      '<p class="doc-sub">' + escapeHtml(N.intro || '') + '</p>' +
+      '<p class="cat-note" style="margin-bottom:12px">' +
+        toArabicDigits(N.total) + ' مقراً في ' + toArabicDigits(govs.length) + ' محافظات، منقولة من الكتيب كما هي. ' +
+        '<a href="' + escapeHtml(N.sourceUrl) + '" target="_blank" rel="noopener">' + escapeHtml(N.source) + ' ←</a>' +
+      '</p>' +
+      govs.map(function (g) {
+        return '<details class="card" style="margin-bottom:10px">' +
+          '<summary style="cursor:pointer;font-weight:700;font-size:16px">' + escapeHtml(g) +
+            ' <span class="chip chip--ghost">' + toArabicDigits(groups[g].length) + ' مقر</span>' +
+            ' <span class="chip chip--ghost">٢٠٢١</span></summary>' +
+          '<div style="margin-top:10px">' + groups[g].map(function (o) {
+            return '<article style="border-top:1px solid var(--line);padding:10px 0">' +
+              '<h3 style="margin:0 0 4px;font-size:15.5px">' + escapeHtml(o.name) + '</h3>' +
+              (o.address ? '<p class="cat-note" style="margin:0">' + escapeHtml(o.address) + '</p>' : '') +
+              '</article>';
+          }).join('') + '</div></details>';
+      }).join('');
   }
 
   function renderNotary(D) {

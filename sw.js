@@ -1,5 +1,5 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-0c7910a167';
+const CACHE = 'legal-library-2a8120cc38';
 const ASSETS = [
   "./manifest.webmanifest",
   "./about.html",
@@ -27,6 +27,7 @@ const ASSETS = [
   "./document.html",
   "./forms.html",
   "./index.html",
+  "./laws.html",
   "./manifest.webmanifest",
   "./memos.html",
   "./principles.html",
@@ -68,10 +69,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => {
+    fetch(req).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
       return res;
-    }).catch(() => hit))
+    }).catch(() => caches.match(req, { ignoreSearch: true }))
   );
 });

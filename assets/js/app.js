@@ -325,6 +325,7 @@
 
   /* ---------- قائمة جانبية على كل الصفحات ---------- */
   var MENU_SECTIONS = [
+    { name: 'كل القوانين', href: 'laws.html' },
     { name: 'الدستور', href: 'search.html?cat=constitution' },
     { name: 'القوانين واللوائح', href: 'search.html?cat=laws' },
     { name: 'قرارات جمهورية', href: 'search.html?cat=decrees' },
@@ -357,17 +358,21 @@
 
   function initDrawer() {
     var header = document.querySelector('.site-header .wrap');
-    if (!header || document.getElementById('menu-btn')) return;
+    if (!header) return;
+    if (document.getElementById('drawer')) return;
 
-    var btn = document.createElement('button');
-    btn.id = 'menu-btn';
-    btn.type = 'button';
-    btn.className = 'icon-btn menu-btn';
-    btn.setAttribute('aria-label', 'القائمة');
-    btn.setAttribute('aria-controls', 'drawer');
-    btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>';
-    header.insertBefore(btn, header.firstChild);
+    var btn = document.getElementById('menu-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.id = 'menu-btn';
+      btn.type = 'button';
+      btn.className = 'icon-btn menu-btn';
+      btn.setAttribute('aria-label', 'القائمة');
+      btn.setAttribute('aria-controls', 'drawer');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>';
+      header.insertBefore(btn, header.firstChild);
+    }
 
     var wrap = document.createElement('div');
     wrap.className = 'drawer';
@@ -1466,7 +1471,7 @@
     applyLawData();
     try { initDrawer(); } catch (e) {}
   var page = document.body.getAttribute('data-page');
-    if (page === 'home') renderHome();
+    if (page === 'home' || page === 'laws') renderHome();
     if (page === 'document') { renderDocument(); initSheet(); }
     if (page === 'search') renderSearch();
     if (page === 'books') renderBooks();

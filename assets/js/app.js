@@ -29,6 +29,9 @@
     briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',
     refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 5v6h-6"/>',
     check: '<path d="m4 12.5 5 5L20 6.5"/>',
+    download: '<path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M4 19h16"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.5 3 14 0 18"/><path d="M12 3c-3 3.5-3 14 0 18"/>',
+    calc: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h.01"/><path d="M12 11h.01"/><path d="M16 11h.01"/><path d="M8 15h.01"/><path d="M12 15h.01"/><path d="M16 15v4"/><path d="M8 19h4"/>',
     doc: '<path d="M14 3v5h5"/><path d="M19 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9l6 6v11a1 1 0 0 1-1 1Z"/>'
   };
   function icon(name, cls) {
@@ -325,37 +328,37 @@
 
   /* ---------- قائمة جانبية على كل الصفحات ---------- */
   var MENU_SECTIONS = [
-    { name: 'كل القوانين', href: 'laws.html' },
-    { name: 'شروح القوانين', href: 'summaries.html' },
-    { name: 'سجل القوانين', href: 'laws-index.html' },
-    { name: 'الدستور', href: 'search.html?cat=constitution' },
-    { name: 'القوانين واللوائح', href: 'search.html?cat=laws' },
-    { name: 'الكتب والمراجع', href: 'books.html' },
-    { name: 'المذكرات والقضايا', href: 'memos.html' },
-    { name: 'أنواع القضايا', href: 'cases.html' },
-    { name: 'الصيغ والعقود', href: 'forms.html' },
-    { name: 'الإجراءات والأوراق', href: 'procedures.html' },
-    { name: 'ركن الطلاب', href: 'students.html' },
-    { name: 'مراجع المحامين', href: 'references.html' },
-    { name: 'المبادئ', href: 'principles.html' },
-    { name: 'الخدمات والمصادر', href: 'services.html' },
-    { name: 'الصكوك الدولية', href: 'international.html' },
-    { name: 'الحاسبات القانونية', href: 'calculators.html' }
+    { name: 'كل القوانين', href: 'laws.html', icon: 'books' },
+    { name: 'شروح القوانين', href: 'summaries.html', icon: 'pen' },
+    { name: 'سجل القوانين', href: 'laws-index.html', icon: 'list' },
+    { name: 'الدستور', href: 'search.html?cat=constitution', icon: 'scale' },
+    { name: 'القوانين واللوائح', href: 'search.html?cat=laws', icon: 'doc' },
+    { name: 'الكتب والمراجع', href: 'books.html', icon: 'book' },
+    { name: 'المذكرات والقضايا', href: 'memos.html', icon: 'memo' },
+    { name: 'أنواع القضايا', href: 'cases.html', icon: 'gavel' },
+    { name: 'الصيغ والعقود', href: 'forms.html', icon: 'doc' },
+    { name: 'الإجراءات والأوراق', href: 'procedures.html', icon: 'stamp' },
+    { name: 'ركن الطلاب', href: 'students.html', icon: 'users' },
+    { name: 'مراجع المحامين', href: 'references.html', icon: 'doc' },
+    { name: 'المبادئ', href: 'principles.html', icon: 'scale' },
+    { name: 'الخدمات والمصادر', href: 'services.html', icon: 'briefcase' },
+    { name: 'الصكوك الدولية', href: 'international.html', icon: 'globe' },
+    { name: 'الحاسبات القانونية', href: 'calculators.html', icon: 'calc' }
   ];
   var MENU_LAWS = [
-    { name: 'الدستور', href: 'document.html?id=constitution-2014' },
-    { name: 'القانون المدني', href: 'document.html?id=civil-code' },
-    { name: 'قانون العقوبات', href: 'document.html?id=penal-code' },
-    { name: 'المرافعات المدنية والتجارية', href: 'document.html?id=civil-procedure' },
-    { name: 'الإجراءات الجنائية ١٩٥٠', href: 'document.html?id=crim-procedure' },
-    { name: 'الإجراءات الجنائية ٢٠٢٥', href: 'document.html?id=crim-procedure-2025' },
-    { name: 'القانون التجاري', href: 'document.html?id=commerce-law' },
-    { name: 'قانون الشركات', href: 'document.html?id=companies-law' },
-    { name: 'قانون العمل ٢٠٠٣', href: 'document.html?id=labor-law' },
-    { name: 'قانون العمل ٢٠٢٥', href: 'document.html?id=labor-law-2025' },
-    { name: 'الأحوال الشخصية ١٩٢٠', href: 'document.html?id=ps-1920' },
-    { name: 'الأحوال الشخصية ١٩٢٩', href: 'document.html?id=ps-1929' },
-    { name: 'مسائل الأحوال الشخصية', href: 'document.html?id=ps-proc-2000' }
+    { name: 'الدستور', href: 'document.html?id=constitution-2014', icon: 'scale' },
+    { name: 'القانون المدني', href: 'document.html?id=civil-code', icon: 'doc' },
+    { name: 'قانون العقوبات', href: 'document.html?id=penal-code', icon: 'doc' },
+    { name: 'المرافعات المدنية والتجارية', href: 'document.html?id=civil-procedure', icon: 'doc' },
+    { name: 'الإجراءات الجنائية ١٩٥٠', href: 'document.html?id=crim-procedure', icon: 'doc' },
+    { name: 'الإجراءات الجنائية ٢٠٢٥', href: 'document.html?id=crim-procedure-2025', icon: 'doc' },
+    { name: 'القانون التجاري', href: 'document.html?id=commerce-law', icon: 'doc' },
+    { name: 'قانون الشركات', href: 'document.html?id=companies-law', icon: 'doc' },
+    { name: 'قانون العمل ٢٠٠٣', href: 'document.html?id=labor-law', icon: 'doc' },
+    { name: 'قانون العمل ٢٠٢٥', href: 'document.html?id=labor-law-2025', icon: 'doc' },
+    { name: 'الأحوال الشخصية ١٩٢٠', href: 'document.html?id=ps-1920', icon: 'doc' },
+    { name: 'الأحوال الشخصية ١٩٢٩', href: 'document.html?id=ps-1929', icon: 'doc' },
+    { name: 'مسائل الأحوال الشخصية', href: 'document.html?id=ps-proc-2000', icon: 'doc' }
   ];
 
   function initDrawer() {
@@ -396,7 +399,7 @@
             '<button type="submit" class="btn btn--sm">ابحث</button>' +
           '</form>' +
           '<h3>أقسام المكتبة</h3><ul>' +
-            MENU_SECTIONS.map(function (x) { return '<li><a href="' + x.href + '">' + x.name + '</a></li>'; }).join('') +
+            MENU_SECTIONS.map(function (x) { return '<li><a href="' + x.href + '">' + icon(x.icon || 'doc', 'icon--menu') + '<span>' + x.name + '</span></a></li>'; }).join('') +
           '</ul>' +
           '<h3>القوانين</h3><ul>' +
             MENU_LAWS.map(function (x) { return '<li><a href="' + x.href + '">' + x.name + '</a></li>'; }).join('') +
@@ -1288,6 +1291,7 @@
           '<button class="btn btn--ghost btn--sm" data-form-copy="' + f.id + '">' + icon('link') + ' نسخ النص</button>' +
           '<button class="btn btn--ghost btn--sm" data-form-print="' + f.id + '">' + icon('print') + ' طباعة</button>' +
           '<button class="btn btn--ghost btn--sm" data-form-reset="' + f.id + '">' + icon('refresh') + ' تفريغ</button>' +
+          '<a class="btn btn--ghost btn--sm" href="files/' + encodeURIComponent(f.id) + '.docx" download>' + icon('download') + ' تنزيل Word</a>' +
           '<span class="form-tools__hint">المستطيلات قابلة للتعديل — اكتب مكان النقط</span>' +
         '</div>' +
         '<div class="form-doc" id="doc-' + f.id + '" contenteditable="true" spellcheck="false" dir="rtl">' +

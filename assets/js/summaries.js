@@ -50,7 +50,7 @@
       return '<article class="sum-item" id="s' + n + '" data-n="' + n + '" data-t="' + esc(ex[String(n)]).slice(0, 400) + '">' +
         '<div class="sum-item__head">' +
           '<span class="sum-item__n">المادة ' + ad(n) + '</span>' +
-          '<a class="xref" href="document.html?id=' + encodeURIComponent(law) + '#a' + n + '">النص الكامل ←</a>' +
+          '<a class="xref" href="document.html?id=' + encodeURIComponent(law) + '#' + ((window.AIDS || {})[law] || {})[String(n)] + '">النص الكامل ←</a>' +
         '</div>' +
         '<p>' + esc(ex[String(n)]) + '</p>' +
       '</article>';

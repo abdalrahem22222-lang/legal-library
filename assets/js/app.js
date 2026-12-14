@@ -34,6 +34,35 @@
     calc: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h.01"/><path d="M12 11h.01"/><path d="M16 11h.01"/><path d="M8 15h.01"/><path d="M12 15h.01"/><path d="M16 15v4"/><path d="M8 19h4"/>',
     doc: '<path d="M14 3v5h5"/><path d="M19 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9l6 6v11a1 1 0 0 1-1 1Z"/>'
   };
+
+  /* رابط المادة من معرّفها الفعلي (aid) لا من رقمها */
+  function aidOf(docId, n) {
+    var A = (window.AIDS || {})[docId];
+    if (A && A[String(n)]) return A[String(n)];
+    var L = (window.LAW_DATA || {})[docId];
+    if (!L) return null;
+    var i;
+    if (L.articles) for (i = 0; i < L.articles.length; i++) if (String(L.articles[i][0]) === String(n)) return L.articles[i][5];
+    if (L.repealedArticles) for (i = 0; i < L.repealedArticles.length; i++) if (String(L.repealedArticles[i][0]) === String(n)) return L.repealedArticles[i][5];
+    return null;
+  }
+  function artHref(docId, n) {
+    var id = aidOf(docId, n);
+    return '#' + (id || ('a' + n));
+  }
+  /* تصحيح أي رابط #a<رقم> في الصفحة إلى معرّف المادة الحقيقي */
+  function fixAnchors(root) {
+    var links = (root || document).querySelectorAll('a[href*="#a"]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], href = a.getAttribute('href') || '';
+      var m = href.match(/^(.*?document\.html\?id=([^#]+))#a(\d+)$/);
+      if (m) {
+        var id = aidOf(decodeURIComponent(m[2]), m[3]);
+        if (id) a.setAttribute('href', m[1] + '#' + id);
+      }
+    }
+  }
+
   function icon(name, cls) {
     return '<svg class="icon ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
   }
@@ -464,6 +493,48 @@
         '</a>';
       }).join('');
     }
+    /* ---------------- الصفحة الرئيسية: الأعداد وقائمة المحتويات من البيانات ---------------- */
+    (function home() {
+      var S = window.SITE_STATS || null;
+      if (!S) return;
+      function n(v) { return toArabicDigits(v || 0); }
+      function cnt(v, one, two, few, many) {
+        if (v === 1) return one;
+        if (v === 2) return two;
+        if (v >= 3 && v <= 10) return n(v) + ' ' + few;
+        return n(v) + ' ' + many;
+      }
+      var statsEl = document.getElementById('home-stats');
+      if (statsEl) {
+        statsEl.innerHTML = '<li><b>' + n(S.laws) + '</b><span>قانون</span></li>' +
+          '<li><b>' + n(S.articles) + '</b><span>مادة</span></li>' +
+          '<li><b>' + n(S.summaries) + '</b><span>شرح</span></li>';
+      }
+      var listEl = document.getElementById('home-contents');
+      if (!listEl) return;
+      var rows = [];
+      rows.push(['laws.html', 'القوانين', cnt(S.laws, 'قانون واحد', 'قانونان', 'قوانين', 'قانوناً') + ' · ' + n(S.articles) + ' مادة بنصوصها']);
+      rows.push(['summaries.html', 'شروح القوانين', n(S.summaries) + ' شرحاً مرتبة على أرقام المواد']);
+      if (S.constitution) {
+        rows.push(['search.html?cat=constitution', 'الدستور', n(S.constitution.articles) + ' مادة · ' + n(S.constitution.summaries) + ' شرحاً · نسخة ٢٠١٩']);
+      }
+      rows.push(['cases.html', 'أنواع القضايا', cnt(S.caseTypes, 'نوع واحد', 'نوعان', 'أنواع', 'نوعاً') + ' مربوطاً بمواد القوانين']);
+      rows.push(['forms.html', 'الصيغ والعقود', cnt(S.forms, 'صيغة واحدة', 'صيغتان', 'صيغ', 'صيغة') + ' قابلة للتعديل']);
+      rows.push(['procedures.html', 'الإجراءات والأوراق', cnt(S.procedures, 'إجراء واحد', 'إجراءان', 'إجراءات', 'إجراءاً') + ' بخطواتها وأوراقها']);
+      rows.push(['students.html', 'ركن الطلاب', n(S.questions) + ' سؤالاً وملخصات وتفكيك للمواد']);
+      rows.push(['calculators.html', 'الحاسبات القانونية', cnt(S.calculators, 'حاسبة واحدة', 'حاسبتان', 'حاسبات', 'حاسبة') + ' محسوبة على نصوص المواد']);
+      if (S.instruments) {
+        rows.push(['international.html', 'الصكوك الدولية', cnt(S.instruments, 'صك واحد', 'صكّان', 'صكوك', 'صكاً') + ' موقعة ومصدقة من مصر']);
+      }
+      rows.push(['services.html', 'الخدمات والجهات', 'المحاكم والنيابات والجهات التي تُنجز فيها الأوراق']);
+      rows.push(['books.html', 'الكتب والمراجع', cnt(S.books, 'كتاب واحد', 'كتابان', 'كتب', 'كتاباً') + ' ببياناتها وفهارسها']);
+      rows.push(['memos.html', 'المذكرات والقضايا', cnt(S.memos, 'هيكل واحد', 'هيكلان', 'هياكل', 'هيكلاً') + ' تدريبية']);
+      rows.push(['references.html', 'مراجع المحامين', cnt(S.references, 'مصدر واحد', 'مصدران', 'مصادر', 'مصدراً') + ' رسمية للرجوع إليها']);
+      listEl.innerHTML = rows.map(function (r) {
+        return '<li><a href="' + r[0] + '">' + escapeHtml(r[1]) + ' <span>' + escapeHtml(r[2]) + '</span></a></li>';
+      }).join('');
+    })();
+
     var lawList = document.getElementById('home-laws');
     if (lawList) {
       var laws = (L.documents || []).filter(function (d) { return !!(window.LAW_DATA || {})[d.id]; });
@@ -677,9 +748,9 @@
           '<div class="vsum__item vsum__item--check"><b>' + toArabicDigits(cnt.check || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'check')) + '</span></div>' +
         '</div>' +
         '<ul class="vsum__legend">' + ((mm.legend || [
-          '<b>مصدران:</b> المادة اتقابلت مع أكتر من نسخة منشورة.',
-          '<b>مصدر واحد:</b> المادة مطابقة لنسخة واحدة بس.',
-          '<b>مراجعة:</b> المقارنة الآلية ما طابقتش.'
+          '<b>قوبلت بنسختين:</b> نص المادة نقل من النسخة المنشورة، ثم قوبل حرفًا بحرف مع نسخة ثانية منشورة، فجاء مطابقًا.',
+          '<b>نسخة واحدة:</b> نص المادة منقول من نسخة منشورة واحدة، ولم تتوفر نسخة ثانية للمقابلة. ويظل النص منقولًا لا مكتوبًا.',
+          '<b>تحتاج مراجعة:</b> النص منقول، لكن المقابلة بين النسختين لم تأت مطابقة، أو لم تكتمل، فيُقرأ مع هذا التنبيه.'
         ]).map(function (l) { return '<li>' + l + '</li>'; }).join('')) + '</ul>' +
         ((mm.repealed || []).length ? '<div class="srcbox__repealed"><b>مواد ملغاة:</b> ' + mm.repealed.map(function (r) {
           return 'المواد ' + toArabicDigits(r.from) + '–' + toArabicDigits(r.to) + ' — ' + escapeHtml(r.note.slice(0, 180)) + (r.note.length > 180 ? '…' : '');
@@ -745,7 +816,7 @@
           }).join('') + '</div>' : '') +
         ((full && es.state === 'none') ? '' : '<div class="explain">' +
           '<div class="explain__head">' +
-            '<span class="explain__chip">' + escapeHtml(es.state === 'summary' ? 'شرح محتاج مراجعة' : (es.state === 'flagged' ? 'محتاج مراجعة' : 'من غير شرح')) + '</span>' +
+            (es.state === 'summary' ? '' : '<span class="explain__chip">' + escapeHtml(es.state === 'flagged' ? 'محتاج مراجعة' : 'من غير شرح') + '</span>') +
             '<span class="explain__for">' + escapeHtml(a.label || articleLabel(a.n) || '') + '</span>' +
           '</div>' +
           '<p class="explain__body">' + escapeHtml(es.state === 'summary' ? es.text : (es.state === 'flagged' ? 'الشرح موقوف على هذه المادة: معناها يحتاج مراجعة بشرية قبل أي تبسيط.' : 'لا يوجد شرح لهذه المادة.')) + '</p>' +
@@ -784,7 +855,7 @@
           '<h2>المواد الملغاة</h2>' +
           '<span class="chip chip--repealed">' + toArabicDigits(rp.length) + ' مادة ملغاة</span>' +
         '</div>' +
-        '<p class="rep-note">المواد دي مش جزء من القانون الساري. النص المعروض هو النص القديم قبل الإلغاء، ومصدره نقل عن الجريدة الرسمية، وسبب الإلغاء وسنته من نسخة مركز معلومات محكمة النقض. بتفضل ظاهرة هنا وفي البحث للتوثيق، ومش بتتحسب ضمن مواد القانون النافذة.</p>' +
+        '<p class="rep-note">هذه المواد ليست جزءاً من القانون الساري. والنص المعروض هو النص القديم قبل الإلغاء، نقلًا عن الجريدة الرسمية، وسبب الإلغاء وسنته من نسخة مركز معلومات محكمة النقض. وتبقى ظاهرة هنا وفي البحث للتوثيق، ولا تُحسب ضمن مواد القانون النافذة.</p>' +
 
         rp.map(function (a) {
           return '<article class="article article--repealed" id="' + a.aid + '">' +
@@ -949,7 +1020,10 @@
       }
       var allHref = q ? (base + '&scope=' + scope) : 'index.html#laws';
       var chips = '<a class="filter' + (catId ? '' : ' is-on') + '" href="' + allHref + '">الكل <b>' + toArabicDigits(allCount) + '</b></a>';
-      chips += L.categories.filter(function (c) { return c.id !== 'books' && c.id !== 'memos'; }).map(function (c) {
+      chips += L.categories.filter(function (c) {
+        if (c.id === 'books' || c.id === 'memos') return false;
+        return (L.documents || []).some(function (d) { return d.cat === c.id; });
+      }).map(function (c) {
         return '<a class="filter' + (catId === c.id ? ' is-on' : '') + '" href="' + base +
           '&scope=' + scope + '&cat=' + c.id + '">' + escapeHtml(c.short) +
           ' <b>' + toArabicDigits(counts[c.id] || 0) + '</b></a>';
@@ -967,7 +1041,7 @@
         var inCat = (L.documents || []).filter(function (d) { return d.cat === catId; });
         inCat.sort(function (a, b) { return String(a.title).localeCompare(String(b.title), 'ar'); });
         headEl.innerHTML = '<h1>' + escapeHtml(ccat.name) + '</h1><p>' +
-          toArabicDigits(inCat.length) + ' مستند في القسم ده. اكتب كلمة أو رقم مادة فوق لو عايز تضيّق النتيجة.</p>';
+          toArabicDigits(inCat.length) + ' مستند في القسم ده. اكتب كلمة أو رقم مادة أعلاه لتضييق النتيجة.</p>';
         if (!inCat.length) {
           listEl.innerHTML = '<div class="empty">' + icon('search') +
             '<h2>لا توجد مستندات في هذا القسم</h2><p>جرّب قسمًا آخر من عوامل التصفية أعلاه.</p></div>';
@@ -1171,7 +1245,6 @@
       '</div>' +
       '<h2 class="memo__title">' + escapeHtml(m.title) + '</h2>' +
       '<p class="memo__sum">' + escapeHtml(m.summary) + '</p>' +
-      topicBlock(m) +
       '<details class="memo__body">' +
         '<summary>' + (isCase ? 'افتح السيناريو والأسئلة' : 'افتح الهيكل والبنود') + '</summary>' +
         blocks + qs +
@@ -1187,21 +1260,14 @@
     return t.split('—')[0].trim();
   }
 
-  function topicBlock(e) {
-    var T = window.TOPICS || {};
-    var t = e && e.id ? T[e.id] : null;
-    if (!t || !t.h || !t.h.length) return '';
-    return '<div class="xrefs xrefs--topic"><span class="xrefs__label">مواد تذكر «' + escapeHtml(t.t) + '»</span>' +
-      t.h.map(function (h) {
-        return '<a class="xref" href="document.html?id=' + encodeURIComponent(h.d) + '#a' + h.n + '">' +
-          escapeHtml(lawShort(h.d)) + ' — م ' + toArabicDigits(h.n) + '</a>';
-      }).join('') +
-      '<span class="xrefs__note">بحث بالكلمة داخل نصوص المواد</span></div>';
-  }
-
   /* ---------------- Branches, cases, forms, procedures, students ---------------- */
   function branch(id) { return (L.branches || []).filter(function (b) { return b.id === id; })[0] || { name: id, short: id, icon: 'doc' }; }
-  function docById(id) { return (L.documents || []).filter(function (d) { return d.id === id; })[0]; }
+  function docById(id) {
+    var d = (L.documents || []).filter(function (x) { return x.id === id; })[0];
+    if (d) return d;
+    var T = (window.DOC_TITLES || {})[id];
+    return T ? { id: id, title: T.title, cat: T.cat, short: T.short } : null;
+  }
   function formById(id) { return (L.forms || []).filter(function (f) { return f.id === id; })[0]; }
   function procById(id) { return (L.procedures || []).filter(function (p) { return p.id === id; })[0]; }
 
@@ -1232,7 +1298,7 @@
       var laws = (c.docs || []).map(function (x) {
         var d = docById(x.doc);
         if (!d) return '';
-        return '<a class="xref" href="document.html?id=' + encodeURIComponent(x.doc) + '#a' + x.art + '">' +
+        return '<a class="xref" href="document.html?id=' + encodeURIComponent(x.doc) + artHref(x.doc, x.art) + '">' +
           escapeHtml(d.title) + ' — م ' + toArabicDigits(x.art) + '</a>';
       }).join('');
       var forms = (c.forms || []).map(function (f) {
@@ -1355,7 +1421,7 @@
           p.refs.map(function (r) {
             var d = docById(r.doc);
             if (!d) return '';
-            return '<a class="xref" href="document.html?id=' + encodeURIComponent(r.doc) + '#a' + r.art + '">' +
+            return '<a class="xref" href="document.html?id=' + encodeURIComponent(r.doc) + artHref(r.doc, r.art) + '">' +
               escapeHtml(d.title) + ' — م ' + toArabicDigits(r.art) + '</a>';
           }).join('') + '</div>' : '') +
         '<div class="proc-cols">' +
@@ -1420,7 +1486,7 @@
       if (!QB || !QB.index) {
         html = '<p class="doc-sub">تعذّر تحميل بنك الأسئلة.</p>';
       } else {
-        var lvName = { both: 'مصدران', current: 'مصدر واحد', auto: 'تشابه آلي — يحتاج مراجعة', check: 'تحتاج مراجعة' };
+        var lvName = { both: 'قوبلت بنسختين', current: 'نسخة واحدة', auto: 'مطابقة نصية — تحتاج مراجعة', check: 'تحتاج مراجعة' };
         var kindName = { direct: 'مباشر', application: 'تطبيق', breakdown: 'تفكيك' };
         var kindChip = { direct: 'chip--ok', application: 'chip--ghost', breakdown: 'chip--demo' };
         /* ربط سؤال المادة بمدخلها الصحيح حين يتشارك رقم واحد أكثر من نص */
@@ -1518,11 +1584,11 @@
 
   /* ---------------- Verified law data ---------------- */
   function levelLabel(d, lv) {
-    if (lv === 'auto') return 'تشابه آلي — يحتاج مراجعة';
+    if (lv === 'auto') return 'مطابقة نصية — تحتاج مراجعة';
     var lvls = (d && d.meta && d.meta.levels) || {};
     if (lvls[lv]) return lvls[lv];
     if (lv === 'repealed') return 'ملغاة';
-    return lv === 'both' ? 'مصدران' : (lv === 'current' ? 'مصدر واحد' : 'تحتاج مراجعة');
+    return lv === 'both' ? 'قوبلت بنسختين' : (lv === 'current' ? 'نسخة واحدة' : 'تحتاج مراجعة');
   }
 
   function applyLawData() {
@@ -1571,9 +1637,9 @@
           d.meta.counts = cc;
         }
       }
-      var nArts = d.articles.length, nRep = 0;
-      (d.repealed || []).forEach(function (r) { nRep += (r.to - r.from + 1); });
-      nRep += (d.repealedArticles || []).length;
+      var nArts = d.articles.length;
+      var nRep = (d.repealedArticles || []).length;
+      if (!nRep) { (d.repealed || []).forEach(function (r) { nRep += (r.to - r.from + 1); }); }
       d.fields = (d.fields || []).map(function (f) {
         if (f.k === 'الحالة') return { k: 'الحالة', v: (d.meta && d.meta.status) || 'ساري' };
         if (f.k === 'عدد المواد') return { k: 'عدد المواد', v: toArabicDigits(nArts) + ' مادة' + (nRep ? ' (+' + toArabicDigits(nRep) + ' ملغاة)' : '') };
@@ -1587,7 +1653,7 @@
     applyLawData();
     try { initDrawer(); } catch (e) {}
   var page = document.body.getAttribute('data-page');
-    if (page === 'home' || page === 'laws') renderHome();
+    if (page === 'home' || page === 'laws' || page === 'welcome') renderHome();
     if (page === 'document') { renderDocument(); initSheet(); }
     if (page === 'search') renderSearch();
     if (page === 'books') renderBooks();
@@ -1596,6 +1662,8 @@
     if (page === 'forms') renderForms();
     if (page === 'procedures') renderProcedures();
     if (page === 'students') renderStudents();
+    fixAnchors();
+    setTimeout(fixAnchors, 250);
   });
 
   window.APP = { search: searchAll, normalize: normalize };

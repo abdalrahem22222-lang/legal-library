@@ -51,6 +51,25 @@
     return '#' + (id || ('a' + n));
   }
   /* تصحيح أي رابط #a<رقم> في الصفحة إلى معرّف المادة الحقيقي */
+  /* لو الرابط في العنوان يحمل معرّف مادة غير مطابق، يُرد إلى معرّف المادة الحقيقي */
+  function healHash() {
+    var h;
+    try { h = decodeURIComponent((location.hash || '').replace(/^#/, '')); } catch (e) { h = (location.hash || '').replace(/^#/, ''); }
+    if (!h) return;
+    if (document.getElementById(h)) return;
+    var docId = new URLSearchParams(location.search).get('id');
+    if (!docId) return;
+    var m = h.match(/^a[٠-٩0-9]+/);
+    if (!m) return;
+    var num = m[0].slice(1).replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+    var id = aidOf(docId, num);
+    if (id && document.getElementById(id)) {
+      location.replace(location.pathname + location.search + '#' + id);
+      var el = document.getElementById(id);
+      if (el && el.scrollIntoView) el.scrollIntoView();
+    }
+  }
+
   function fixAnchors(root) {
     var links = (root || document).querySelectorAll('a[href*="#a"]');
     for (var i = 0; i < links.length; i++) {
@@ -1664,6 +1683,9 @@
     if (page === 'students') renderStudents();
     fixAnchors();
     setTimeout(fixAnchors, 250);
+    healHash();
+    setTimeout(healHash, 300);
+    window.addEventListener('hashchange', healHash);
   });
 
   window.APP = { search: searchAll, normalize: normalize };

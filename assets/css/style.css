@@ -993,3 +993,9 @@ body.text-only .explain{display:none}
 .article__pr{font-family:'SansA',sans-serif;font-size:11px;color:#7b7264;text-decoration:none;border:1px solid #e2d8c3;border-radius:7px;padding:2px 7px;margin-inline-start:auto;white-space:nowrap}
 .article__pr:hover{background:#f7f1e3;color:#4a453c}
 @media print{.article__pr{display:none!important}}
+
+.hero--list .wrap{padding-block:26px 20px}
+.hero--list h1{font-size:34px}
+.hero--list p.lede{margin-bottom:14px}
+.hero--list .hero__stats{margin-top:16px;padding-top:14px}
+@media (min-width:900px){.hero--list h1{font-size:38px}}

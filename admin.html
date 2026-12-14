@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0d4a41">
+<title>صفحة الإدارة — المكتبة القانونية المصرية</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin" data-page="admin">
+
+<header class="admin-bar">
+  <div class="wrap">
+    <strong>صفحة الإدارة</strong>
+    <span class="admin-bar__note">تعديل الشروح ونصوص المواد — القفل على الجهاز ده بس</span>
+    <span class="admin-bar__spacer"></span>
+    <span id="admin-status" class="admin-status" aria-live="polite"></span>
+    <button type="button" class="admin-btn admin-btn--ghost" id="btn-lock" hidden>اقفل</button>
+  </div>
+</header>
+
+<main class="wrap admin-main">
+
+  <section id="lock-screen" class="admin-card admin-lock">
+    <h1>الدخول</h1>
+    <p id="lock-hint" class="admin-muted">أول مرة: اختار كلمة سر للصفحة. بعد كده هتدخلها كل مرة تفتح الصفحة.</p>
+    <form id="lock-form" autocomplete="off">
+      <label class="admin-label" for="lock-pass">كلمة السر</label>
+      <input id="lock-pass" type="password" class="admin-input" autocomplete="new-password" required>
+      <label class="admin-label" for="lock-pass2" id="lock-pass2-label">تأكيد كلمة السر</label>
+      <input id="lock-pass2" type="password" class="admin-input" autocomplete="new-password">
+      <p id="lock-error" class="admin-error" role="alert"></p>
+      <button type="submit" class="admin-btn" id="lock-submit">دخول</button>
+    </form>
+    <p class="admin-fineprint">
+      القفل ده بيمنع الدخول السريع من الجهاز ده. مش تشفير للبيانات، ومش حماية لموقع منشور على النت.
+      لو الصفحة هتتفتح من أكتر من جهاز أو من الموبايل على النت، محتاجة خدمة تسجيل دخول حقيقية.
+    </p>
+    <p class="admin-fineprint admin-reset-line">نسيت كلمة السر؟ <button type="button" class="admin-link" id="btn-reset-lock">امسح القفل وأبدأ من جديد</button></p>
+    <p class="admin-fineprint">ده بيمسح القفل بس، مش التعديلات.</p>
+  </section>
+
+  <section id="app" hidden>
+
+    <div class="admin-card admin-toolbar">
+      <div class="admin-field">
+        <label class="admin-label" for="sel-law">القانون</label>
+        <select id="sel-law" class="admin-input"></select>
+      </div>
+      <div class="admin-field admin-field--grow">
+        <label class="admin-label" for="q">بحث في المواد</label>
+        <input id="q" class="admin-input" type="search" placeholder="رقم مادة أو كلمة من النص أو الشرح">
+      </div>
+      <div class="admin-field">
+        <label class="admin-label" for="sel-filter">العرض</label>
+        <select id="sel-filter" class="admin-input">
+          <option value="all">كل المواد</option>
+          <option value="has">فيها شرح</option>
+          <option value="none">من غير شرح</option>
+          <option value="draft">مسودات</option>
+          <option value="flagged">معلّمة «محتاج مراجعة»</option>
+        </select>
+      </div>
+      <div class="admin-field">
+        <label class="admin-label">&nbsp;</label>
+        <button type="button" class="admin-btn admin-btn--ghost" id="btn-new">مادة جديدة</button>
+      </div>
+    </div>
+
+    <div class="admin-split">
+      <aside class="admin-card admin-list-col">
+        <div class="admin-listhead">
+          <span id="list-count" class="admin-muted">—</span>
+          <span id="law-counts" class="admin-muted"></span>
+        </div>
+        <ul id="article-list" class="admin-list"></ul>
+        <button type="button" class="admin-btn admin-btn--ghost admin-more" id="btn-more" hidden>عرض المزيد</button>
+      </aside>
+
+      <section class="admin-card admin-editor" id="editor" hidden>
+        <div class="admin-editor__head">
+          <h2 id="ed-title">—</h2>
+          <span id="ed-badge" class="admin-badge"></span>
+        </div>
+
+        <div class="admin-row" id="ed-newrow" hidden>
+          <div class="admin-field">
+            <label class="admin-label" for="ed-num">رقم المادة</label>
+            <input id="ed-num" class="admin-input" type="number" min="1" dir="ltr">
+          </div>
+          <div class="admin-field admin-field--grow">
+            <label class="admin-label" for="ed-aid">معرّف المادة (لو الرقم متكرر)</label>
+            <input id="ed-aid" class="admin-input" type="text" dir="ltr" placeholder="a12-r">
+          </div>
+        </div>
+
+        <label class="admin-label" for="ed-text">نص المادة</label>
+        <textarea id="ed-text" class="admin-input admin-area" rows="7" spellcheck="false"></textarea>
+        <p class="admin-fineprint">النص بيتكتب زي ما هو في المصدر. لو مش متأكد من نص، سيب المادة مسودة ومتنشرش شرح عليها.</p>
+
+        <div class="admin-row">
+          <div class="admin-field">
+            <label class="admin-label" for="ed-level">مستوى التحقق</label>
+            <select id="ed-level" class="admin-input">
+              <option value="both">موثّق في نسختين</option>
+              <option value="current">موثّق من نسخة واحدة</option>
+              <option value="check">محتاج مراجعة</option>
+              <option value="auto">نص آلي — محتاج مراجعة</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field--grow">
+            <label class="admin-label" for="ed-source">رابط المصدر</label>
+            <input id="ed-source" class="admin-input" type="url" placeholder="https://…" dir="ltr">
+          </div>
+        </div>
+
+        <label class="admin-label" for="ed-note">ملاحظة على المادة (اختياري)</label>
+        <input id="ed-note" class="admin-input" type="text">
+
+        <label class="admin-label" for="ed-summary">الشرح المبدئي</label>
+        <textarea id="ed-summary" class="admin-input admin-area" rows="6" spellcheck="false"></textarea>
+        <div class="admin-meter"><span id="ed-len">٠</span> / ٨٠٠ حرف</div>
+        <ul id="ed-errors" class="admin-errors"></ul>
+
+        <div class="admin-actions">
+          <button type="button" class="admin-btn" id="btn-publish">نشر</button>
+          <button type="button" class="admin-btn admin-btn--ghost" id="btn-draft">حفظ كمسودة</button>
+          <button type="button" class="admin-btn admin-btn--ghost" id="btn-revert">رجوع للأصل</button>
+          <span id="ed-msg" class="admin-msg" aria-live="polite"></span>
+        </div>
+
+        <details class="admin-history" id="ed-history">
+          <summary>تاريخ التعديلات على المادة</summary>
+          <ul id="ed-history-list" class="admin-history__list"></ul>
+        </details>
+      </section>
+
+      <section class="admin-card admin-editor" id="placeholder">
+        <div class="admin-placeholder">
+          اختار مادة من القايمة على اليمين عشان تفتح نصها وشرحها،<br>
+          أو اضغط «مادة جديدة» لإضافة مادة مش موجودة.
+        </div>
+      </section>
+    </div>
+
+    <div class="admin-card admin-export">
+      <h2>التصدير والنشر</h2>
+      <p class="admin-muted" id="export-summary">—</p>
+      <div class="admin-actions">
+        <button type="button" class="admin-btn" id="btn-export">تنزيل حزمة التعديلات</button>
+        <button type="button" class="admin-btn admin-btn--ghost" id="btn-export-log">تنزيل سجل التعديلات</button>
+        <button type="button" class="admin-btn admin-btn--ghost" id="btn-export-backup">نسخة احتياطية كاملة</button>
+      </div>
+      <p class="admin-fineprint">
+        حزمة التعديلات فيها التعديلات المنشورة بس، والمسودات بتفضل على الجهاز. بعد التنزيل، الحزمة بتتحط في مجلد المشروع
+        باسم <span dir="ltr">content/edits.json</span> وبيتعمل بناء للموقع، والملف الأوفلاين بيتجدد مع البناء.
+        النشر من غير أي خطوة يدوية محتاج خدمة على السيرفر، وده قرار الاستضافة.
+      </p>
+    </div>
+
+    <div class="admin-card">
+      <h2>سجل التعديلات</h2>
+      <div class="admin-logwrap">
+        <table class="admin-table">
+          <thead><tr><th>الوقت</th><th>القانون</th><th>المادة</th><th>الحقل</th><th>الحالة</th></tr></thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+      <p class="admin-fineprint">السجل محفوظ على الجهاز ده. لو مسحت بيانات المتصفح بيروح، فخد نسخة احتياطية بعد أي شغل مهم.</p>
+    </div>
+
+  </section>
+</main>
+
+<script src="assets/js/laws-data.js"></script>
+<script src="assets/js/admin-core.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

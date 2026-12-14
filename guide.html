@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>دليل صاحب المكتبة — إدارة الموقع</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .guide{max-width:760px;margin:0 auto;padding:26px 16px 60px}
+  .guide h1{font-family:var(--font-display);font-size:26px;margin:0 0 6px}
+  .guide .sub{color:var(--ink-3);font-size:13.5px;margin:0 0 22px}
+  .guide h2{font-family:var(--font-display);font-size:18px;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+  .guide p,.guide li{font-size:14.5px;line-height:2;color:var(--ink-2)}
+  .guide ol,.guide ul{padding-inline-start:22px;margin:8px 0}
+  .guide b{color:var(--ink)}
+  .guide code{background:#f1ead8;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;direction:ltr;display:inline-block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 16px 12px;margin:14px 0}
+  .card h3{font-family:var(--font-display);font-size:15.5px;margin:0 0 6px}
+  .warn{background:#fdf3e6;border-color:#efd9b4}
+  .ok{background:#eef4ef;border-color:#cfe0d3}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:10px}
+  .steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:4px;width:22px;height:22px;border-radius:50%;
+    background:var(--brand);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:12.5px}
+</style>
+</head>
+<body>
+<main class="guide">
+
+  <h1>دليل صاحب المكتبة</h1>
+  <p class="sub">إزاي تعدّل مادة أو شرح، وإزاي تنشر التعديل على الموقع. مفيش حاجة تثبّتها، ومفيش أوامر تكتبها.</p>
+
+  <div class="card ok">
+    <h3>باختصار</h3>
+    <p>تفتح <b>admin.html</b> بالدبل كليك ← تعدّل ← تدوس «تنزيل ملف النشر» ← ترفع الملف اللي نزل على جيت‌هَب.
+    الموقع بيتحدّث لوحده بعد دقيقة أو دقيقتين.</p>
+  </div>
+
+  <h2>١) اللي في الفولدر ده</h2>
+  <ul>
+    <li><b>admin.html</b> — صفحة الإدارة اللي هتعدّل منها.</li>
+    <li><b>index.html</b> و<b>document.html</b> وباقي صفحات <b>.html</b> — الموقع نفسه، بتفتحهم بالدبل كليك وتشوف التعديل قبل ما تنشره.</li>
+    <li><b>assets</b> — ملفات التصميم والبيانات. مش محتاج تفتحها.</li>
+  </ul>
+  <p>الفولدر ده نسخة كاملة من الموقع. أي تعديل بتحفظه هنا على جهازك بس، لحد ما تنشره.</p>
+
+  <h2>٢) تفتح صفحة الإدارة</h2>
+  <ol class="steps">
+    <li>دبل كليك على <b>admin.html</b>. هيتفتح في كروم.</li>
+    <li>أول مرة بس: اكتب كلمة سر (٦ حروف على الأقل) وكرّرها، واضغط «حفظ كلمة السر والدخول».</li>
+    <li>بعد كده كل مرة هتفتحها هتطلب نفس كلمة السر.</li>
+  </ol>
+  <div class="card warn">
+    <h3>حاجة مهمة عن كلمة السر</h3>
+    <p>القفل ده بيمنع أي حد يفتح الصفحة من <b>الجهاز ده</b>. مش تشفير، ومش حماية لموقع منشور على النت.
+    لو نسيتها: اضغط «امسح القفل وأبدأ من جديد» — التعديلات مش بتتمسح.</p>
+  </div>
+
+  <h2>٣) تعدّل مادة أو شرح</h2>
+  <ol class="steps">
+    <li>اختار <b>القانون</b> من القايمة فوق.</li>
+    <li>اختار <b>المادة</b> من القايمة على اليمين. (فيه بحث فوق: اكتب رقم المادة أو كلمة من نصها.)</li>
+    <li>عدّل اللي عايزه: <b>نص المادة</b>، <b>مستوى التحقق</b>، <b>رابط المصدر</b>، <b>الشرح المبدئي</b>.</li>
+    <li>اضغط <b>«حفظ كمسودة»</b> لو لسه بتراجع، أو <b>«نشر»</b> لو خلصت.</li>
+  </ol>
+  <div class="card">
+    <h3>قواعد الصفحة بتمنعها بنفسها</h3>
+    <ul>
+      <li>مادة من غير <b>مصدر</b>، أو مستوى تحققها «محتاج مراجعة»، بتفضل <b>مسودة</b> ومش بتنزل الموقع.</li>
+      <li>الشرح لازم ٤٠ حرف على الأقل و٨٠٠ كحد أقصى، ينتهي بنقطة، ومن غير حروف إنجليزي.</li>
+      <li>لو الشرح مش مطابق، الصفحة بتقولك السبب بالظبط فوق زراير الحفظ.</li>
+    </ul>
+  </div>
+  <p>كل تعديل بيتسجّل بالتاريخ والوقت في «سجل التعديلات» تحت، وكل مادة ليها تاريخها لوحدها.</p>
+
+  <h2>٤) تنشر التعديل على الموقع</h2>
+  <ol class="steps">
+    <li>في صفحة الإدارة، تحت، اضغط <b>«تنزيل ملف النشر (edits.js)»</b>. هينزل ملف اسمه <code>edits.js</code> في مجلد التنزيلات.</li>
+    <li>افتح <b>github.com</b> في كروم، وادخل على مستودع الموقع.</li>
+    <li>ادخل مجلد <code>assets</code> وبعده <code>js</code>.</li>
+    <li>اضغط <b>Add file</b> ← <b>Upload files</b>، واسحب ملف <code>edits.js</code> اللي نزل، واضغط <b>Commit changes</b>.</li>
+    <li>استنى دقيقة أو دقيقتين، وافتح الموقع واعمل تحديث للصفحة. التعديل هيبان.</li>
+  </ol>
+  <div class="card warn">
+    <h3>خد بالك من اسم الملف</h3>
+    <p>لو نزّلت الملف أكتر من مرة، كروم بيسمّي التاني <code>edits (1).js</code>. لازم ترجع تسمّيه <code>edits.js</code> قبل ما ترفعه،
+    وإلا الموقع مش هيلاقيه.</p>
+  </div>
+  <div class="card">
+    <h3>لو حصل غلط وعايز ترجع</h3>
+    <p>من نفس الصفحة على جيت‌هَب: افتح <code>edits.js</code> ← <b>Delete file</b> ← <b>Commit changes</b>. الموقع بيرجع لأصله،
+    وتعديلاتك لسه محفوظة على جهازك في صفحة الإدارة.</p>
+    <p>وفي زرار <b>«نسخة احتياطية كاملة»</b> في صفحة الإدارة بينزّل كل شغلك في ملف واحد، خليه في مكان آمن.</p>
+  </div>
+
+  <h2>٥) حاجات لازم تعرفها</h2>
+  <ul>
+    <li><b>الملف الأوفلاين</b> اللي على الموبايل ملف واحد جاهز، ومش بيتحدّث لما تنشر <code>edits.js</code>.
+      لو عايزه يبقى فيه آخر التعديلات، لازم يتعمل بناء للموقع من جديد.</li>
+    <li><b>إضافة مادة جديدة</b>: زرار «مادة جديدة» في صفحة الإدارة، وبعدها نفس خطوات النشر.</li>
+    <li><b>مفيش توكن ومفيش برامج</b>: الرفع من صفحة جيت‌هَب بالماوس بيكفي، ومش محتاج أي أداة تانية.</li>
+    <li>لو عدّلت ومسحت بيانات المتصفح، التعديلات اللي منشرهاش بتضيع. خد نسخة احتياطية بعد أي شغل مهم.</li>
+  </ul>
+
+</main>
+</body>
+</html>

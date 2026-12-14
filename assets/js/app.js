@@ -260,6 +260,67 @@
     return parts.join(' \n ');
   }
 
+  /* ---------------- البحث بالمعنى ---------------- */
+  var STOP = { 'في':1,'من':1,'على':1,'الى':1,'إلى':1,'عن':1,'ان':1,'أن':1,'إن':1,'الذي':1,'التي':1,'ما':1,'لا':1,'هو':1,'هي':1,'ثم':1,'او':1,'أو':1,'و':1,'ب':1,'ل':1,'ك':1,'هذا':1,'هذه':1,'ذلك':1,'تلك':1,'قد':1,'كان':1,'كانت':1,'يكون':1,'لم':1,'لن':1,'بل':1,'اذا':1,'إذا':1,'حتى':1,'كل':1,'بعض':1,'غير':1,'بين':1,'عند':1,'مع':1,'بعد':1,'قبل':1,'كما':1,'لكن':1,'هناك':1,'اليه':1,'عليه':1,'فيه':1,'منه':1,'له':1,'لها':1,'بها':1,'به':1 };
+
+  function meaningSearch(q, catId) {
+    var SY = window.SYNONYMS || { concepts: {} };
+    var concepts = SY.concepts || {};
+    var nq = normalize(q).trim();
+    if (!nq) return [];
+    var toks = nq.split(/[^a-z\u0621-\u064a0-9]+/).filter(function (t) { return t.length > 1 && !STOP[t]; });
+    var hitC = {}, exp = {}, lawBoost = {};
+    var lawHints = (window.SYNONYMS || {}).laws || {};
+    Object.keys(concepts).forEach(function (cid) {
+      (concepts[cid] || []).forEach(function (t) {
+        var n = normalize(t);
+        if (n && nq.indexOf(n) !== -1) {
+          hitC[cid] = 1; exp[n] = (exp[n] || 0) + 1;
+          (lawHints[cid] || []).forEach(function (lid) { lawBoost[lid] = (lawBoost[lid] || 0) + 1; });
+        }
+      });
+    });
+    var expKeys = Object.keys(exp);
+    var res = [];
+    (L.documents || []).forEach(function (d) {
+      if (catId && d.cat !== catId) return;
+      (d.articles || []).forEach(function (a, i) {
+        var raw = (a.text || []).join(' ');
+        var body = normalize(raw + ' ' + (a.label || ''));
+        var exText = ((d.explain || {})[String(a.n)] || '') + '';
+        var ex = normalize(exText);
+        var score = 0, why = [];
+        if (nq.length > 6 && body.indexOf(nq) !== -1) { score += 120; why.push('العبارة كما هي'); }
+        toks.forEach(function (t) {
+          if (body.indexOf(t) !== -1) { score += 8; why.push(t); }
+          else if (ex && ex.indexOf(t) !== -1) score += 4;
+        });
+        var cm = 0, cwhy = [], defBonus = 0;
+        expKeys.forEach(function (t) {
+          var at = body.indexOf(t);
+          if (at !== -1) {
+            cm++; if (cwhy.length < 3) cwhy.push(t);
+            if (at < 45 && defBonus < 36) defBonus += 12;
+          }
+        });
+        score += Math.min(cm, 10) * 5 + defBonus;
+        if (ex) expKeys.forEach(function (t) { if (ex.indexOf(t) !== -1) score += 1; });
+        if (score > 0) {
+          score += (lawBoost[d.id] || 0) * 14;
+          res.push({ doc: d, art: a, ex: ex ? exText : '', score: score, why: why.concat(cwhy).slice(0, 5) });
+        }
+      });
+    });
+    res.sort(function (x, y) { return y.score - x.score; });
+    return res.slice(0, 12);
+  }
+
+  function formsFor(docId, artN) {
+    return ((window.FORMS || []) || []).filter(function (f) {
+      return (f.refs || []).some(function (r) { return r.doc === docId && String(r.art) === String(artN); });
+    });
+  }
+
   /* ---------------- Search ---------------- */
   function searchAll(q, catId) {
     var tms = terms(q);
@@ -1008,7 +1069,8 @@
     var scopes = [
       { id: 'all', name: 'كل المكتبة' },
       { id: 'art', name: 'برقم المادة' },
-      { id: 'principle', name: 'بالمبدأ أو نوع القضية' }
+      { id: 'principle', name: 'بالمبدأ أو نوع القضية' },
+      { id: 'meaning', name: 'بالمعنى (جملة كاملة)' }
     ];
     var scopeEl = document.getElementById('scope-filters');
     if (scopeEl) {
@@ -1072,7 +1134,7 @@
       }
       headEl.innerHTML = '<h1>ابحث في المكتبة</h1><p>ابحث باسم قانون، برقم مادة، بكلمة من النص، أو بمبدأ قانوني.</p>';
       listEl.innerHTML = '<div class="empty">' + icon('search') +
-        '<h2>ابدأ بكلمة أو رقم</h2><p>مثال: «القانون المدني»، «مادة ٥»، «عقد العمل»، «نفقة»، «فصل تعسفي».</p></div>';
+        '<h2>ابدأ بكلمة أو رقم</h2><p>مثال: «القانون المدني»، «مادة ٥»، «عقد العمل»، «نفقة». وللبحث بالمعنى اكتب جملة كاملة مثل: «فسخ عقد الإيجار لعدم سداد الأجرة»، ثم اختر «بالمعنى».</p></div>';
       return;
     }
 
@@ -1127,6 +1189,38 @@
           '<p class="result__snippet">' + escapeHtml(ct.desc) + '</p>' +
           '<div class="result__foot"><span>' + toArabicDigits((ct.docs || []).length) + ' مادة مرتبطة</span><span class="go">افتح نوع القضية ←</span></div>' +
         '</a>';
+      }).join('');
+      return;
+    }
+
+    if (scope === 'meaning') {
+      var mres = meaningSearch(q, catId);
+      headEl.innerHTML = '<h1>البحث بالمعنى: «' + escapeHtml(q) + '»</h1>' +
+        '<p>' + toArabicDigits(mres.length) + ' مادة أقرب إلى معنى ما كتبت، ومعها شرحها وما يقابلها من الصيغ.</p>';
+      if (!mres.length) {
+        listEl.innerHTML = '<div class="empty">' + icon('search') +
+          '<h2>لم أجد مادة قريبة</h2><p>جرّب جملة أقصر، أو كلمة واحدة من الموضوع، أو ابحث برقم المادة.</p></div>';
+        return;
+      }
+      listEl.innerHTML = mres.map(function (r) {
+        var d = r.doc, a = r.art;
+        var body = (a.text || []).join(' ');
+        var short = body.length > 320 ? body.slice(0, 320) + '…' : body;
+        var fms = formsFor(d.id, a.n);
+        var id = a.aid || ('a' + a.n);
+        return '<div class="result result--plain">' +
+          '<div class="result__top">' +
+            '<span class="chip chip--ghost">' + escapeHtml(lawShort(d.id)) + '</span>' +
+            '<span class="chip chip--gold">مادة ' + toArabicDigits(a.n) + '</span>' +
+            (a.level && a.level !== 'repealed' ? '<span class="chip chip--ok">' + escapeHtml(levelLabel(d, a.level)) + '</span>' : '') +
+          '</div>' +
+          '<p class="result__snippet">' + escapeHtml(short) + '</p>' +
+          (r.ex ? '<div class="explain" style="margin-top:8px"><div class="explain__head"><span class="explain__for">شرح المادة</span></div><p class="explain__body">' + escapeHtml(r.ex.length > 300 ? r.ex.slice(0, 300) + '…' : r.ex) + '</p></div>' : '') +
+          (fms.length ? '<div class="xrefs"><span class="xrefs__label">صيغ تستند إلى هذه المادة</span>' +
+            fms.map(function (f) { return '<a class="xref xref--alt" href="forms.html#' + f.id + '">' + escapeHtml(f.title) + '</a>'; }).join('') + '</div>' : '') +
+          '<div class="result__foot"><a class="xref" href="document.html?id=' + encodeURIComponent(d.id) + '#' + id + '">النص الكامل ←</a>' +
+            '<span class="go">' + escapeHtml((r.why || []).join(' · ')) + '</span></div>' +
+        '</div>';
       }).join('');
       return;
     }

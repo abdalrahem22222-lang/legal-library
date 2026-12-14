@@ -326,11 +326,9 @@
   /* ---------- قائمة جانبية على كل الصفحات ---------- */
   var MENU_SECTIONS = [
     { name: 'كل القوانين', href: 'laws.html' },
+    { name: 'شروح القوانين', href: 'summaries.html' },
     { name: 'الدستور', href: 'search.html?cat=constitution' },
     { name: 'القوانين واللوائح', href: 'search.html?cat=laws' },
-    { name: 'قرارات جمهورية', href: 'search.html?cat=decrees' },
-    { name: 'أحكام المحاكم', href: 'search.html?cat=judgments' },
-    { name: 'آراء فقهية', href: 'search.html?cat=doctrine' },
     { name: 'الكتب والمراجع', href: 'books.html' },
     { name: 'المذكرات والقضايا', href: 'memos.html' },
     { name: 'أنواع القضايا', href: 'cases.html' },
@@ -1160,6 +1158,7 @@
       '</div>' +
       '<h2 class="memo__title">' + escapeHtml(m.title) + '</h2>' +
       '<p class="memo__sum">' + escapeHtml(m.summary) + '</p>' +
+      topicBlock(m) +
       '<details class="memo__body">' +
         '<summary>' + (isCase ? 'افتح السيناريو والأسئلة' : 'افتح الهيكل والبنود') + '</summary>' +
         blocks + qs +
@@ -1167,6 +1166,25 @@
     '</article>';
   }
 
+
+  /* ---------------- فهرس الموضوعات: مواد حقيقية تذكر موضوع المدخل ---------------- */
+  function lawShort(id) {
+    var D = window.LAW_DATA || {};
+    var t = ((D[id] || {}).meta || {}).title || id;
+    return t.split('—')[0].trim();
+  }
+
+  function topicBlock(e) {
+    var T = window.TOPICS || {};
+    var t = e && e.id ? T[e.id] : null;
+    if (!t || !t.h || !t.h.length) return '';
+    return '<div class="xrefs xrefs--topic"><span class="xrefs__label">مواد تذكر «' + escapeHtml(t.t) + '»</span>' +
+      t.h.map(function (h) {
+        return '<a class="xref" href="document.html?id=' + encodeURIComponent(h.d) + '#a' + h.n + '">' +
+          escapeHtml(lawShort(h.d)) + ' — م ' + toArabicDigits(h.n) + '</a>';
+      }).join('') +
+      '<span class="xrefs__note">بحث بالكلمة داخل نصوص المواد</span></div>';
+  }
 
   /* ---------------- Branches, cases, forms, procedures, students ---------------- */
   function branch(id) { return (L.branches || []).filter(function (b) { return b.id === id; })[0] || { name: id, short: id, icon: 'doc' }; }
@@ -1218,6 +1236,7 @@
         '<h2 class="case-card__title">' + escapeHtml(c.name) + '</h2>' +
         '<p class="case-card__desc">' + escapeHtml(c.desc) + '</p>' +
         '<div class="xrefs"><span class="xrefs__label">المواد المرتبطة</span>' + laws + '</div>' +
+        topicBlock(c) +
         '<div class="xrefs"><span class="xrefs__label">الصيغ المناسبة</span>' + forms + '</div>' +
         (p ? '<div class="xrefs"><span class="xrefs__label">الإجراء</span><a class="xref xref--proc" href="procedures.html#' + p.id + '">' + escapeHtml(p.title) + '</a></div>' : '') +
         '<ul class="case-card__tips">' + (c.tips || []).map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul>' +
@@ -1247,6 +1266,7 @@
         '</div>' +
         '<h2 class="form-card__title">' + escapeHtml(f.title) + '</h2>' +
         '<p class="form-card__desc">' + escapeHtml(f.desc) + '</p>' +
+        topicBlock(f) +
         '<div class="form-tools">' +
           '<button class="btn btn--ghost btn--sm" data-form-copy="' + f.id + '">' + icon('link') + ' نسخ النص</button>' +
           '<button class="btn btn--ghost btn--sm" data-form-print="' + f.id + '">' + icon('print') + ' طباعة</button>' +
@@ -1307,6 +1327,7 @@
         '</div>' +
         '<h2 class="proc-card__title">' + escapeHtml(p.title) + '</h2>' +
         '<p class="proc-card__desc">' + escapeHtml(p.desc) + '</p>' +
+        topicBlock(p) +
         '<ol class="steps">' + (p.steps || []).map(function (st) {
           return '<li><b>' + escapeHtml(st.t) + '</b><span>' + escapeHtml(st.d) + '</span></li>';
         }).join('') + '</ol>' +
@@ -1339,14 +1360,20 @@
     var html = '';
 
     if (tab === 'summaries') {
-      html = '<div class="stu-grid">' + (L.documents || []).filter(function (d) { return (d.summaryPoints || []).length || (d.articles || []).length; }).map(function (d) {
-        var pts = (d.summaryPoints || []).length ? d.summaryPoints : [d.summary || ''];
-        return '<a class="stu-card" href="document.html?id=' + encodeURIComponent(d.id) + '">' +
-          '<div class="stu-card__top"><span class="branch-tag">' + escapeHtml((cat(d.cat) || {}).short || '') + '</span><span class="chip chip--demo">نموذج</span></div>' +
-          '<h3>' + escapeHtml(d.title) + '</h3>' +
-          '<ul>' + pts.slice(0, 3).map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' +
-        '</a>';
-      }).join('') + '</div>';
+      var D = window.LAW_DATA || {};
+      var lawIds = Object.keys(D);
+      var totalSum = lawIds.reduce(function (a, id) { return a + Object.keys(D[id].explain || {}).length; }, 0);
+      html = '<p class="doc-sub" style="margin-bottom:12px">' + toArabicDigits(totalSum) +
+        ' شرحاً في ' + toArabicDigits(lawIds.length) + ' قانوناً. اختر قانوناً لعرض شروحه مرتبة على أرقام المواد.</p>' +
+        '<div class="stu-grid">' + lawIds.map(function (id) {
+          var m = D[id].meta || {}, n = Object.keys(D[id].explain || {}).length;
+          return '<a class="stu-card" href="summaries.html?law=' + encodeURIComponent(id) + '">' +
+            '<div class="stu-card__top"><span class="branch-tag">' + escapeHtml(m.status || '') + '</span>' +
+            '<span class="chip chip--ok">' + toArabicDigits(n) + ' شرح</span></div>' +
+            '<h3>' + escapeHtml(m.title || id) + '</h3>' +
+            '<p>' + toArabicDigits((D[id].articles || []).length) + ' مادة · ' + toArabicDigits(n) + ' شرح</p>' +
+          '</a>';
+        }).join('') + '</div>';
     } else if (tab === 'breakdown') {
       html = (L.breakdowns || []).map(function (b) {
         var br = branch(b.branch);

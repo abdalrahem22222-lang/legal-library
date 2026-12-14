@@ -1536,7 +1536,7 @@
     if (!N || !(N.items || []).length) return '';
     var groups = {};
     (N.items || []).forEach(function (o) { (groups[o.gov] = groups[o.gov] || []).push(o); });
-    var govs = Object.keys(groups);
+    var govs = Object.keys(groups).sort(function (a, b) { return groups[b].length - groups[a].length || a.localeCompare(b, 'ar'); });
     return '<h2 class="about-h2" style="margin-top:30px">' + escapeHtml(N.title) + '</h2>' +
       '<p class="doc-sub">' + escapeHtml(N.intro || '') + '</p>' +
       '<p class="cat-note" style="margin-bottom:12px">' +

@@ -1,4 +1,3 @@
-/* ملف مولّد آليًا من content/edits.json — التعديل من صفحة الإدارة */
 window.LAW_EDITS = {"version":1,"generated_at":"١٢ ديسمبر ٢٠٢٦","laws":{}};
 (function () {
   var E = window.LAW_EDITS, D = window.LAW_DATA;

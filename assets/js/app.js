@@ -91,6 +91,14 @@
   function toArabicDigits(v) {
     return String(v).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
   }
+  /* عدّ عربي: ١ مفرد، ٢ مثنى، ٣–١٠ جمع، ١١ فأكثر مفرد منصوب */
+  function cntAr(v, one, two, few, many) {
+    v = Number(v) || 0;
+    if (v === 1) return one;
+    if (v === 2) return two;
+    if (v >= 3 && v <= 10) return toArabicDigits(v) + ' ' + few;
+    return toArabicDigits(v) + ' ' + many;
+  }
   var ORDINALS = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة', 'العاشرة'];
   /* Strip source-page footnotes / neighbouring headings from a repeal note */
   function cleanRepealNote(note) {
@@ -442,13 +450,13 @@
         '<span class="chip chip--gold">' + escapeHtml(explainLabel(d)) + '</span>' +
         ((d.meta || (L.docSources || {})[d.id]) ? '' : '') +
         (L.amendments && L.amendments[d.id] ? '<span class="status-pill status-pill--' + (L.amendments[d.id].status === 'معدّل' ? 'mod' : 'ok') + '">' + escapeHtml(L.amendments[d.id].status) + '</span>' : '') +
-        (d.meta ? '<span class="chip chip--ok">' + icon('check') + ' ' + toArabicDigits(d.meta.total) + ' مادة موثّقة</span>' : ((L.docSources || {})[d.id] ? '<span class="chip chip--ok">' + icon('check') + ' ' + toArabicDigits(L.docSources[d.id].verifiedCount) + ' مادة موثّقة</span>' : '')) +
+        (d.meta ? '<span class="chip chip--ok">' + icon('check') + ' ' + cntAr(d.meta.total, 'مادة موثّقة واحدة', 'مادتان موثّقتان', 'مواد موثّقة', 'مادة موثّقة') + '</span>' : ((L.docSources || {})[d.id] ? '<span class="chip chip--ok">' + icon('check') + ' ' + cntAr(L.docSources[d.id].verifiedCount, 'مادة موثّقة واحدة', 'مادتان موثّقتان', 'مواد موثّقة', 'مادة موثّقة') + '</span>' : '')) +
         ((d.meta && d.meta.status) ? '<span class="chip ' + (/ملغى|مؤجل|مؤجلة/.test(d.meta.status) ? 'chip--repealed' : 'chip--ok') + '">' + escapeHtml(d.meta.status) + '</span>' : '') +
       '</div>' +
       '<h3>' + escapeHtml(d.title) + ' <span class="sub">' + escapeHtml(d.subtitle || '') + '</span></h3>' +
       '<p>' + escapeHtml(d.summary || '') + '</p>' +
       '<div class="doc-row__meta">' +
-        '<i>' + icon('list') + ' ' + toArabicDigits(lawArticles(d)) + ' مادة</i>' +
+        '<i>' + icon('list') + ' ' + cntAr(lawArticles(d), 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</i>' +
         '<i>' + icon('doc') + ' ' + escapeHtml(c.name) + '</i>' +
       '</div>' +
     '</a>';
@@ -485,8 +493,8 @@
       '<div class="doc-row__top">' +
         '<span class="chip chip--ghost">' + escapeHtml(c.short) + '</span>' +
         (yr ? '<span class="chip chip--gold">' + escapeHtml(yr) + '</span>' : '') +
-        '<span class="chip chip--ok">' + icon('list') + ' ' + toArabicDigits(arts) + ' مادة</span>' +
-        (ex ? '<span class="chip chip--ok">' + toArabicDigits(ex) + ' شرح</span>' : '<span class="chip chip--demo">من غير شرح</span>') +
+        '<span class="chip chip--ok">' + icon('list') + ' ' + cntAr(arts, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</span>' +
+        (ex ? '<span class="chip chip--ok">' + cntAr(ex, 'شرح واحد', 'شرحان', 'شروح', 'شرحاً') + '</span>' : '<span class="chip chip--demo">من غير شرح</span>') +
         (status ? '<span class="chip ' + (/ملغى|مؤجل/.test(status) ? 'chip--repealed' : 'chip--ok') + '">' + escapeHtml(status) + '</span>' : '') +
       '</div>' +
       '<h3>' + escapeHtml(d.title) + ' <span class="sub">' + escapeHtml(d.subtitle || '') + '</span></h3>' +
@@ -795,7 +803,7 @@
       '</div>' +
       '<span class="chip">' + escapeHtml(c.name) + '</span> ' +
       ((d.meta || (L.docSources || {})[d.id])
-        ? '<a class="chip chip--ok" href="#sources">' + icon('check') + ' نص موثّق — ' + toArabicDigits(d.meta ? d.meta.total : L.docSources[d.id].verifiedCount) + ' مادة</a>'
+        ? '<a class="chip chip--ok" href="#sources">' + icon('check') + ' نص موثّق — ' + cntAr(d.meta ? d.meta.total : L.docSources[d.id].verifiedCount, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</a>'
         : '<span class="chip chip--demo">نص تجريبي — نموذج</span>') +
       '<h1 class="doc-title">' + escapeHtml(d.title) + '</h1>' +
       '<p class="doc-sub">' + escapeHtml(d.subtitle || '') + '</p>' +
@@ -809,7 +817,7 @@
         var ex = (ld && ld.explain) || {};
         var exCount = 0;
         Object.keys(ex).forEach(function (k) { if (String(ex[k] || '').trim()) exCount++; });
-        if (exCount) return '<div><dt>الشروح</dt><dd>' + toArabicDigits(exCount) + ' شرح</dd></div>';
+        if (exCount) return '<div><dt>الشروح</dt><dd>' + cntAr(exCount, 'شرح واحد', 'شرحان', 'شروح', 'شرحاً') + '</dd></div>';
         if (d.full) return '<div><dt>الشرح</dt><dd>غير مضاف إلى هذا القانون</dd></div>';
         return '<div><dt>الشروح</dt><dd>' + toArabicDigits((d.articles || []).length) + ' ' + escapeHtml(explainLabel(d)) + '</dd></div>';
       })() +
@@ -879,7 +887,7 @@
         '<dl class="srcbox__meta">' +
           '<div><dt>النسخة</dt><dd>' + escapeHtml(mm.version) + '</dd></div>' +
           '<div><dt>تاريخ التحقق</dt><dd>' + escapeHtml(mm.retrieved) + '</dd></div>' +
-          '<div><dt>إجمالي المواد</dt><dd>' + toArabicDigits(mm.total) + ' مادة</dd></div>' +
+          '<div><dt>إجمالي المواد</dt><dd>' + cntAr(mm.total, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</dd></div>' +
           (mm.forceDate ? '<div><dt>السريان</dt><dd>' + escapeHtml(mm.forceDate) + '</dd></div>' : '') +
           (mm.independent ? '<div><dt>استقلال المصادر</dt><dd>' + escapeHtml(mm.independent) + '</dd></div>' : '') +
         '</dl>' +
@@ -995,7 +1003,7 @@
       html += '<section class="rep-block" id="repealed">' +
         '<div class="rep-head">' +
           '<h2>المواد الملغاة</h2>' +
-          '<span class="chip chip--repealed">' + toArabicDigits(rp.length) + ' مادة ملغاة</span>' +
+          '<span class="chip chip--repealed">' + cntAr(rp.length, 'مادة ملغاة واحدة', 'مادتان ملغاتان', 'مواد ملغاة', 'مادة ملغاة') + '</span>' +
         '</div>' +
         '<p class="rep-note">هذه المواد ليست جزءاً من القانون الساري. والنص المعروض هو النص القديم قبل الإلغاء، نقلًا عن الجريدة الرسمية، وسبب الإلغاء وسنته من نسخة مركز معلومات محكمة النقض. وتبقى ظاهرة هنا وفي البحث للتوثيق، ولا تُحسب ضمن مواد القانون النافذة.</p>' +
 
@@ -1184,7 +1192,7 @@
         var inCat = (L.documents || []).filter(function (d) { return d.cat === catId; });
         inCat.sort(function (a, b) { return String(a.title).localeCompare(String(b.title), 'ar'); });
         headEl.innerHTML = '<h1>' + escapeHtml(ccat.name) + '</h1><p>' +
-          toArabicDigits(inCat.length) + ' مستند في القسم ده. اكتب كلمة أو رقم مادة أعلاه لتضييق النتيجة.</p>';
+          cntAr(inCat.length, 'مستند واحد', 'مستندان', 'مستندات', 'مستنداً') + ' في القسم ده. اكتب كلمة أو رقم مادة أعلاه لتضييق النتيجة.</p>';
         if (!inCat.length) {
           listEl.innerHTML = '<div class="empty">' + icon('search') +
             '<h2>لا توجد مستندات في هذا القسم</h2><p>جرّب قسمًا آخر من عوامل التصفية أعلاه.</p></div>';
@@ -1208,8 +1216,8 @@
         return;
       }
       var hits = articleHits(num, catId);
-      headEl.innerHTML = '<h1>المادة رقم ' + toArabicDigits(num) + '</h1><p>' + toArabicDigits(hits.length) +
-        ' نتيجة في ' + toArabicDigits((L.documents || []).length) + ' مستند' + (catId ? ' داخل ' + escapeHtml(cat(catId).name) : '') + '</p>';
+      headEl.innerHTML = '<h1>المادة رقم ' + toArabicDigits(num) + '</h1><p>' + cntAr(hits.length, 'نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة') +
+        ' في ' + cntAr((L.documents || []).length, 'مستند واحد', 'مستندان', 'مستندات', 'مستنداً') + (catId ? ' داخل ' + escapeHtml(cat(catId).name) : '') + '</p>';
       if (!hits.length) {
         listEl.innerHTML = '<div class="empty">' + icon('search') + '<h2>لا توجد مادة بهذا الرقم</h2><p>هذا الرقم غير موجود في القوانين المحمّلة. جرّب رقمًا آخر، أو ابحث بالكلمة.</p></div>';
         return;
@@ -1248,7 +1256,7 @@
           '<div class="result__top"><span class="branch-tag">' + escapeHtml(b.short) + '</span><span class="chip chip--demo">نموذج</span></div>' +
           '<h2>' + escapeHtml(ct.name) + '</h2>' +
           '<p class="result__snippet">' + escapeHtml(ct.desc) + '</p>' +
-          '<div class="result__foot"><span>' + toArabicDigits((ct.docs || []).length) + ' مادة مرتبطة</span><span class="go">افتح نوع القضية ←</span></div>' +
+          '<div class="result__foot"><span>' + cntAr((ct.docs || []).length, 'مادة مرتبطة واحدة', 'مادتان مرتبطتان', 'مواد مرتبطة', 'مادة مرتبطة') + '</span><span class="go">افتح نوع القضية ←</span></div>' +
         '</a>';
       }).join('');
       return;
@@ -1257,7 +1265,7 @@
     if (scope === 'meaning') {
       var mres = meaningSearch(q, catId);
       headEl.innerHTML = '<h1>البحث بالمعنى: «' + escapeHtml(q) + '»</h1>' +
-        '<p>' + toArabicDigits(mres.length) + ' مادة أقرب إلى معنى ما كتبت، ومعها شرحها وما يقابلها من الصيغ.</p>';
+        '<p>' + cntAr(mres.length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' أقرب إلى معنى ما كتبت، ومعها شرحها وما يقابلها من الصيغ.</p>';
       if (!mres.length) {
         listEl.innerHTML = '<div class="empty">' + icon('search') +
           '<h2>لم أجد مادة قريبة</h2><p>جرّب جملة أقصر، أو كلمة واحدة من الموضوع، أو ابحث برقم المادة.</p></div>';
@@ -1288,7 +1296,7 @@
 
     var results = searchAll(q, catId);
     headEl.innerHTML = '<h1>نتائج البحث عن «' + escapeHtml(q) + '»</h1>' +
-      '<p>' + toArabicDigits(results.length) + ' مستند' +
+      '<p>' + cntAr(results.length, 'مستند واحد', 'مستندان', 'مستندات', 'مستنداً') +
       (catId ? ' في ' + escapeHtml(cat(catId).name) : '') + '</p>';
 
     if (!results.length) {
@@ -1310,8 +1318,8 @@
         '<h2>' + highlight(d.title, q) + ' <span class="sub">' + highlight(d.subtitle || '', q) + '</span></h2>' +
         '<p class="result__snippet">' + highlight(r.snippet, q) + '</p>' +
         '<div class="result__foot">' +
-          '<span>' + toArabicDigits((d.articles || []).length) + ' مادة</span>' +
-          (r.hits ? '<span>' + toArabicDigits(r.hits) + ' تطابق داخل النصوص</span>' : '') +
+          '<span>' + cntAr((d.articles || []).length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</span>' +
+          (r.hits ? '<span>' + cntAr(r.hits, 'تطابق واحد', 'تطابقان', 'تطابقات', 'تطابقاً') + ' داخل النصوص</span>' : '') +
           '<span class="go">فتح المستند ←</span>' +
         '</div>' +
       '</a>';
@@ -1363,7 +1371,7 @@
           '</div>' +
           '<p class="book__note">' + escapeHtml(b.note) + '</p>' +
           '<details class="book__toc">' +
-            '<summary>الفهرس — ' + toArabicDigits((b.toc || []).length) + ' أبواب</summary>' +
+            '<summary>الفهرس — ' + cntAr((b.toc || []).length, 'باب واحد', 'بابان', 'أبواب', 'باباً') + '</summary>' +
             '<ol>' + (b.toc || []).map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ol>' +
           '</details>' +
         '</div>' +
@@ -1507,9 +1515,9 @@
       var cGovs = {};
       cItems.forEach(function (c) { cGovs[c.gov] = 1; });
       cov.textContent = D.coverage
-        .replace('{courts}', toArabicDigits(cItems.length))
-        .replace('{govs}', toArabicDigits(Object.keys(cGovs).length))
-        .replace('{outlets}', toArabicDigits((D.notary && D.notary.total) || 0));
+        .replace('{courts}', cntAr(cItems.length, 'محكمة واحدة', 'محكمتان', 'محاكم', 'محكمة') +
+          ' في ' + cntAr(Object.keys(cGovs).length, 'محافظة واحدة', 'محافظتين', 'محافظات', 'محافظة'))
+        .replace('{outlets}', cntAr((D.notary && D.notary.total) || 0, 'منفذ واحد', 'منفذان', 'منافذ', 'منفذاً'));
     }
     host.innerHTML = (D.sections || []).map(function (sec) {
       return '<h2 class="about-h2" style="margin-top:22px">' + escapeHtml(sec.title) + '</h2>' +
@@ -1528,7 +1536,37 @@
     }).join('') +
     renderCourts(D) +
     renderNotary(D) +
-    renderNotary2021(D);
+    renderNotary2021(D) +
+    renderNotaryPost(D);
+  }
+
+  function renderNotaryPost(D) {
+    var N = D.notaryPost;
+    if (!N || !(N.items || []).length) return '';
+    var groups = {};
+    (N.items || []).forEach(function (o) { (groups[o.gov] = groups[o.gov] || []).push(o); });
+    var govs = Object.keys(groups).sort(function (a, b) { return groups[b].length - groups[a].length || a.localeCompare(b, 'ar'); });
+    return '<h2 class="about-h2" style="margin-top:30px">' + escapeHtml(N.title) + '</h2>' +
+      '<p class="doc-sub">' + escapeHtml(N.intro || '') + '</p>' +
+      '<p class="cat-note" style="margin-bottom:12px">' +
+        cntAr(N.items.length, 'منفذ بريدي واحد', 'منفذان بريديان', 'منافذ بريدية', 'منفذاً بريدياً') + ' في ' +
+        cntAr(govs.length, 'محافظة واحدة', 'محافظتين', 'محافظات', 'محافظة') + '، منقولة من الكتيب كما هي. ' +
+        '<a href="' + escapeHtml(N.sourceUrl) + '" target="_blank" rel="noopener">افتح نسخة الكتيب (PDF) ←</a>' +
+      '</p>' +
+      (N.pagesNote ? '<p class="cat-note" style="margin-bottom:12px">' + escapeHtml(N.pagesNote) + '</p>' : '') +
+      govs.map(function (g) {
+        return '<details class="card" style="margin-bottom:10px">' +
+          '<summary style="cursor:pointer;font-weight:700;font-size:16px">' + escapeHtml(g) +
+            ' <span class="chip chip--ghost">' + cntAr(groups[g].length, 'منفذ واحد', 'منفذان', 'منافذ', 'منفذاً') + '</span>' +
+            ' <span class="chip chip--ghost">٢٠٢١</span></summary>' +
+          '<div style="margin-top:10px">' + groups[g].map(function (o) {
+            return '<article style="border-top:1px solid var(--line);padding:10px 0">' +
+              '<h3 style="margin:0 0 4px;font-size:15.5px">' + escapeHtml(o.name) +
+                ' <span class="chip chip--ghost" style="font-weight:400">م ' + toArabicDigits(o.no || '') + '</span></h3>' +
+              (o.address ? '<p class="cat-note" style="margin:0">' + escapeHtml(o.address) + '</p>' : '') +
+              '</article>';
+          }).join('') + '</div></details>';
+      }).join('');
   }
 
   function renderNotary2021(D) {
@@ -1540,15 +1578,16 @@
     return '<h2 class="about-h2" style="margin-top:30px">' + escapeHtml(N.title) + '</h2>' +
       '<p class="doc-sub">' + escapeHtml(N.intro || '') + '</p>' +
       '<p class="cat-note" style="margin-bottom:12px">' +
-        toArabicDigits(N.total) + ' مقراً في ' + toArabicDigits(govs.length) + ' محافظات، منقولة من الكتيب كما هي. ' +
+        cntAr(N.total, 'مقر واحد', 'مقران', 'مقار', 'مقراً') + ' في ' +
+        cntAr(govs.length, 'محافظة واحدة', 'محافظتين', 'محافظات', 'محافظة') + '، منقولة من الكتيب كما هي. ' +
         '<a href="' + escapeHtml(N.sourceUrl) + '" target="_blank" rel="noopener">افتح نسخة الكتيب (PDF) ←</a>' +
       '</p>' +
-      '<p class="cat-note" style="margin-bottom:12px">' + escapeHtml(N.source) + '. والأصل منشور على موقع وزارة التخطيط: ' +
-        '<span dir="ltr" style="word-break:break-all">' + escapeHtml(N.sourceUrlOriginal || '') + '</span></p>' +
+      '<p class="cat-note" style="margin-bottom:12px">' + escapeHtml(N.source) +
+        '. والأصل منشور على موقع وزارة التخطيط والتعاون الدولي (mpbs.gov.eg) في قسم التقارير والأبحاث.</p>' +
       govs.map(function (g) {
         return '<details class="card" style="margin-bottom:10px">' +
           '<summary style="cursor:pointer;font-weight:700;font-size:16px">' + escapeHtml(g) +
-            ' <span class="chip chip--ghost">' + toArabicDigits(groups[g].length) + ' مقر</span>' +
+            ' <span class="chip chip--ghost">' + cntAr(groups[g].length, 'مقر واحد', 'مقران', 'مقار', 'مقراً') + '</span>' +
             ' <span class="chip chip--ghost">٢٠٢١</span></summary>' +
           '<div style="margin-top:10px">' + groups[g].map(function (o) {
             return '<article style="border-top:1px solid var(--line);padding:10px 0">' +
@@ -1568,7 +1607,8 @@
     return '<h2 class="about-h2" style="margin-top:30px">' + escapeHtml(N.title) + '</h2>' +
       '<p class="doc-sub">' + escapeHtml(N.intro || '') + '</p>' +
       '<p class="cat-note" style="margin-bottom:12px">' +
-        toArabicDigits(N.total) + ' منفذاً في ' + toArabicDigits(govs.length) + ' محافظة كما تنشرها البوابة' +
+        cntAr(N.total, 'منفذ واحد', 'منفذان', 'منافذ', 'منفذاً') + ' في ' +
+        cntAr(govs.length, 'محافظة واحدة', 'محافظتين', 'محافظات', 'محافظة') + ' كما تنشرها البوابة' +
         (N.closed ? '، ومنها ' + toArabicDigits(N.closed) + ' يذكر المصدر نفسه أنه أُغلق' : '') +
         (N.noMap ? '، ومنها ' + toArabicDigits(N.noMap) + ' بلا رابط خريطة لأن إحداثياتها المنشورة لا تقع في موضعها الصحيح' : '') + '. ' +
         '<a href="' + escapeHtml(N.sourceUrl) + '" target="_blank" rel="noopener">' + escapeHtml(N.source) + ' ←</a>' +
@@ -1576,7 +1616,7 @@
       govs.map(function (g) {
         return '<details class="card" style="margin-bottom:10px">' +
           '<summary style="cursor:pointer;font-weight:700;font-size:16px">' + escapeHtml(g) +
-            ' <span class="chip chip--ghost">' + toArabicDigits(groups[g].length) + ' منفذ</span></summary>' +
+            ' <span class="chip chip--ghost">' + cntAr(groups[g].length, 'منفذ واحد', 'منفذان', 'منافذ', 'منفذاً') + '</span></summary>' +
           '<div style="margin-top:10px">' + groups[g].map(function (o) {
             var map = (o.lat && o.lon) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.lat + ',' + o.lon) : '';
             return '<article style="border-top:1px solid var(--line);padding:10px 0">' +
@@ -1600,13 +1640,14 @@
     (C.items || []).forEach(function (c) { (groups[c.gov] = groups[c.gov] || []).push(c); });
     var govs = Object.keys(groups).sort(function (a, b) { return groups[b].length - groups[a].length || a.localeCompare(b, 'ar'); });
     return '<h2 class="about-h2" style="margin-top:26px">المحاكم في المحافظات</h2>' +
-      '<p class="doc-sub">' + toArabicDigits(C.items.length) + ' محكمة في ' + toArabicDigits(govs.length) + ' محافظة، بالاسم والدرجة والعنوان كما تنشره وزارة العدل.</p>' +
+      '<p class="doc-sub">' + cntAr(C.items.length, 'محكمة واحدة', 'محكمتان', 'محاكم', 'محكمة') + ' في ' +
+        cntAr(govs.length, 'محافظة واحدة', 'محافظتين', 'محافظات', 'محافظة') + '، بالاسم والدرجة والعنوان كما تنشره وزارة العدل.</p>' +
       '<p class="cat-note" style="margin-bottom:12px">' + escapeHtml(C.note || '') +
         ' <a href="' + escapeHtml(C.sourceUrl || 'https://moj.gov.eg/') + '" target="_blank" rel="noopener">' + escapeHtml(C.source || 'المصدر') + ' ←</a></p>' +
       govs.map(function (g) {
         return '<details class="card" style="margin-bottom:10px">' +
           '<summary style="cursor:pointer;font-weight:700;font-size:16px">' + escapeHtml(g) +
-            ' <span class="chip chip--ghost">' + toArabicDigits(groups[g].length) + ' محكمة</span></summary>' +
+            ' <span class="chip chip--ghost">' + cntAr(groups[g].length, 'محكمة واحدة', 'محكمتان', 'محاكم', 'محكمة') + '</span></summary>' +
           '<div style="margin-top:10px">' + groups[g].map(function (c) {
             var map = (c.lat && c.long) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.lat + ',' + c.long) : '';
             return '<article style="border-top:1px solid var(--line);padding:10px 0">' +
@@ -1794,15 +1835,15 @@
       var D = window.LAW_DATA || {};
       var lawIds = Object.keys(D);
       var totalSum = lawIds.reduce(function (a, id) { return a + Object.keys(D[id].explain || {}).length; }, 0);
-      html = '<p class="doc-sub" style="margin-bottom:12px">' + toArabicDigits(totalSum) +
-        ' شرحاً في ' + toArabicDigits(lawIds.length) + ' قانوناً. اختر قانوناً لعرض شروحه مرتبة على أرقام المواد.</p>' +
+      html = '<p class="doc-sub" style="margin-bottom:12px">' + cntAr(totalSum, 'شرح واحد', 'شرحان', 'شروح', 'شرحاً') +
+        ' في ' + cntAr(lawIds.length, 'قانون واحد', 'قانونان', 'قوانين', 'قانوناً') + '. اختر قانوناً لعرض شروحه مرتبة على أرقام المواد.</p>' +
         '<div class="stu-grid">' + lawIds.map(function (id) {
           var m = D[id].meta || {}, n = Object.keys(D[id].explain || {}).length;
           return '<a class="stu-card" href="summaries.html?law=' + encodeURIComponent(id) + '">' +
             '<div class="stu-card__top"><span class="branch-tag">' + escapeHtml(m.status || '') + '</span>' +
-            '<span class="chip chip--ok">' + toArabicDigits(n) + ' شرح</span></div>' +
+            '<span class="chip chip--ok">' + cntAr(n, 'شرح واحد', 'شرحان', 'شروح', 'شرحاً') + '</span></div>' +
             '<h3>' + escapeHtml(m.title || id) + '</h3>' +
-            '<p>' + toArabicDigits((D[id].articles || []).length) + ' مادة · ' + toArabicDigits(n) + ' شرح</p>' +
+            '<p>' + cntAr((D[id].articles || []).length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' · ' + cntAr(n, 'شرح واحد', 'شرحان', 'شروح', 'شرحاً') + '</p>' +
           '</a>';
         }).join('') + '</div>';
     } else if (tab === 'breakdown') {
@@ -1870,7 +1911,7 @@
           if (!qs.length) return '';
           shown += qs.length;
           return '<section class="qbank">' +
-            '<h2 class="about-h2">' + escapeHtml(pack.law_title) + ' <span class="sub">' + toArabicDigits(qs.length) + ' سؤالاً</span></h2>' +
+            '<h2 class="about-h2">' + escapeHtml(pack.law_title) + ' <span class="sub">' + cntAr(qs.length, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالاً') + '</span></h2>' +
             '<p class="doc-sub" style="margin:-4px 0 10px">' + escapeHtml(pack.law_status || '') +
               (pack.law_version ? ' · ' + escapeHtml(pack.law_version) : '') + '</p>' +
             qs.map(function (q) {
@@ -1893,7 +1934,7 @@
           '</section>';
         }).join('');
 
-        html = chips + lawSel + '<p class="doc-sub" style="margin-bottom:10px">' + toArabicDigits(shown) + ' سؤالاً معروضاً من ' + toArabicDigits(total) + '.</p>' + sections;
+        html = chips + lawSel + '<p class="doc-sub" style="margin-bottom:10px">' + cntAr(shown, 'سؤال واحد معروض', 'سؤالان معروضان', 'أسئلة معروضة', 'سؤالاً معروضاً') + ' من ' + toArabicDigits(total) + '.</p>' + sections;
       }
     } else {
       var SC = window.STUDY_CASES || null;
@@ -1906,8 +1947,8 @@
         html = '<div class="notice" style="margin-bottom:14px"><div>' +
           'الوقائع أدناه افتراضية من إعداد المكتبة للتدريب، ولا تشير إلى أشخاص أو وقائع حقيقية، وليست رأيًا قانونيًا في نزاع قائم. ' +
           'والحلول المعروضة تدريب على تطبيق النصوص المنشورة في المكتبة.</div></div>' +
-          '<p class="doc-sub" style="margin-bottom:12px">' + toArabicDigits(cases.length) + ' قضية في ' +
-          toArabicDigits(Object.keys(groups).length) + ' قانوناً. اختر قضية لعرض التكييف والمواد والدفوع ونموذج الإجابة.</p>' +
+          '<p class="doc-sub" style="margin-bottom:12px">' + cntAr(cases.length, 'قضية واحدة', 'قضيتان', 'قضايا', 'قضية') + ' في ' +
+          cntAr(Object.keys(groups).length, 'قانون واحد', 'قانونان', 'قوانين', 'قانوناً') + '. اختر قضية لعرض التكييف والمواد والدفوع ونموذج الإجابة.</p>' +
           Object.keys(groups).map(function (lawId) {
             return '<h2 class="about-h2" style="margin-top:22px">' + escapeHtml(lawShort(lawId)) + '</h2>' +
               groups[lawId].map(function (c) {
@@ -2016,7 +2057,7 @@
       if (!nRep) { (d.repealed || []).forEach(function (r) { nRep += (r.to - r.from + 1); }); }
       d.fields = (d.fields || []).map(function (f) {
         if (f.k === 'الحالة') return { k: 'الحالة', v: (d.meta && d.meta.status) || 'ساري' };
-        if (f.k === 'عدد المواد') return { k: 'عدد المواد', v: toArabicDigits(nArts) + ' مادة' + (nRep ? ' (+' + toArabicDigits(nRep) + ' ملغاة)' : '') };
+        if (f.k === 'عدد المواد') return { k: 'عدد المواد', v: cntAr(nArts, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + (nRep ? ' (+' + toArabicDigits(nRep) + ' ملغاة)' : '') };
         return f;
       });
     });

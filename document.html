@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة مستند — المكتبة القانونية المصرية</title>
+<meta name="theme-color" content="#0d4a41">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="document">
+
+<div class="progress"><div class="progress__bar" id="progress-bar"></div></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>نسخة أولية — كل نص معلّم: «نموذج» أو «موثّق»</span>
+    <a href="about.html">عن المكتبة</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/>
+          <path d="m5 7-3 7h6L5 7Z"/><path d="m19 7-3 7h6l-3-7Z"/>
+        </svg>
+      </span>
+      <span>المكتبة القانونية المصرية
+        <small>نموذج أولي · نسخة للعرض</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="search.html?cat=laws" aria-current="page">التشريعات</a>
+      <a href="cases.html">أنواع القضايا</a>
+      <a href="forms.html">الصيغ</a>
+      <a href="procedures.html">الإجراءات</a>
+      <a href="students.html">ركن الطلاب</a>
+      <a href="references.html">مراجع المحامين</a>
+      <a href="principles.html">المبادئ</a>
+      <a href="search.html">بحث</a>
+    </nav>
+
+    <form class="header-search" action="search.html" role="search">
+      <div class="searchbox__field" style="box-shadow:none;padding:0 6px">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input name="q" type="text" inputmode="search" placeholder="ابحث في المكتبة…" aria-label="بحث في المكتبة">
+      </div>
+    </form>
+
+    <div class="header-actions">
+      <a class="icon-btn" href="search.html" aria-label="بحث">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="doc-head">
+  <div class="wrap" id="doc-head"></div>
+</section>
+
+<noscript>
+  <div class="wrap" style="padding-block:18px">
+    <div class="notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      <div>هذا النموذج يعتمد على JavaScript لعرض المستندات ونتائج البحث. فعّل JavaScript في المتصفح لتراه كاملًا.</div>
+    </div>
+  </div>
+</noscript>
+
+<main class="doc-body">
+  <div class="wrap">
+
+    <button class="index-trigger" id="btn-index" type="button">
+      <strong>فهرس المواد</strong>
+      <span class="chip chip--ghost" style="font-size:11.5px">اضغط للانتقال لمادة</span>
+    </button>
+
+    <div class="doc-layout">
+      <aside class="index-col">
+        <div class="index-card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+            فهرس المواد
+          </h3>
+          <ul class="index-list" id="index-list"></ul>
+        </div>
+      </aside>
+
+      <div class="article-col">
+        <div class="article-body" id="doc-body"></div>
+        <div class="doc-nav" id="doc-nav"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-label="فهرس المواد">
+  <div class="sheet__scrim" data-close></div>
+  <div class="sheet__panel">
+    <div class="sheet__head">
+      <strong>فهرس المواد</strong>
+      <button class="icon-btn" data-close aria-label="إغلاق">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></svg>
+      </button>
+    </div>
+    <ul class="index-list" id="sheet-list" style="max-height:60vh"></ul>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© ٢٠٢٦ — نسخة تجريبية، لا تُستخدم كمرجع قانوني.</span>
+      <span>تصميم وتطوير: <a href="about.html">عبد الرحيم البدري</a> · <span dir="ltr">Abdalrhym Albadry</span></span>
+      <span><a href="index.html">العودة إلى الرئيسية</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/library.js"></script>
+<script src="assets/js/laws-data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pwa.js" defer></script>
+</body>
+</html>

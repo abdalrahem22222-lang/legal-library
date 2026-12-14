@@ -283,6 +283,8 @@
     var qcIds = Object.keys(queryConcepts);
     if (!qcIds.length) return [];
     var anchors = SY.anchors || {};
+    /* رأس السؤال: المفهوم الذي يسمّي التصرف أو الجزاء المطلوب (فسخ، بطلان، تعويض، فصل، نفقة…) */
+    var heads = (SY.head || []).filter(function (cid) { return queryConcepts[cid]; });
 
     /* 2) تمريرة أولى: تكرار المفاهيم في المواد، لحساب وزن كل مفهوم (الأندر أثقل) */
     var N = 0, df = {};
@@ -333,7 +335,7 @@
         });
         if (tf) {
           covered++;
-          var w = idf[cid] * queryConcepts[cid];
+          var w = idf[cid] * queryConcepts[cid] * (heads.indexOf(cid) > -1 ? 3 : 1);
           score += w * (1 + Math.log(tf));
           /* المادة التي تفتتح بتعريف المفهوم أقرب إلى مركزه */
           if (firstAt > -1 && firstAt < 60) score += w * 0.8;
@@ -346,7 +348,7 @@
         var list = (anchors[cid] || []);
         for (var k = 0; k < list.length; k++) {
           if (list[k][0] === d.id && String(list[k][1]) === String(a.n)) {
-            anchorBonus0 += 400 / (1 + k * 0.4);
+            anchorBonus0 += (heads.indexOf(cid) > -1 ? 1000 : 400) / (1 + k * 0.4);
             if (why.indexOf(cid) === -1) why.push(cid);
           }
         }

@@ -314,7 +314,7 @@
         '<span class="chip chip--ghost">' + escapeHtml(c.short) + '</span>' +
         (yr ? '<span class="chip chip--gold">' + escapeHtml(yr) + '</span>' : '') +
         '<span class="chip chip--ok">' + icon('list') + ' ' + toArabicDigits(arts) + ' مادة</span>' +
-        (ex ? '<span class="chip chip--ok">' + toArabicDigits(ex) + ' شرح مبدئي</span>' : '<span class="chip chip--demo">من غير شرح</span>') +
+        (ex ? '<span class="chip chip--ok">' + toArabicDigits(ex) + ' شرح</span>' : '<span class="chip chip--demo">من غير شرح</span>') +
         (status ? '<span class="chip ' + (/ملغى|مؤجل/.test(status) ? 'chip--repealed' : 'chip--ok') + '">' + escapeHtml(status) + '</span>' : '') +
       '</div>' +
       '<h3>' + escapeHtml(d.title) + ' <span class="sub">' + escapeHtml(d.subtitle || '') + '</span></h3>' +
@@ -591,8 +591,8 @@
         var ex = (ld && ld.explain) || {};
         var exCount = 0;
         Object.keys(ex).forEach(function (k) { if (String(ex[k] || '').trim()) exCount++; });
-        if (exCount) return '<div><dt>الشروح</dt><dd>' + toArabicDigits(exCount) + ' شرح مبدئي</dd></div>';
-        if (d.full) return '<div><dt>الشرح</dt><dd>لسه مش مضاف للقانون ده</dd></div>';
+        if (exCount) return '<div><dt>الشروح</dt><dd>' + toArabicDigits(exCount) + ' شرح</dd></div>';
+        if (d.full) return '<div><dt>الشرح</dt><dd>غير مضاف إلى هذا القانون</dd></div>';
         return '<div><dt>الشروح</dt><dd>' + toArabicDigits((d.articles || []).length) + ' ' + escapeHtml(explainLabel(d)) + '</dd></div>';
       })() +
       '</dl>' +
@@ -718,11 +718,11 @@
           '<span class="article__label">' + escapeHtml(a.label || articleLabel(a.n)) + '</span>' +
           (a.verified
             ? '<a class="article__verified article__verified--' + (a.level || 'both') + '" href="#sources" title="' +
-                (a.level === 'both' ? 'النص اتقابل مع نسختين منشورتين' : (a.level === 'current' ? 'النص مطابق لنسخة واحدة منشورة' : 'المادة محتاجة مراجعة بشرية')) +
+                (a.level === 'both' ? 'النص مقابَل بنسختين منشورتين' : (a.level === 'current' ? 'النص مطابق لنسخة واحدة منشورة' : 'المادة تحتاج مراجعة بشرية')) +
               '">' + icon('check') + ' ' +
               levelLabel(d, a.level) + '</a>'
             : '<span class="article__demo">نموذج</span>') +
-          '<a class="article__pr" href="' + principlesUrl(d) + '" target="_blank" rel="noopener" title="ابحث عن مبادئ المادة دي في موقع محكمة النقض (اشتراك)">مبادئ</a>' +
+          '<a class="article__pr" href="' + principlesUrl(d) + '" target="_blank" rel="noopener" title="ابحث عن مبادئ هذه المادة في موقع محكمة النقض (اشتراك)">مبادئ</a>' +
           '<button class="article__copy" data-copy="' + id + '" aria-label="نسخ رابط المادة" title="نسخ رابط المادة">' + icon('link') + '</button>' +
         '</div>' +
         (a.text || []).map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
@@ -734,10 +734,10 @@
           }).join('') + '</div>' : '') +
         ((full && es.state === 'none') ? '' : '<div class="explain">' +
           '<div class="explain__head">' +
-            '<span class="explain__chip">' + escapeHtml(es.state === 'summary' ? 'شرح مبدئي محتاج مراجعة' : (es.state === 'flagged' ? 'محتاج مراجعة' : 'لسه من غير شرح')) + '</span>' +
+            '<span class="explain__chip">' + escapeHtml(es.state === 'summary' ? 'شرح محتاج مراجعة' : (es.state === 'flagged' ? 'محتاج مراجعة' : 'من غير شرح')) + '</span>' +
             '<span class="explain__for">' + escapeHtml(a.label || articleLabel(a.n) || '') + '</span>' +
           '</div>' +
-          '<p class="explain__body">' + escapeHtml(es.state === 'summary' ? es.text : (es.state === 'flagged' ? 'الشرح موقوف على المادة دي: معناها محتاج مراجعة بشرية قبل أي تبسيط.' : 'لسه مااتكتبش شرح للمادة دي.')) + '</p>' +
+          '<p class="explain__body">' + escapeHtml(es.state === 'summary' ? es.text : (es.state === 'flagged' ? 'الشرح موقوف على هذه المادة: معناها يحتاج مراجعة بشرية قبل أي تبسيط.' : 'لا يوجد شرح لهذه المادة.')) + '</p>' +
         '</div>') +
       '</article>';
     });
@@ -959,7 +959,7 @@
           toArabicDigits(inCat.length) + ' مستند في القسم ده. اكتب كلمة أو رقم مادة فوق لو عايز تضيّق النتيجة.</p>';
         if (!inCat.length) {
           listEl.innerHTML = '<div class="empty">' + icon('search') +
-            '<h2>مفيش مستندات في القسم ده لسه</h2><p>جرّب قسم تاني من الفلاتر فوق.</p></div>';
+            '<h2>لا توجد مستندات في هذا القسم</h2><p>جرّب قسمًا آخر من عوامل التصفية أعلاه.</p></div>';
           return;
         }
         listEl.innerHTML = '<div class="docs">' + inCat.map(docRow).join('') + '</div>';
@@ -983,7 +983,7 @@
       headEl.innerHTML = '<h1>المادة رقم ' + toArabicDigits(num) + '</h1><p>' + toArabicDigits(hits.length) +
         ' نتيجة في ' + toArabicDigits((L.documents || []).length) + ' مستند' + (catId ? ' داخل ' + escapeHtml(cat(catId).name) : '') + '</p>';
       if (!hits.length) {
-        listEl.innerHTML = '<div class="empty">' + icon('search') + '<h2>مفيش مادة بالرقم ده</h2><p>الرقم ده مش موجود في القوانين المحمّلة. جرّب رقم تاني، أو ابحث بالكلمة.</p></div>';
+        listEl.innerHTML = '<div class="empty">' + icon('search') + '<h2>لا توجد مادة بهذا الرقم</h2><p>هذا الرقم غير موجود في القوانين المحمّلة. جرّب رقمًا آخر، أو ابحث بالكلمة.</p></div>';
         return;
       }
       listEl.innerHTML = hits.map(function (h) {
@@ -1011,7 +1011,7 @@
       var pts = principleHits(q, catId);
       headEl.innerHTML = '<h1>مبادئ وأنواع قضايا عن «' + escapeHtml(q) + '»</h1><p>' + toArabicDigits(pts.length) + ' نوع قضية مرتبط</p>';
       if (!pts.length) {
-        listEl.innerHTML = '<div class="empty">' + icon('gavel') + '<h2>مفيش مبدأ مطابق</h2><p>جرّب: «تعويض»، «فصل»، «نفقة»، «إخلاء»، «شيك»، «قرار إداري».</p></div>';
+        listEl.innerHTML = '<div class="empty">' + icon('gavel') + '<h2>لا يوجد مبدأ مطابق</h2><p>جرّب: «تعويض»، «فصل»، «نفقة»، «إخلاء»، «شيك»، «قرار إداري».</p></div>';
         return;
       }
       listEl.innerHTML = pts.map(function (ct) {
@@ -1080,7 +1080,7 @@
 
     if (!books.length) {
       list.innerHTML = '<div class="empty">' + icon('books') +
-        '<h2>لا توجد كتب في الموضوع ده</h2><p>جرّب موضوع تاني.</p></div>';
+        '<h2>لا توجد كتب في هذا الموضوع</h2><p>جرّب موضوعًا آخر.</p></div>';
       return;
     }
 
@@ -1135,7 +1135,7 @@
     }
 
     if (!items.length) {
-      list.innerHTML = '<div class="empty">' + icon('memo') + '<h2>لا يوجد شيء هنا</h2><p>جرّب نوع تاني.</p></div>';
+      list.innerHTML = '<div class="empty">' + icon('memo') + '<h2>لا يوجد شيء هنا</h2><p>جرّب نوعًا آخر.</p></div>';
       return;
     }
 

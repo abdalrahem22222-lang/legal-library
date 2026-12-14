@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /guide.html
+
+Sitemap: https://abdalrahem22222-lang.github.io/legal-library/sitemap.xml

@@ -1541,6 +1541,7 @@
               '<h3 style="margin:0 0 4px;font-size:15.5px">' + escapeHtml(c.name) + '</h3>' +
               '<p class="cat-note" style="margin:0 0 6px">' + escapeHtml(c.degree || '') +
                 (c.address ? ' — ' + escapeHtml(c.address) : '') + '</p>' +
+              (c.note ? '<p class="cat-note" style="margin:0 0 6px">' + escapeHtml(c.note) + '</p>' : '') +
               '<div class="form-tools">' +
                 (c.url ? '<a class="btn btn--ghost btn--sm" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener">صفحة المحكمة على البوابة</a>' : '') +
                 (map ? '<a class="btn btn--ghost btn--sm" href="' + escapeHtml(map) + '" target="_blank" rel="noopener">الموقع على الخريطة</a>' : '') +

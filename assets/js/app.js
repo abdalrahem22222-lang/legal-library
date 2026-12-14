@@ -337,7 +337,8 @@
     { name: 'الإجراءات والأوراق', href: 'procedures.html' },
     { name: 'ركن الطلاب', href: 'students.html' },
     { name: 'مراجع المحامين', href: 'references.html' },
-    { name: 'المبادئ', href: 'principles.html' }
+    { name: 'المبادئ', href: 'principles.html' },
+    { name: 'الخدمات والمصادر', href: 'services.html' }
   ];
   var MENU_LAWS = [
     { name: 'الدستور', href: 'document.html?id=constitution-2014' },
@@ -705,6 +706,12 @@
       '</div>';
     }
 
+    if (d.meta && d.meta.dupNumbers) {
+      html += '<div class="notice notice--inline" id="dupnotice" style="margin:14px 0">' +
+        '<div><b>أرقام تحمل أكثر من نص في المصدر.</b> ' +
+        'يورد المصدر أكثر من نص تحت ' + toArabicDigits(d.meta.dupNumbers) + ' رقماً في هذا القانون، دون ترقيم فرعي مثبت في النسخة التي بين أيدينا. ' +
+        'وفُصل كل نص في مدخل مستقل مرقّم بترتيبه في المصدر، من غير نسبة أي نص إلى ترقيم لم يثبت.</div></div>';
+    }
     var chapters = d.chapters || [];
     (d.articles || []).forEach(function (a, i) {
       chapters.forEach(function (ch) { if (ch.at === a.n) html += '<div class="chapter">' + escapeHtml(ch.title) + '</div>'; });
@@ -714,7 +721,7 @@
       html += '<article class="article" id="' + id + '">' +
         '<div class="article__head">' +
           (a.n != null ? '<span class="article__num">' + toArabicDigits(a.n) + '</span>' : '') +
-          '<span class="article__label">' + escapeHtml(a.label || articleLabel(a.n)) + '</span>' +
+          '<span class="article__label">' + escapeHtml(a.label_dup || a.label || articleLabel(a.n)) + '</span>' +
           (a.verified
             ? '<a class="article__verified article__verified--' + (a.level || 'both') + '" href="#sources" title="' +
                 (a.level === 'both' ? 'النص مقابَل بنسختين منشورتين' : (a.level === 'current' ? 'النص مطابق لنسخة واحدة منشورة' : 'المادة تحتاج مراجعة بشرية')) +
@@ -1390,19 +1397,81 @@
         '</article>';
       }).join('');
     } else if (tab === 'bank') {
-      var byBranch = {};
-      (L.questions || []).forEach(function (q) { (byBranch[q.branch] = byBranch[q.branch] || []).push(q); });
-      html = (L.branches || []).filter(function (b) { return byBranch[b.id]; }).map(function (b) {
-        return '<section class="qbank">' +
-          '<h2 class="about-h2">' + escapeHtml(b.name) + ' <span class="sub">' + toArabicDigits(byBranch[b.id].length) + ' سؤال</span></h2>' +
-          byBranch[b.id].map(function (q, i) {
-            return '<details class="qa"><summary><span class="qa__n">' + toArabicDigits(i + 1) + '</span>' + escapeHtml(q.q) + '</summary>' +
-              '<p>' + escapeHtml(q.answer) + '</p>' +
-              (q.doc ? '<a class="xref" href="document.html?id=' + encodeURIComponent(q.doc) + '">القانون المرتبط: ' + escapeHtml((docById(q.doc) || {}).title || '') + '</a>' : '') +
-            '</details>';
+      var QB = window.QBANK || null;
+      if (!QB || !QB.index) {
+        html = '<p class="doc-sub">تعذّر تحميل بنك الأسئلة.</p>';
+      } else {
+        var lvName = { both: 'مصدران', current: 'مصدر واحد', auto: 'تشابه آلي — يحتاج مراجعة', check: 'تحتاج مراجعة' };
+        var kindName = { direct: 'مباشر', application: 'تطبيق', breakdown: 'تفكيك' };
+        var kindChip = { direct: 'chip--ok', application: 'chip--ghost', breakdown: 'chip--demo' };
+        /* ربط سؤال المادة بمدخلها الصحيح حين يتشارك رقم واحد أكثر من نص */
+        var artAnchor = function (docId, n, text) {
+          var L = (window.LAW_DATA || {})[docId];
+          if (!L || !L.articles) return '#a' + n;
+          var head = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+          var hit = null;
+          L.articles.forEach(function (a) {
+            if (a[0] !== n) return;
+            if (head && String(a[1] || '').replace(/\s+/g, ' ').trim().indexOf(head) === 0) hit = a;
+          });
+          return '#' + ((hit && hit[5]) ? hit[5] : ('a' + n));
+        };
+        var total = QB.index.total_questions;
+        var qk = params.get('qk') || '';
+        var ql = params.get('ql') || '';
+
+        var chips = '<div class="filters" style="margin-bottom:12px">' +
+          '<a class="filter' + (qk ? '' : ' is-on') + '" href="students.html?tab=bank' + (ql ? '&ql=' + ql : '') + '">الكل <b>' + toArabicDigits(total) + '</b></a>' +
+          ['direct', 'application', 'breakdown'].map(function (k) {
+            var n = 0;
+            Object.keys(QB.laws).forEach(function (id) {
+              (QB.laws[id].questions || []).forEach(function (q) { if (q.kind === k) n++; });
+            });
+            return '<a class="filter' + (qk === k ? ' is-on' : '') + '" href="students.html?tab=bank&qk=' + k + (ql ? '&ql=' + ql : '') + '">' +
+              kindName[k] + ' <b>' + toArabicDigits(n) + '</b></a>';
           }).join('') +
-        '</section>';
-      }).join('');
+          '</div>';
+
+        var lawSel = '<div class="sum-tools" style="margin-bottom:14px"><select id="qb-law" aria-label="اختر قانوناً">' +
+          '<option value="">كل القوانين (' + toArabicDigits(Object.keys(QB.laws).length) + ')</option>' +
+          QB.index.laws.map(function (l) {
+            return '<option value="' + escapeHtml(l.law) + '"' + (ql === l.law ? ' selected' : '') + '>' +
+              escapeHtml(l.title) + ' — ' + toArabicDigits(l.counts.total) + '</option>';
+          }).join('') + '</select></div>';
+
+        var shown = 0;
+        var sections = QB.index.laws.filter(function (l) { return !ql || l.law === ql; }).map(function (l) {
+          var pack = QB.laws[l.law];
+          if (!pack) return '';
+          var qs = (pack.questions || []).filter(function (q) { return !qk || q.kind === qk; });
+          if (!qs.length) return '';
+          shown += qs.length;
+          return '<section class="qbank">' +
+            '<h2 class="about-h2">' + escapeHtml(pack.law_title) + ' <span class="sub">' + toArabicDigits(qs.length) + ' سؤالاً</span></h2>' +
+            '<p class="doc-sub" style="margin:-4px 0 10px">' + escapeHtml(pack.law_status || '') +
+              (pack.law_version ? ' · ' + escapeHtml(pack.law_version) : '') + '</p>' +
+            qs.map(function (q) {
+              return '<details class="qa">' +
+                '<summary><span class="qa__n">' + escapeHtml(q.article_label || '') + '</span>' +
+                  '<span class="chip ' + (kindChip[q.kind] || 'chip--ghost') + '">' + escapeHtml(kindName[q.kind] || q.kind) + '</span> ' +
+                  escapeHtml(q.q) + '</summary>' +
+                '<p>' + escapeHtml(q.answer) + '</p>' +
+                (q.article_text
+                  ? '<div class="qb-art"><div class="qb-art__head">نص المادة ' +
+                      escapeHtml(String(q.article || '')) +
+                      '<span class="chip chip--ghost">' + escapeHtml(lvName[q.article_level] || q.article_level || '') + '</span></div>' +
+                      '<p>' + escapeHtml(q.article_text) + '</p>' +
+                      (q.article_note ? '<div class="article__note">' + escapeHtml(q.article_note) + '</div>' : '') +
+                    '</div>'
+                  : '') +
+                '<a class="xref" href="document.html?id=' + encodeURIComponent(q.doc) + artAnchor(q.doc, q.article, q.article_text) + '">افتح المادة في القانون ←</a>' +
+              '</details>';
+            }).join('') +
+          '</section>';
+        }).join('');
+
+        html = chips + lawSel + '<p class="doc-sub" style="margin-bottom:10px">' + toArabicDigits(shown) + ' سؤالاً معروضاً من ' + toArabicDigits(total) + '.</p>' + sections;
+      }
     } else {
       html = '<div class="stu-grid">' + (L.memos || []).map(function (m) {
         return '<a class="stu-card" href="memos.html#' + m.id + '">' +

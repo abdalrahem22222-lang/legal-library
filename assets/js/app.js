@@ -322,6 +322,120 @@
     '</a>';
   }
 
+
+  /* ---------- قائمة جانبية على كل الصفحات ---------- */
+  var MENU_SECTIONS = [
+    { name: 'الدستور', href: 'search.html?cat=constitution' },
+    { name: 'القوانين واللوائح', href: 'search.html?cat=laws' },
+    { name: 'قرارات جمهورية', href: 'search.html?cat=decrees' },
+    { name: 'أحكام المحاكم', href: 'search.html?cat=judgments' },
+    { name: 'آراء فقهية', href: 'search.html?cat=doctrine' },
+    { name: 'الكتب والمراجع', href: 'books.html' },
+    { name: 'المذكرات والقضايا', href: 'memos.html' },
+    { name: 'أنواع القضايا', href: 'cases.html' },
+    { name: 'الصيغ والعقود', href: 'forms.html' },
+    { name: 'الإجراءات والأوراق', href: 'procedures.html' },
+    { name: 'ركن الطلاب', href: 'students.html' },
+    { name: 'مراجع المحامين', href: 'references.html' },
+    { name: 'المبادئ', href: 'principles.html' }
+  ];
+  var MENU_LAWS = [
+    { name: 'الدستور', href: 'document.html?id=constitution-2014' },
+    { name: 'القانون المدني', href: 'document.html?id=civil-code' },
+    { name: 'قانون العقوبات', href: 'document.html?id=penal-code' },
+    { name: 'المرافعات المدنية والتجارية', href: 'document.html?id=civil-procedure' },
+    { name: 'الإجراءات الجنائية ١٩٥٠', href: 'document.html?id=crim-procedure' },
+    { name: 'الإجراءات الجنائية ٢٠٢٥', href: 'document.html?id=crim-procedure-2025' },
+    { name: 'القانون التجاري', href: 'document.html?id=commerce-law' },
+    { name: 'قانون الشركات', href: 'document.html?id=companies-law' },
+    { name: 'قانون العمل ٢٠٠٣', href: 'document.html?id=labor-law' },
+    { name: 'قانون العمل ٢٠٢٥', href: 'document.html?id=labor-law-2025' },
+    { name: 'الأحوال الشخصية ١٩٢٠', href: 'document.html?id=ps-1920' },
+    { name: 'الأحوال الشخصية ١٩٢٩', href: 'document.html?id=ps-1929' },
+    { name: 'مسائل الأحوال الشخصية', href: 'document.html?id=ps-proc-2000' }
+  ];
+
+  function initDrawer() {
+    var header = document.querySelector('.site-header .wrap');
+    if (!header || document.getElementById('menu-btn')) return;
+
+    var btn = document.createElement('button');
+    btn.id = 'menu-btn';
+    btn.type = 'button';
+    btn.className = 'icon-btn menu-btn';
+    btn.setAttribute('aria-label', 'القائمة');
+    btn.setAttribute('aria-controls', 'drawer');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>';
+    header.insertBefore(btn, header.firstChild);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'drawer';
+    wrap.id = 'drawer';
+    wrap.hidden = true;
+    wrap.innerHTML =
+      '<div class="drawer__scrim" data-close></div>' +
+      '<aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">' +
+        '<div class="drawer__head">' +
+          '<strong id="drawer-title">الأقسام</strong>' +
+          '<button type="button" class="icon-btn" data-close aria-label="إغلاق القائمة">' +
+            '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<nav class="drawer__body" aria-label="أقسام المكتبة">' +
+          '<form class="drawer__search" action="search.html" role="search">' +
+            '<label class="sr-only" for="drawer-q">ابحث في المكتبة</label>' +
+            '<input id="drawer-q" name="q" type="search" placeholder="ابحث باسم قانون أو رقم مادة…" autocomplete="off">' +
+            '<button type="submit" class="btn btn--sm">ابحث</button>' +
+          '</form>' +
+          '<h3>أقسام المكتبة</h3><ul>' +
+            MENU_SECTIONS.map(function (x) { return '<li><a href="' + x.href + '">' + x.name + '</a></li>'; }).join('') +
+          '</ul>' +
+          '<h3>القوانين</h3><ul>' +
+            MENU_LAWS.map(function (x) { return '<li><a href="' + x.href + '">' + x.name + '</a></li>'; }).join('') +
+          '</ul>' +
+        '</nav>' +
+      '</aside>';
+    document.body.appendChild(wrap);
+
+    var panel = wrap.querySelector('.drawer__panel');
+    var lastFocus = null;
+
+    function open() {
+      lastFocus = document.activeElement;
+      wrap.hidden = false;
+      document.documentElement.classList.add('drawer-open');
+      btn.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(function () { wrap.classList.add('is-open'); });
+      panel.focus();
+    }
+    function close() {
+      wrap.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('drawer-open');
+      setTimeout(function () { wrap.hidden = true; }, 180);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function isOpen() { return !wrap.hidden && wrap.classList.contains('is-open'); }
+
+    btn.addEventListener('click', function () { isOpen() ? close() : open(); });
+    wrap.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-close') || e.target.closest('[data-close]')) close();
+    });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      var items = panel.querySelectorAll('a[href], button');
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) close();
+    });
+  }
+
   function renderHome() {
     var catGrid = document.getElementById('cat-grid');
     if (catGrid) {
@@ -1350,7 +1464,8 @@
   /* ---------------- Boot ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
     applyLawData();
-    var page = document.body.getAttribute('data-page');
+    try { initDrawer(); } catch (e) {}
+  var page = document.body.getAttribute('data-page');
     if (page === 'home') renderHome();
     if (page === 'document') { renderDocument(); initSheet(); }
     if (page === 'search') renderSearch();

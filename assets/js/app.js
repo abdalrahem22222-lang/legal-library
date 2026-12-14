@@ -1516,7 +1516,36 @@
               ((it.source && it.source !== it.url) ? '<a class="btn btn--ghost btn--sm" href="' + escapeHtml(it.source) + '" target="_blank" rel="noopener">' + escapeHtml(it.sourceLabel || 'المصدر') + '</a>' : '') +
             '</div></article>';
         }).join('') + '</div>';
-    }).join('');
+    }).join('') +
+    renderCourts(D);
+  }
+
+  function renderCourts(D) {
+    var C = D.courts;
+    if (!C || !(C.items || []).length) return '';
+    var groups = {};
+    (C.items || []).forEach(function (c) { (groups[c.gov] = groups[c.gov] || []).push(c); });
+    var govs = Object.keys(groups).sort(function (a, b) { return groups[b].length - groups[a].length || a.localeCompare(b, 'ar'); });
+    return '<h2 class="about-h2" style="margin-top:26px">المحاكم في المحافظات</h2>' +
+      '<p class="doc-sub">' + toArabicDigits(C.items.length) + ' محكمة في ' + toArabicDigits(govs.length) + ' محافظة، بالاسم والدرجة والعنوان كما تنشره وزارة العدل.</p>' +
+      '<p class="cat-note" style="margin-bottom:12px">' + escapeHtml(C.note || '') +
+        ' <a href="' + escapeHtml(C.sourceUrl || 'https://moj.gov.eg/') + '" target="_blank" rel="noopener">' + escapeHtml(C.source || 'المصدر') + ' ←</a></p>' +
+      govs.map(function (g) {
+        return '<details class="card" style="margin-bottom:10px">' +
+          '<summary style="cursor:pointer;font-weight:700;font-size:16px">' + escapeHtml(g) +
+            ' <span class="chip chip--ghost">' + toArabicDigits(groups[g].length) + ' محكمة</span></summary>' +
+          '<div style="margin-top:10px">' + groups[g].map(function (c) {
+            var map = (c.lat && c.long) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.lat + ',' + c.long) : '';
+            return '<article style="border-top:1px solid var(--line);padding:10px 0">' +
+              '<h3 style="margin:0 0 4px;font-size:15.5px">' + escapeHtml(c.name) + '</h3>' +
+              '<p class="cat-note" style="margin:0 0 6px">' + escapeHtml(c.degree || '') +
+                (c.address ? ' — ' + escapeHtml(c.address) : '') + '</p>' +
+              '<div class="form-tools">' +
+                (c.url ? '<a class="btn btn--ghost btn--sm" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener">صفحة المحكمة على البوابة</a>' : '') +
+                (map ? '<a class="btn btn--ghost btn--sm" href="' + escapeHtml(map) + '" target="_blank" rel="noopener">الموقع على الخريطة</a>' : '') +
+              '</div></article>';
+          }).join('') + '</div></details>';
+      }).join('');
   }
 
   function renderForms() {

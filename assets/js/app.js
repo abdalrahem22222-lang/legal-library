@@ -1502,7 +1502,15 @@
     var host = document.getElementById('dir-sections');
     if (!host || !D) return;
     var cov = document.getElementById('dir-coverage');
-    if (cov && D.coverage) cov.textContent = D.coverage;
+    if (cov && D.coverage) {
+      var cItems = (D.courts && D.courts.items) || [];
+      var cGovs = {};
+      cItems.forEach(function (c) { cGovs[c.gov] = 1; });
+      cov.textContent = D.coverage
+        .replace('{courts}', toArabicDigits(cItems.length))
+        .replace('{govs}', toArabicDigits(Object.keys(cGovs).length))
+        .replace('{outlets}', toArabicDigits((D.notary && D.notary.total) || 0));
+    }
     host.innerHTML = (D.sections || []).map(function (sec) {
       return '<h2 class="about-h2" style="margin-top:22px">' + escapeHtml(sec.title) + '</h2>' +
         '<p class="doc-sub">' + escapeHtml(sec.sub || '') + '</p>' +

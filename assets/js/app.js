@@ -276,9 +276,49 @@
       '<h3>' + escapeHtml(d.title) + ' <span class="sub">' + escapeHtml(d.subtitle || '') + '</span></h3>' +
       '<p>' + escapeHtml(d.summary || '') + '</p>' +
       '<div class="doc-row__meta">' +
-        '<i>' + icon('list') + ' ' + toArabicDigits((d.articles || []).length) + ' مادة</i>' +
+        '<i>' + icon('list') + ' ' + toArabicDigits(lawArticles(d)) + ' مادة</i>' +
         '<i>' + icon('doc') + ' ' + escapeHtml(c.name) + '</i>' +
       '</div>' +
+    '</a>';
+  }
+
+  function lawArticles(d) {
+    var ld = (window.LAW_DATA || {})[d.id];
+    if (ld && ld.articles) return ld.articles.length;
+    return (d.articles || []).length;
+  }
+
+  function lawSummaries(d) {
+    var ld = (window.LAW_DATA || {})[d.id];
+    var ex = (ld && ld.explain) || {};
+    var n = 0;
+    Object.keys(ex).forEach(function (k) { if (String(ex[k] || '').trim()) n++; });
+    return n;
+  }
+
+  function lawYear(d) {
+    var m = String((d.title || '') + ' ' + (d.subtitle || '')).match(/لسنة\s*([٠-٩0-9]{4})/);
+    if (m) return m[1];
+    var m2 = String((d.title || '') + ' ' + (d.subtitle || '')).match(/[٠-٩0-9]{4}/);
+    return m2 ? m2[0] : '';
+  }
+
+  function lawCard(d) {
+    var c = cat(d.cat);
+    var arts = lawArticles(d);
+    var ex = lawSummaries(d);
+    var yr = lawYear(d);
+    var status = (d.meta && d.meta.status) || '';
+    return '<a class="doc-row" href="document.html?id=' + encodeURIComponent(d.id) + '">' +
+      '<div class="doc-row__top">' +
+        '<span class="chip chip--ghost">' + escapeHtml(c.short) + '</span>' +
+        (yr ? '<span class="chip chip--gold">' + escapeHtml(yr) + '</span>' : '') +
+        '<span class="chip chip--ok">' + icon('list') + ' ' + toArabicDigits(arts) + ' مادة</span>' +
+        (ex ? '<span class="chip chip--ok">' + toArabicDigits(ex) + ' شرح مبدئي</span>' : '<span class="chip chip--demo">من غير شرح</span>') +
+        (status ? '<span class="chip ' + (/ملغى|مؤجل/.test(status) ? 'chip--repealed' : 'chip--ok') + '">' + escapeHtml(status) + '</span>' : '') +
+      '</div>' +
+      '<h3>' + escapeHtml(d.title) + ' <span class="sub">' + escapeHtml(d.subtitle || '') + '</span></h3>' +
+      '<div class="doc-row__meta"><i>' + icon('doc') + ' ' + escapeHtml(c.name) + '</i><span class="go">افتح القانون ←</span></div>' +
     '</a>';
   }
 
@@ -300,10 +340,30 @@
         '</a>';
       }).join('');
     }
-    var latest = document.getElementById('latest-docs');
-    if (latest) latest.innerHTML = L.documents.slice(0, 4).map(docRow).join('');
-    var homeBooks = document.getElementById('home-books');
-    if (homeBooks) homeBooks.innerHTML = (L.books || []).slice(0, 2).map(bookCard).join('');
+    var lawList = document.getElementById('home-laws');
+    if (lawList) {
+      var laws = (L.documents || []).filter(function (d) { return !!(window.LAW_DATA || {})[d.id]; });
+      laws.sort(function (a, b) { return String(a.title).localeCompare(String(b.title), 'ar'); });
+      lawList.innerHTML = laws.map(lawCard).join('');
+    }
+    var moreEl = document.getElementById('home-more');
+    if (moreEl) {
+      var blocks = [];
+      ['decrees', 'judgments', 'doctrine'].forEach(function (cid) {
+        var c = cat(cid);
+        var docs = (L.documents || []).filter(function (d) { return d.cat === cid; });
+        if (!docs.length) return;
+        blocks.push('<div class="section__head" style="margin-top:22px"><div><h2>' + escapeHtml(c.name) + '</h2><p>' +
+          escapeHtml(c.desc || '') + '</p></div><a href="search.html?cat=' + cid + '">كل القسم ←</a></div>' +
+          '<div class="docs">' + docs.map(docRow).join('') + '</div>');
+      });
+      var books = L.books || [];
+      if (books.length) {
+        blocks.push('<div class="section__head" style="margin-top:22px"><div><h2>الكتب والمراجع</h2><p>بيانات الكتاب وفهرسه ورابط الحصول عليه.</p></div>' +
+          '<a href="books.html">كل الكتب ←</a></div><div class="books">' + books.map(bookCard).join('') + '</div>');
+      }
+      moreEl.innerHTML = blocks.join('');
+    }
     var toolsEl = document.getElementById('home-tools');
     if (toolsEl) {
       var tools = [
@@ -321,6 +381,14 @@
     }
     var catStat = document.getElementById('stat-cats');
     if (catStat) catStat.textContent = toArabicDigits(L.categories.length);
+    var artStat = document.getElementById('stat-articles');
+    if (artStat) {
+      var totalArts = 0;
+      Object.keys(window.LAW_DATA || {}).forEach(function (id) {
+        totalArts += ((window.LAW_DATA[id] || {}).articles || []).length;
+      });
+      artStat.textContent = toArabicDigits(totalArts);
+    }
     var stat = document.getElementById('stat-explain');
     if (stat) {
       /* عدد الشروح المكتوبة فعلًا، مش عدد المواد */
@@ -738,7 +806,10 @@
     if (filters && scope !== 'principle') {
       filters.style.display = '';
       var counts = {}, allCount = 0;
-      if (artMode && artNumNorm) {
+      if (!q) {
+        (L.documents || []).forEach(function (d) { counts[d.cat] = (counts[d.cat] || 0) + 1; });
+        allCount = (L.documents || []).length;
+      } else if (artMode && artNumNorm) {
         var ah = articleHits(artNumNorm, '');
         allCount = ah.length;
         ah.forEach(function (h) { counts[h.doc.cat] = (counts[h.doc.cat] || 0) + 1; });
@@ -746,7 +817,8 @@
         searchAll(q, '').forEach(function (r) { counts[r.doc.cat] = (counts[r.doc.cat] || 0) + 1; });
         allCount = searchAll(q, '').length;
       }
-      var chips = '<a class="filter' + (catId ? '' : ' is-on') + '" href="' + base + '&scope=' + scope + '">الكل <b>' + toArabicDigits(allCount) + '</b></a>';
+      var allHref = q ? (base + '&scope=' + scope) : 'index.html#laws';
+      var chips = '<a class="filter' + (catId ? '' : ' is-on') + '" href="' + allHref + '">الكل <b>' + toArabicDigits(allCount) + '</b></a>';
       chips += L.categories.filter(function (c) { return c.id !== 'books' && c.id !== 'memos'; }).map(function (c) {
         return '<a class="filter' + (catId === c.id ? ' is-on' : '') + '" href="' + base +
           '&scope=' + scope + '&cat=' + c.id + '">' + escapeHtml(c.short) +
@@ -760,6 +832,20 @@
     var artNum = articleQuery(q);
 
     if (!q) {
+      if (catId) {
+        var ccat = cat(catId);
+        var inCat = (L.documents || []).filter(function (d) { return d.cat === catId; });
+        inCat.sort(function (a, b) { return String(a.title).localeCompare(String(b.title), 'ar'); });
+        headEl.innerHTML = '<h1>' + escapeHtml(ccat.name) + '</h1><p>' +
+          toArabicDigits(inCat.length) + ' مستند في القسم ده. اكتب كلمة أو رقم مادة فوق لو عايز تضيّق النتيجة.</p>';
+        if (!inCat.length) {
+          listEl.innerHTML = '<div class="empty">' + icon('search') +
+            '<h2>مفيش مستندات في القسم ده لسه</h2><p>جرّب قسم تاني من الفلاتر فوق.</p></div>';
+          return;
+        }
+        listEl.innerHTML = '<div class="docs">' + inCat.map(docRow).join('') + '</div>';
+        return;
+      }
       headEl.innerHTML = '<h1>ابحث في المكتبة</h1><p>ابحث باسم قانون، برقم مادة، بكلمة من النص، أو بمبدأ قانوني.</p>';
       listEl.innerHTML = '<div class="empty">' + icon('search') +
         '<h2>ابدأ بكلمة أو رقم</h2><p>مثال: «القانون المدني»، «مادة ٥»، «عقد العمل»، «نفقة»، «فصل تعسفي».</p></div>';

@@ -666,6 +666,7 @@
       if (S.instruments) {
         rows.push(['international.html', 'الصكوك الدولية', cnt(S.instruments, 'صك واحد', 'صكّان', 'صكوك', 'صكاً') + ' موقعة ومصدقة من مصر']);
       }
+      rows.push(['morath.html', 'دليل المواريث', 'نصوص قانون المواريث ٧٧/١٩٤٣ مرتبة على أبوابها، للقراءة والدراسة']);
       rows.push(['courts.html', 'دليل المحاكم والجهات', 'المحاكم والنيابات والشهر العقاري والسجل التجاري، بمصادرها الرسمية']);
       rows.push(['services.html', 'الخدمات والجهات', 'المحاكم والنيابات والجهات التي تُنجز فيها الأوراق']);
       rows.push(['books.html', 'الكتب والمراجع', cnt(S.books, 'كتاب واحد', 'كتابان', 'كتب', 'كتاباً') + ' ببياناتها وفهارسها']);
@@ -1548,6 +1549,37 @@
       }).join('');
   }
 
+  function renderMorath() {
+    var host = document.getElementById('morath-body');
+    if (!host) return;
+    var D = (window.LAW_DATA || {})['morath-1943'];
+    if (!D) { host.innerHTML = '<p class="doc-sub">تعذّر تحميل نص القانون.</p>'; return; }
+    var arts = D.articles || [], chaps = D.chapters || [];
+    var byChap = {};
+    var current = 'مواد القانون';
+    chaps.forEach(function (c) { byChap[c.title] = []; });
+    arts.forEach(function (a) {
+      var ch = 'مواد القانون';
+      chaps.forEach(function (c) { if (a[0] >= c.at) ch = c.title; });
+      (byChap[ch] = byChap[ch] || []).push(a);
+    });
+    var order = chaps.map(function (c) { return c.title; });
+    if (byChap['مواد القانون']) order.unshift('مواد القانون');
+    host.innerHTML = order.filter(function (k) { return (byChap[k] || []).length; }).map(function (k) {
+      return '<section style="margin-bottom:22px">' +
+        '<h2 class="about-h2">' + escapeHtml(k) + '</h2>' +
+        (byChap[k] || []).map(function (a) {
+          var id = a[5] || ('a' + a[0]);
+          return '<article class="card" id="m' + a[0] + '" style="margin-bottom:10px">' +
+            '<div class="form-card__top" style="margin-bottom:6px">' +
+              '<a class="chip chip--gold" href="document.html?id=morath-1943#' + id + '">المادة ' + toArabicDigits(a[0]) + '</a>' +
+            '</div>' +
+            '<p style="margin:0;line-height:1.9">' + escapeHtml((a[1] || '').replace(/\n\n/g, ' ')) + '</p>' +
+          '</article>';
+        }).join('') + '</section>';
+    }).join('');
+  }
+
   function renderForms() {
     var params = new URLSearchParams(location.search);
     var hint = document.getElementById('form-list');
@@ -1930,6 +1962,7 @@
     if (page === 'cases') renderCases();
     if (page === 'forms') renderForms();
     if (page === 'directory') renderDirectory();
+    if (page === 'morath') renderMorath();
     if (page === 'procedures') renderProcedures();
     if (page === 'students') renderStudents();
     fixAnchors();

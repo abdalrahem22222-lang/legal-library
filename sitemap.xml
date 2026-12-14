@@ -56,6 +56,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://abdalrahem22222-lang.github.io/legal-library/morath.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://abdalrahem22222-lang.github.io/legal-library/principles.html</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
@@ -257,6 +262,16 @@
   </url>
   <url>
     <loc>https://abdalrahem22222-lang.github.io/legal-library/summaries.html?law=judicial-fees-1944</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://abdalrahem22222-lang.github.io/legal-library/document.html?id=morath-1943</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://abdalrahem22222-lang.github.io/legal-library/summaries.html?law=morath-1943</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
   </url>

@@ -1095,6 +1095,64 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .site-header .header-search{flex:1 1 0%}
 }
 
+/* ---------- منع أي تمرير أفقي على الموبايل ---------- */
+.docs{grid-template-columns:minmax(0,1fr)}
+.docs > *{min-width:0}
+.doc-row{min-width:0}
+.doc-row h3,.doc-row h3 .sub,.doc-row p,.doc-row__meta{min-width:0;overflow-wrap:anywhere}
+.doc-row__top{min-width:0}
+.filters{max-width:100%;min-width:0}
+.results-head,.section__head{min-width:0}
+.tools,.books,.cats{grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){
+  .docs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tools,.books,.cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1000px){
+  .tools,.books,.cats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+}
+
+/* الشرائح الطويلة (زي حالة القانون) تلتف بدل ما تمدّد الصفحة */
+.doc-row .chip{white-space:normal;max-width:100%;line-height:1.5;overflow-wrap:anywhere}
+.doc-head .chip{white-space:normal;max-width:100%}
+
+/* نتايج البحث: شرائح ملتفة ومن غير تمدد */
+.result{min-width:0}
+.result .chip{white-space:normal;max-width:100%;line-height:1.5;overflow-wrap:anywhere}
+.result__top{min-width:0}
+.result h2,.result__snippet,.result__foot{min-width:0;overflow-wrap:anywhere}
+
+/* ---------- صفحة الترحيب ---------- */
+.welcome{background:var(--paper)}
+.welcome .wrap{padding-block:16px 26px;max-width:640px}
+.welcome h1{font-family:var(--font-display);font-size:22px;margin:0 0 12px;line-height:1.4}
+.intro-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px 15px}
+.intro-card p{margin:0;font-size:14px;line-height:2;color:var(--ink-2)}
+.intro-placeholder{color:#8a7a5c;border:1px dashed #d8c9a6;border-radius:10px;padding:10px 12px;background:#fdf8ec;font-size:13.5px}
+.welcome-stats{list-style:none;display:flex;gap:0;margin:14px 0 0;padding:12px 0;border-block:1px solid var(--line)}
+.welcome-stats li{flex:1;text-align:center;border-inline-start:1px solid var(--line)}
+.welcome-stats li:first-child{border-inline-start:0}
+.welcome-stats b{display:block;font-family:var(--font-display);font-size:18px;color:var(--brand);line-height:1.3}
+.welcome-stats span{font-size:11.5px;color:var(--ink-3)}
+.welcome-contents h2{font-family:var(--font-display);font-size:15px;margin:18px 0 8px}
+.welcome-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.welcome-list a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 13px;
+  background:var(--card);border:1px solid var(--line);border-radius:11px;font-size:13.5px;color:var(--ink);text-decoration:none}
+.welcome-list a span{font-size:11.5px;color:var(--ink-3);text-align:left}
+.welcome-cta{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;padding:14px 16px;
+  background:var(--brand);color:#fff;border-radius:12px;font-family:var(--font-display);font-size:15px;
+  text-decoration:none;box-shadow:0 6px 16px rgba(13,74,65,.18)}
+.welcome-cta__arrow{font-size:16px}
+@media (min-width:700px){
+  .welcome .wrap{padding-block:24px 34px}
+  .welcome h1{font-size:26px}
+  .welcome-list{grid-template-columns:1fr 1fr}
+}
+
+.intro-card--owner{margin-top:10px}
+.intro-card .owner-name{color:var(--ink);font-weight:700;margin:0 0 7px;line-height:1.9}
+.intro-card h2{font-family:var(--font-display);font-size:14px;margin:0 0 8px;color:var(--ink)}
+
 /* ---- نسخة أوفلاين ---- */
 .offline-bar{position:sticky;top:0;z-index:50;background:#0d4a41;color:#f6f1e3;padding:9px 0}
 .offline-bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}

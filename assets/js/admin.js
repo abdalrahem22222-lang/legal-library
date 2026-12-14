@@ -312,6 +312,43 @@
     status('اتحفظ في ' + stamp(nowIso()));
   }
 
+
+  /* ملف النشر: نفس شكل assets/js/edits.js اللي الموقع بيقراه */
+  function buildEditsFile(bundle) {
+    var payload = { version: 1, generated_at: nowIso(), laws: bundle.laws };
+    var applier = [
+      '(function () {',
+      '  var E = window.LAW_EDITS, D = window.LAW_DATA;',
+      '  if (!E || !E.laws || !D) return;',
+      '  Object.keys(E.laws).forEach(function (id) {',
+      '    var law = D[id]; if (!law) return;',
+      '    var patch = E.laws[id] || {};',
+      '    var byKey = {};',
+      "    (law.articles || []).forEach(function (row) { byKey[(row[5] && String(row[5]) !== '0') ? String(row[5]) : String(row[0])] = row; });",
+      '    Object.keys(patch.articles || {}).forEach(function (k) {',
+      '      var row = byKey[k]; if (!row) return;',
+      '      var p = patch.articles[k];',
+      "      if (typeof p.text === 'string') row[1] = p.text;",
+      "      if (typeof p.level === 'string') row[3] = p.level;",
+      "      if (typeof p.note === 'string') row[2] = p.note;",
+      '    });',
+      '    (patch.added || []).forEach(function (a) {',
+      '      if (!a || a.n == null) return;',
+      "      law.articles.push([a.n, a.text || '', a.note || '', a.level || 'current', 1, a.aid || 0, 0, a.label || '']);",
+      '    });',
+      '    law.articles.sort(function (a, b) { return a[0] - b[0]; });',
+      '    law.explain = law.explain || {};',
+      '    Object.keys(patch.summaries || {}).forEach(function (k) { law.explain[k] = patch.summaries[k]; });',
+      '    law.flags = law.flags || {};',
+      '    Object.keys(patch.flags || {}).forEach(function (k) { law.flags[k] = patch.flags[k]; });',
+      '  });',
+      '})();',
+      ''
+    ].join('\n');
+    return '/* ملف التعديلات — بيتحط في assets/js/edits.js */\n' +
+      'window.LAW_EDITS = ' + JSON.stringify(payload) + ';\n' + applier;
+  }
+
   function renderHistory() {
     var ul = $('ed-history-list');
     ul.innerHTML = '';
@@ -401,6 +438,12 @@
     if (state.store.edits[state.lawId]) delete state.store.edits[state.lawId][state.key];
     saveStore(); pushLog(state.lawId, state.key, 'رجوع للأصل', 'draft'); saveStore();
     openArticle(state.key, false); renderLog(); renderExportSummary();
+  });
+
+  $('btn-export-web').addEventListener('click', function () {
+    var built = CORE.bundleFromStore(state.store, DATA);
+    download('edits.js', buildEditsFile(built.bundle), 'text/javascript;charset=utf-8');
+    status('اتنزّل ملف النشر (' + ar(countStore('published')) + ' تعديل). ارفعه في assets/js/.');
   });
 
   $('btn-export').addEventListener('click', function () {

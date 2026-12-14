@@ -149,14 +149,19 @@
       <h2>التصدير والنشر</h2>
       <p class="admin-muted" id="export-summary">—</p>
       <div class="admin-actions">
-        <button type="button" class="admin-btn" id="btn-export">تنزيل حزمة التعديلات</button>
-        <button type="button" class="admin-btn admin-btn--ghost" id="btn-export-log">تنزيل سجل التعديلات</button>
+        <button type="button" class="admin-btn" id="btn-export-web">تنزيل ملف النشر (edits.js)</button>
+        <button type="button" class="admin-btn admin-btn--ghost" id="btn-export">حزمة البناء (edits.json)</button>
+        <button type="button" class="admin-btn admin-btn--ghost" id="btn-export-log">سجل التعديلات</button>
         <button type="button" class="admin-btn admin-btn--ghost" id="btn-export-backup">نسخة احتياطية كاملة</button>
       </div>
       <p class="admin-fineprint">
-        حزمة التعديلات فيها التعديلات المنشورة بس، والمسودات بتفضل على الجهاز. بعد التنزيل، الحزمة بتتحط في مجلد المشروع
-        باسم <span dir="ltr">content/edits.json</span> وبيتعمل بناء للموقع، والملف الأوفلاين بيتجدد مع البناء.
-        النشر من غير أي خطوة يدوية محتاج خدمة على السيرفر، وده قرار الاستضافة.
+        <b>لو هتنشر الموقع بنفسك:</b> اضغط «تنزيل ملف النشر»، هينزل ملف اسمه <span dir="ltr">edits.js</span>.
+        ارفعه في مجلد <span dir="ltr">assets/js/</span> في مستودع الموقع على جيت‌هَب بدل القديم، والموقع بيتحدّث لوحده.
+        التعديلات المنشورة بس هي اللي بتنزل؛ المسودات بتفضل على الجهاز.
+      </p>
+      <p class="admin-fineprint">
+        <b>الملف الأوفلاين</b> (اللي على الموبايل) مش بيتحدّث بالطريقة دي، لأنه ملف واحد جاهز. لو محتاجه يتحدّث،
+        لازم يتعمل بناء للموقع من جديد.
       </p>
     </div>
 

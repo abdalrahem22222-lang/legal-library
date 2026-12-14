@@ -1,5 +1,5 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-6365ad621d';
+const CACHE = 'legal-library-035cd46b94';
 const ASSETS = [
   "./manifest.webmanifest",
   "./about.html",
@@ -22,6 +22,8 @@ const ASSETS = [
   "./assets/js/library.js",
   "./assets/js/pwa.js",
   "./assets/js/references.js",
+  "./assets/js/summaries.js",
+  "./assets/js/topics.js",
   "./books.html",
   "./cases.html",
   "./document.html",
@@ -34,7 +36,8 @@ const ASSETS = [
   "./procedures.html",
   "./references.html",
   "./search.html",
-  "./students.html"
+  "./students.html",
+  "./summaries.html"
 ];
 
 self.addEventListener('install', (e) => {

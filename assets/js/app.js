@@ -266,50 +266,108 @@
   function meaningSearch(q, catId) {
     var SY = window.SYNONYMS || { concepts: {} };
     var concepts = SY.concepts || {};
+    var lawHints = SY.laws || {};
     var nq = normalize(q).trim();
     if (!nq) return [];
-    var toks = nq.split(/[^a-z\u0621-\u064a0-9]+/).filter(function (t) { return t.length > 1 && !STOP[t]; });
-    var hitC = {}, exp = {}, lawBoost = {};
-    var lawHints = (window.SYNONYMS || {}).laws || {};
+
+    /* 1) المفاهيم التي تمسّها الجملة، ودرجة تخصيص كل مفهوم (كم كلمة من كلماته وردت في الجملة) */
+    var queryConcepts = {};   /* cid -> وزن */
     Object.keys(concepts).forEach(function (cid) {
+      var hits = 0;
       (concepts[cid] || []).forEach(function (t) {
         var n = normalize(t);
-        if (n && nq.indexOf(n) !== -1) {
-          hitC[cid] = 1; exp[n] = (exp[n] || 0) + 1;
-          (lawHints[cid] || []).forEach(function (lid) { lawBoost[lid] = (lawBoost[lid] || 0) + 1; });
-        }
+        if (n && nq.indexOf(n) !== -1) hits += (n.indexOf(' ') !== -1 ? 2 : 1);
+      });
+      if (hits) queryConcepts[cid] = hits;
+    });
+    var qcIds = Object.keys(queryConcepts);
+    if (!qcIds.length) return [];
+    var anchors = SY.anchors || {};
+
+    /* 2) تمريرة أولى: تكرار المفاهيم في المواد، لحساب وزن كل مفهوم (الأندر أثقل) */
+    var N = 0, df = {};
+    var scanAll = function (fn) {
+      (L.documents || []).forEach(function (d) {
+        if (catId && d.cat !== catId) return;
+        (d.articles || []).forEach(function (a, i) {
+          var body = normalize(((a.text || []).join(' ') || '') + ' ' + (a.label || ''));
+          N++;
+          fn(d, a, body, i);
+        });
+      });
+    };
+    scanAll(function (d, a, body) {
+      qcIds.forEach(function (cid) {
+        var has = (concepts[cid] || []).some(function (t) { var n = normalize(t); return n && body.indexOf(n) !== -1; });
+        if (has) df[cid] = (df[cid] || 0) + 1;
       });
     });
-    var expKeys = Object.keys(exp);
+    var idf = {};
+    qcIds.forEach(function (cid) { idf[cid] = Math.log(1 + (N / Math.max(1, df[cid] || 1))); });
+    /* المفهوم المحوري: أعلى وزنًا وأقل انتشارًا */
+    var coreId = null, coreBest = -1, coreTerm = '';
+    qcIds.forEach(function (cid) {
+      var w = idf[cid] * queryConcepts[cid];
+      if (w > coreBest) {
+        coreBest = w; coreId = cid;
+        var terms = (concepts[cid] || []).map(normalize).filter(Boolean).sort(function (a, b) { return b.length - a.length; });
+        coreTerm = terms[0] || '';
+      }
+    });
+
+    /* 3) تمريرة ثانية: لكل مادة، كم مفهومًا من مفاهيم السؤال تحقّق، وكم مرة، ووزن كل مفهوم */
     var res = [];
-    (L.documents || []).forEach(function (d) {
-      if (catId && d.cat !== catId) return;
-      (d.articles || []).forEach(function (a, i) {
-        var raw = (a.text || []).join(' ');
-        var body = normalize(raw + ' ' + (a.label || ''));
-        var exText = ((d.explain || {})[String(a.n)] || '') + '';
-        var ex = normalize(exText);
-        var score = 0, why = [];
-        if (nq.length > 6 && body.indexOf(nq) !== -1) { score += 120; why.push('العبارة كما هي'); }
-        toks.forEach(function (t) {
-          if (body.indexOf(t) !== -1) { score += 8; why.push(t); }
-          else if (ex && ex.indexOf(t) !== -1) score += 4;
-        });
-        var cm = 0, cwhy = [], defBonus = 0;
-        expKeys.forEach(function (t) {
-          var at = body.indexOf(t);
-          if (at !== -1) {
-            cm++; if (cwhy.length < 3) cwhy.push(t);
-            if (at < 45 && defBonus < 36) defBonus += 12;
+    scanAll(function (d, a, body, i) {
+      var score = 0, covered = 0, why = [];
+      qcIds.forEach(function (cid) {
+        var tf = 0, firstAt = -1;
+        (concepts[cid] || []).forEach(function (t) {
+          var n = normalize(t);
+          if (!n) return;
+          var at = body.indexOf(n);
+          while (at !== -1 && tf < 6) {
+            tf++;
+            if (firstAt === -1 || at < firstAt) firstAt = at;
+            at = body.indexOf(n, at + n.length);
           }
         });
-        score += Math.min(cm, 10) * 5 + defBonus;
-        if (ex) expKeys.forEach(function (t) { if (ex.indexOf(t) !== -1) score += 1; });
-        if (score > 0) {
-          score += (lawBoost[d.id] || 0) * 14;
-          res.push({ doc: d, art: a, ex: ex ? exText : '', score: score, why: why.concat(cwhy).slice(0, 5) });
+        if (tf) {
+          covered++;
+          var w = idf[cid] * queryConcepts[cid];
+          score += w * (1 + Math.log(tf));
+          /* المادة التي تفتتح بتعريف المفهوم أقرب إلى مركزه */
+          if (firstAt > -1 && firstAt < 60) score += w * 0.8;
+          if (why.length < 4) why.push(cid);
         }
       });
+      /* المواد المرجعية لكل مفهوم: تُحسب قبل شرط التغطية، فمادة مرجعية قد لا ترد فيها ألفاظ السؤال */
+      var anchorBonus0 = 0;
+      qcIds.forEach(function (cid) {
+        var list = (anchors[cid] || []);
+        for (var k = 0; k < list.length; k++) {
+          if (list[k][0] === d.id && String(list[k][1]) === String(a.n)) {
+            anchorBonus0 += 400 / (1 + k * 0.4);
+            if (why.indexOf(cid) === -1) why.push(cid);
+          }
+        }
+      });
+      if (!covered && !anchorBonus0) return;
+      /* تغطية المفاهيم شرط الترتيب: من يجمع مفهومين يسبق من يكرر مفهومًا واحدًا */
+      score *= Math.pow(covered, 1.6);
+      if (covered === qcIds.length) score *= 1.3;
+      /* المفهوم الأكثر تخصيصًا في السؤال هو محور البحث: مادة لا تذكره ليست جوابًا */
+      if (coreId && body.indexOf(coreTerm) === -1) score *= 0.3;
+      /* المادة التي تفتتح بالمفهوم المحوري أقرب إلى تعريفه */
+      if (coreId && body.indexOf(coreTerm) > -1 && body.indexOf(coreTerm) < 90) score *= 1.9;
+      /* الفقرة القصيرة المتخصصة تسبق المادة الطويلة العامة */
+      score = score / (1 + Math.log(1 + body.length / 300));
+      Object.keys(lawHints).forEach(function (cid) {
+        if (!queryConcepts[cid]) return;
+        if ((lawHints[cid] || []).indexOf(d.id) !== -1) score *= (cid === coreId ? 1.6 : 1.2);
+      });
+      score += anchorBonus0;
+      var exText = ((d.explain || {})[String(a.n)] || '') + '';
+      res.push({ doc: d, art: a, ex: exText, score: score, why: why });
     });
     res.sort(function (x, y) { return y.score - x.score; });
     return res.slice(0, 12);
@@ -1702,11 +1760,47 @@
         html = chips + lawSel + '<p class="doc-sub" style="margin-bottom:10px">' + toArabicDigits(shown) + ' سؤالاً معروضاً من ' + toArabicDigits(total) + '.</p>' + sections;
       }
     } else {
-      html = '<div class="stu-grid">' + (L.memos || []).map(function (m) {
-        return '<a class="stu-card" href="memos.html#' + m.id + '">' +
-          '<div class="stu-card__top"><span class="branch-tag">' + escapeHtml(m.subject || '') + '</span><span class="chip chip--demo">نموذج</span></div>' +
-          '<h3>' + escapeHtml(m.title) + '</h3><p>' + escapeHtml(m.summary) + '</p></a>';
-      }).join('') + '</div>';
+      var SC = window.STUDY_CASES || null;
+      var cases = (SC && SC.cases) || [];
+      if (!cases.length) {
+        html = '<p class="doc-sub">لم تُحمّل القضايا التطبيقية.</p>';
+      } else {
+        var groups = {};
+        cases.forEach(function (c) { (groups[c.law] = groups[c.law] || []).push(c); });
+        html = '<div class="notice" style="margin-bottom:14px"><div>' +
+          'الوقائع أدناه افتراضية من إعداد المكتبة للتدريب، ولا تشير إلى أشخاص أو وقائع حقيقية، وليست رأيًا قانونيًا في نزاع قائم. ' +
+          'والحلول المعروضة تدريب على تطبيق النصوص المنشورة في المكتبة.</div></div>' +
+          '<p class="doc-sub" style="margin-bottom:12px">' + toArabicDigits(cases.length) + ' قضية في ' +
+          toArabicDigits(Object.keys(groups).length) + ' قانوناً. اختر قضية لعرض التكييف والمواد والدفوع ونموذج الإجابة.</p>' +
+          Object.keys(groups).map(function (lawId) {
+            return '<h2 class="about-h2" style="margin-top:22px">' + escapeHtml(lawShort(lawId)) + '</h2>' +
+              groups[lawId].map(function (c) {
+                var b = branch(c.branch);
+                return '<article class="card stu-block" id="' + c.id + '" style="margin-bottom:14px">' +
+                  '<div class="stu-block__top"><span class="branch-tag">' + escapeHtml(b.short) + '</span>' +
+                    '<span class="chip chip--ghost">' + escapeHtml(c.topic) + '</span>' +
+                    '<span class="chip chip--demo">' + escapeHtml(c.level) + '</span></div>' +
+                  '<h3 style="margin:8px 0 10px;font-size:17px">' + escapeHtml(c.title) + '</h3>' +
+                  '<div class="bd-example"><h4>الواقعة</h4>' +
+                    (c.facts || []).map(function (f) { return '<p style="margin:0 0 6px">' + escapeHtml(f) + '</p>'; }).join('') + '</div>' +
+                  '<div class="bd-example" style="margin-top:10px"><h4>التكييف القانوني</h4>' +
+                    '<p style="margin:0">' + escapeHtml(c.takyif) + '</p></div>' +
+                  ((c.refs || []).length ? '<div class="xrefs"><span class="xrefs__label">المواد التي تُطبق</span>' +
+                    c.refs.map(function (r) {
+                      return '<a class="xref" href="document.html?id=' + encodeURIComponent(r.doc) + artHref(r.doc, r.art) + '">' +
+                        escapeHtml(lawShort(r.doc)) + ' — م ' + toArabicDigits(r.art) + '</a>';
+                    }).join('') + '</div>' : '') +
+                  '<div class="bd-parts" style="margin-top:10px">' +
+                    '<div class="bd-part"><b>الطلبات</b><span>' + (c.claims || []).map(function (x) { return '• ' + escapeHtml(x); }).join('<br>') + '</span></div>' +
+                    '<div class="bd-part"><b>الدفوع المتوقعة</b><span>' + (c.defenses || []).map(function (x) { return '• ' + escapeHtml(x); }).join('<br>') + '</span></div>' +
+                  '</div>' +
+                  '<details class="memo__body" style="margin-top:10px"><summary>نموذج الإجابة</summary>' +
+                    (c.answer || []).map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
+                  '</details>' +
+                '</article>';
+              }).join('');
+          }).join('');
+      }
     }
     panel.innerHTML = html;
   }

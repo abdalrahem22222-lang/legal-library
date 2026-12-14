@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>المكتبة القانونية المصرية</title>
+<title>القوانين — المكتبة القانونية المصرية</title>
 <meta name="description" content="مكتبة قانونية مصرية: بحث داخل نصوص المواد، تصفح حسب القسم، وقراءة مريحة على الهاتف.">
 <meta name="theme-color" content="#0d4a41">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,9 +12,9 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2a8120cc38">
 </head>
-<body data-page="home">
+<body data-page="welcome">
 
 <div class="topbar">
   <div class="wrap">
@@ -25,7 +25,11 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-controls="drawer" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
+
+      <a class="brand" href="index.html">
       <span class="brand__mark">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/>
@@ -39,6 +43,7 @@
 
     <nav class="nav" aria-label="التنقل الرئيسي">
       <a href="index.html">الرئيسية</a>
+      <a href="laws.html" aria-current="page">القوانين</a>
       <a href="search.html?cat=laws">التشريعات</a>
       <a href="cases.html">أنواع القضايا</a>
       <a href="forms.html">الصيغ</a>
@@ -74,47 +79,45 @@
 </noscript>
 
 <main>
-  <section class="hero hero--compact">
+  <section class="welcome">
     <div class="wrap">
-      <h1 class="sr-only">المكتبة القانونية المصرية</h1>
-      <p class="lede">١٣ قانون بنصوصها، وشرح مبدئي تحت كل مادة.</p>
-      
-      <p class="statsline"><b>١٣</b> قانون · <b id="stat-articles">٤٨١٣</b> مادة · <b id="stat-explain">٤٠١٥</b> شرح مبدئي</p>
-    </div>
-  </section>
+      <h1>المكتبة القانونية المصرية</h1>
 
-  <section class="section" id="laws">
-    <div class="wrap">
-      <div class="section__head">
-        <div>
-          <h2>القوانين</h2>
-          <p>اضغط على أي قانون تقرا مواده وشرحها.</p>
-        </div>
+      <div class="intro-card" id="intro">
+        <p>تضم المكتبة القانونية المصرية نصوص ثلاثة عشر قانوناً مصرياً في مكان واحد، من الدستور والقانون المدني والتجاري إلى قانون العقوبات والإجراءات والعمل والأحوال الشخصية. نقلت النصوص كما وردت في مصادرها المنشورة، وأضيف تحت كل مادة شرح مبسط يوضح معناها بلغة سهلة، مع بيان آخر تعديل على كل قانون وبيان سريانه. والغرض من ذلك أن يجد الطالب والباحث والمشتغل بالقانون المادة التي يحتاجها في وقت قصير، دون تنقل بين المصادر.</p>
       </div>
-      <div class="docs" id="home-laws"></div>
-    </div>
-  </section>
 
-  <section class="section" style="padding-top:0" id="more">
-    <div class="wrap" id="home-more"></div>
-  </section>
-
-  <section class="section" style="padding-top:0" id="tools">
-    <div class="wrap">
-      <div class="section__head">
-        <div>
-          <h2>أدوات للشغل والدراسة</h2>
-          <p>ابدأ من نوع القضية، خد الصيغة، امشي على خطوات الإجراء، وذاكر من ركن الطلاب.</p>
-        </div>
-        <a href="cases.html">أنواع القضايا ←</a>
+      <div class="intro-card intro-card--owner" id="about-owner">
+        <h2>اللي ورا المكتبة</h2>
+        <p class="owner-name">عبد الرحيم البدري، طالب بالفرقة الرابعة بكلية الشريعة والقانون، جامعة الأزهر.</p>
+        <p>أنشأ المكتبة لما لمسه من مشقة تواجه طلبة القانون والمحامين عند الحاجة إلى نص مادة أو مرجع، إذ يضيع الوقت في التنقل بين المصادر. فجمع النص وشرحه في مكان واحد، بصورة مبسطة وسريعة، وهو ما يجعلها مختلفة.</p>
       </div>
-      <div class="tools" id="home-tools"></div>
+
+      <ul class="welcome-stats">
+        <li><b>١٣</b><span>قانون</span></li>
+        <li><b>٤٨١٣</b><span>مادة</span></li>
+        <li><b>٤٠١٥</b><span>شرح مبدئي</span></li>
+      </ul>
+
+      <div class="welcome-contents">
+        <h2>اللي جوه المكتبة</h2>
+        <ul class="welcome-list">
+          <li><a href="laws.html">القوانين <span>١٣ قانون بنصوصها كاملة</span></a></li>
+          <li><a href="search.html?cat=constitution">الدستور <span>دستور ٢٠١٤ بعد تعديلات ٢٠١٩</span></a></li>
+          <li><a href="cases.html">أنواع القضايا <span>ابدأ من نوع القضية</span></a></li>
+          <li><a href="forms.html">الصيغ والعقود <span>صيغ قابلة للتعديل</span></a></li>
+          <li><a href="procedures.html">الإجراءات والأوراق <span>خطوات كل إجراء</span></a></li>
+          <li><a href="students.html">ركن الطلاب <span>ملخصات وأسئلة</span></a></li>
+          <li><a href="books.html">الكتب والمراجع <span>بيانات الكتب وفهارسها</span></a></li>
+          <li><a href="memos.html">المذكرات والقضايا <span>مذكرات وأوراق عملية</span></a></li>
+        </ul>
+      </div>
+
+      <a class="welcome-cta" href="laws.html">تصفّح القوانين<span class="welcome-cta__arrow" aria-hidden="true">←</span></a>
+
+      <p class="small-note">النصوص منقولة من مصادر منشورة مذكورة في كل مستند، ومستوى التحقق مبيّن مع كل مادة. الموقع مش جهة رسمية ولا بديل عن النص الرسمي أو استشارة محامٍ.</p>
     </div>
   </section>
-
-  <div class="wrap">
-    <p class="small-note">النصوص منقولة من مصادر منشورة مذكورة في كل مستند، ومستوى التحقق مبيّن مع كل مادة. الموقع مش جهة رسمية ولا بديل عن النص الرسمي أو استشارة محامٍ.</p>
-  </div>
 </main>
 
 <footer class="site-footer">
@@ -131,7 +134,7 @@
           <span>المكتبة القانونية المصرية<small>نسخة للاطلاع · ١٣ قانون</small></span>
         </a>
         <p style="font-size:12.5px;color:var(--ink-3);margin:8px 0 0;max-width:32ch;line-height:1.8">
-          مشروع قيد التطوير. الغرض منه تجربة شكل المكتبة وتجربة القراءة والبحث قبل تجميع النصوص الرسمية.
+          مكتبة قانونية مصرية: نصوص القوانين من مصادر منشورة، وشرح مبدئي تحت كل مادة، ومستوى التحقق مبيّن مع كل مادة.
         </p>
       </div>
       <div>
@@ -167,10 +170,8 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js"></script>
-<script src="assets/js/laws-data.js"></script>
-<script src="assets/js/edits.js"></script>
-<script src="assets/js/app.js"></script>
-<script src="assets/js/pwa.js" defer></script>
+<script src="assets/js/library.js?v=2a8120cc38"></script>
+<script src="assets/js/app.js?v=2a8120cc38"></script>
+<script src="assets/js/pwa.js?v=2a8120cc38" defer></script>
 </body>
 </html>

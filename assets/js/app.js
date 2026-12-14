@@ -327,6 +327,7 @@
   var MENU_SECTIONS = [
     { name: 'كل القوانين', href: 'laws.html' },
     { name: 'شروح القوانين', href: 'summaries.html' },
+    { name: 'سجل القوانين', href: 'laws-index.html' },
     { name: 'الدستور', href: 'search.html?cat=constitution' },
     { name: 'القوانين واللوائح', href: 'search.html?cat=laws' },
     { name: 'الكتب والمراجع', href: 'books.html' },

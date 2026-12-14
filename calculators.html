@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=884350b5cf">
+<link rel="stylesheet" href="assets/css/style.css?v=32681c8d56">
 </head>
 <body data-page="calculators">
 
@@ -103,22 +103,32 @@
       <a class="xref" href="document.html?id=judicial-fees-1944#a٩">المادة ٩ ←</a>
     </div>
 
-    <h2 class="about-h2" style="margin-top:26px">ميعاد الاستئناف</h2>
-    <p class="doc-sub">على المادة ٢٢٧ من قانون المرافعات المدنية والتجارية.</p>
+    <h2 class="about-h2" style="margin-top:26px">حاسبة المواعيد القانونية مع العطلات</h2>
+    <p class="doc-sub">على المواد ١٥ و١٨ و٢٢٧ من قانون المرافعات المدنية والتجارية، مع جدول العطلات الرسمية.</p>
     <div class="sum-law">
-      <label for="app-date" style="font-size:13px;color:var(--ink-3)">تاريخ صدور الحكم أو إعلانه</label>
-      <input id="app-date" type="date" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
-      <label for="app-kind" style="font-size:13px;color:var(--ink-3)">نوع الحكم</label>
-      <select id="app-kind" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
-        <option value="40">حكم عادي — ٤٠ يوماً</option>
-        <option value="15">حكم في المواد المستعجلة — ١٥ يوماً</option>
-        <option value="60">استئناف النائب العام — ٦٠ يوماً</option>
+      <label for="dl-date" style="font-size:13px;color:var(--ink-3)">تاريخ الحكم أو تاريخ الإعلان</label>
+      <input id="dl-date" type="date" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+      <label for="dl-kind" style="font-size:13px;color:var(--ink-3)">الميعاد</label>
+      <select id="dl-kind" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+        <option value="40">استئناف حكم عادي — ٤٠ يوماً (المادة ٢٢٧)</option>
+        <option value="15">استئناف في المواد المستعجلة — ١٥ يوماً (المادة ٢٢٧)</option>
+        <option value="60">استئناف النائب العام أو من يقوم مقامه — ٦٠ يوماً (المادة ٢٢٧)</option>
+        <option value="custom">ميعاد آخر بالأيام</option>
       </select>
-      <div id="app-out" class="doc-sub" style="font-size:14px;color:var(--ink)">اختر التاريخ لعرض الميعاد.</div>
-      <p class="cat-note" style="margin-top:8px">المادة ٢٢٧ كاملة: «ميعاد الاستئناف أربعون يوماً ما لم ينص القانون على غير ذلك. ويكون الميعاد خمسة عشر يوماً في المواد المستعجلة أياً كانت المحكمة التي أصدرت الحكم. ويكون ميعاد الاستئناف ستين يوماً بالنسبة للنائب العام أو من يقوم مقامه.» — والحاسبة تغطي الحالات الثلاث. والميعاد في القانون المصري ميعاد سقوط، ويُحسب من اليوم التالي لتاريخ الحكم أو إعلانه حسب الأحوال، وتُستبعد منه العطلة القضائية في الحدود التي ينص عليها القانون.</p>
-      <p class="cat-note">الحاسبة تعرض تاريخ الانتهاء على أساس عدد الأيام من التاريخ المدخل، ولا تحسب العطلة القضائية ولا حالات انقطاع الميعاد أو وقفه، وهي في المواد ٢٢٩ وما بعدها. راجع قلم الكتاب قبل الاعتماد عليها.</p>
-      <a class="xref" href="document.html?id=civil-procedure#a227">المادة ٢٢٧ من قانون المرافعات ←</a>
+      <div id="dl-custom-wrap" hidden>
+        <label for="dl-days" style="font-size:13px;color:var(--ink-3)">عدد الأيام</label>
+        <input id="dl-days" type="number" min="1" max="365" value="30" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+      </div>
+      <div id="dl-out" class="doc-sub" style="font-size:15px;color:var(--ink)">اختر التاريخ لعرض الميعاد.</div>
+      <div id="dl-steps" class="cat-note" style="margin-top:10px"></div>
+      <p class="cat-note" style="margin-top:10px">القاعدة المطبقة بنص المكتبة: الميعاد لا يُحسب فيه يوم الإعلان أو حدوث الأمر، وينقضي بانقضاء اليوم الأخير (المادة ١٥)، وإذا صادف آخر الميعاد عطلة رسمية امتد إلى أول يوم عمل بعدها (المادة ١٨). والميعاد في القانون المصري ميعاد سقوط.</p>
+      <a class="xref" href="document.html?id=civil-procedure#a15">المادة ١٥ من قانون المرافعات ←</a>
+      <a class="xref" href="document.html?id=civil-procedure#a18">المادة ١٨ ←</a>
+      <a class="xref" href="document.html?id=civil-procedure#a227">المادة ٢٢٧ ←</a>
     </div>
+
+    <h2 class="about-h2" style="margin-top:26px">العطلات الرسمية المعتمدة في الحاسبة</h2>
+    <div id="dl-holidays"></div>
 
     <h2 class="about-h2" style="margin-top:26px">مكافأة نهاية الخدمة</h2>
     <p class="doc-sub">على المادة ١٢٦ من قانون العمل ١٢/٢٠٠٣ والمادة ١٧٢ من قانون العمل ١٤/٢٠٢٥، ونصّهما في هذا الشأن واحد.</p>
@@ -190,11 +200,13 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=884350b5cf"></script>
-<script src="assets/js/aids.js?v=884350b5cf"></script>
-  <script src="assets/js/docs.js?v=884350b5cf"></script>
-  <script src="assets/js/app.js?v=884350b5cf"></script>
-<script src="assets/js/pwa.js?v=884350b5cf" defer></script>
+<script src="assets/js/library.js?v=32681c8d56"></script>
+<script src="assets/js/aids.js?v=32681c8d56"></script>
+  <script src="assets/js/docs.js?v=32681c8d56"></script>
+  <script src="assets/js/holidays-data.js?v=32681c8d56"></script>
+  <script src="assets/js/deadlines.js?v=32681c8d56"></script>
+  <script src="assets/js/app.js?v=32681c8d56"></script>
+<script src="assets/js/pwa.js?v=32681c8d56" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -223,20 +235,6 @@
       steps.innerHTML = lines.map(function (l) { return '<div>' + l + '</div>'; }).join('');
     }
     if (inp) inp.addEventListener('input', calc);
-
-    var d = document.getElementById('app-date');
-    var k = document.getElementById('app-kind');
-    var ao = document.getElementById('app-out');
-    function deadline() {
-      if (!d || !d.value) { if (ao) ao.textContent = 'اختر التاريخ لعرض الميعاد.'; return; }
-      var days = parseInt(k.value, 10);
-      var start = new Date(d.value + 'T00:00:00');
-      var end = new Date(start.getTime() + days * 86400000);
-      var fmt = end.getDate() + ' / ' + (end.getMonth() + 1) + ' / ' + end.getFullYear();
-      ao.innerHTML = 'آخر يوم مقدَّر: <b>' + ar(fmt) + '</b> (' + ar(days) + ' يوماً من اليوم التالي للتاريخ المدخل)';
-    }
-    if (d) d.addEventListener('change', deadline);
-    if (k) k.addEventListener('change', deadline);
 
     var w = document.getElementById('eos-wage');
     var y = document.getElementById('eos-years');

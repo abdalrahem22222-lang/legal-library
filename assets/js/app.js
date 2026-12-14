@@ -1518,7 +1518,42 @@
             '</div></article>';
         }).join('') + '</div>';
     }).join('') +
-    renderCourts(D);
+    renderCourts(D) +
+    renderNotary(D);
+  }
+
+  function renderNotary(D) {
+    var N = D.notary;
+    if (!N || !(N.items || []).length) return '';
+    var groups = {};
+    (N.items || []).forEach(function (o) { (groups[o.gov] = groups[o.gov] || []).push(o); });
+    var govs = Object.keys(groups).sort(function (a, b) { return groups[b].length - groups[a].length || a.localeCompare(b, 'ar'); });
+    return '<h2 class="about-h2" style="margin-top:30px">' + escapeHtml(N.title) + '</h2>' +
+      '<p class="doc-sub">' + escapeHtml(N.intro || '') + '</p>' +
+      '<p class="cat-note" style="margin-bottom:12px">' +
+        toArabicDigits(N.total) + ' منفذاً في ' + toArabicDigits(govs.length) + ' محافظة كما تنشرها البوابة' +
+        (N.closed ? '، ومنها ' + toArabicDigits(N.closed) + ' يذكر المصدر نفسه أنه أُغلق' : '') +
+        (N.noMap ? '، ومنها ' + toArabicDigits(N.noMap) + ' بلا رابط خريطة لأن إحداثياتها المنشورة لا تقع في موضعها الصحيح' : '') + '. ' +
+        '<a href="' + escapeHtml(N.sourceUrl) + '" target="_blank" rel="noopener">' + escapeHtml(N.source) + ' ←</a>' +
+      '</p>' +
+      govs.map(function (g) {
+        return '<details class="card" style="margin-bottom:10px">' +
+          '<summary style="cursor:pointer;font-weight:700;font-size:16px">' + escapeHtml(g) +
+            ' <span class="chip chip--ghost">' + toArabicDigits(groups[g].length) + ' منفذ</span></summary>' +
+          '<div style="margin-top:10px">' + groups[g].map(function (o) {
+            var map = (o.lat && o.lon) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.lat + ',' + o.lon) : '';
+            return '<article style="border-top:1px solid var(--line);padding:10px 0">' +
+              '<h3 style="margin:0 0 4px;font-size:15.5px">' + escapeHtml(o.name) +
+                (o.status === 'closed' ? ' <span class="chip chip--ghost">مغلق</span>' : '') + '</h3>' +
+              '<p class="cat-note" style="margin:0 0 6px">' + escapeHtml(o.cat || '') +
+                (o.address ? ' — ' + escapeHtml(o.address) : '') + '</p>' +
+              (o.note ? '<p class="cat-note" style="margin:0 0 6px">' + escapeHtml(o.note) + '</p>' : '') +
+              '<div class="form-tools">' +
+                '<a class="btn btn--ghost btn--sm" href="' + escapeHtml(N.sourceUrl) + '" target="_blank" rel="noopener">صفحة المنفذ على البوابة</a>' +
+                (map ? '<a class="btn btn--ghost btn--sm" href="' + escapeHtml(map) + '" target="_blank" rel="noopener">الموقع على الخريطة</a>' : '') +
+              '</div></article>';
+          }).join('') + '</div></details>';
+      }).join('');
   }
 
   function renderCourts(D) {

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القوانين — المكتبة القانونية المصرية</title>
+<meta name="description" content="مكتبة قانونية مصرية: بحث داخل نصوص المواد، تصفح حسب القسم، وقراءة مريحة على الهاتف.">
+<meta name="theme-color" content="#0d4a41">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="stylesheet" href="assets/css/style.css?v=2a8120cc38">
+</head>
+<body data-page="laws">
+
+<div class="topbar">
+  <div class="wrap">
+    <span>النصوص من مصادر منشورة — والموقع مش جهة رسمية</span>
+    <a href="about.html">عن المكتبة</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-controls="drawer" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
+
+      <a class="brand" href="index.html">
+      <span class="brand__mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/>
+          <path d="m5 7-3 7h6L5 7Z"/><path d="m19 7-3 7h6l-3-7Z"/>
+        </svg>
+      </span>
+      <span>المكتبة القانونية المصرية
+        <small>نسخة للاطلاع · ١٣ قانون</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="laws.html" aria-current="page">القوانين</a>
+      <a href="search.html?cat=laws">التشريعات</a>
+      <a href="cases.html">أنواع القضايا</a>
+      <a href="forms.html">الصيغ</a>
+      <a href="procedures.html">الإجراءات</a>
+      <a href="students.html">ركن الطلاب</a>
+      <a href="references.html">مراجع المحامين</a>
+      <a href="principles.html">المبادئ</a>
+      <a href="search.html">بحث</a>
+    </nav>
+
+    <form class="header-search" action="search.html" role="search">
+      <div class="searchbox__field" style="box-shadow:none;padding:0 6px">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input name="q" type="text" inputmode="search" placeholder="ابحث في المكتبة…" aria-label="بحث في المكتبة">
+      </div>
+    </form>
+
+    <div class="header-actions">
+      <a class="icon-btn" href="search.html" aria-label="بحث">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<noscript>
+  <div class="wrap" style="padding-block:18px">
+    <div class="notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      <div>هذا النموذج يعتمد على JavaScript لعرض المستندات ونتائج البحث. فعّل JavaScript في المتصفح لتراه كاملًا.</div>
+    </div>
+  </div>
+</noscript>
+
+<main>
+  <section class="hero hero--compact">
+    <div class="wrap">
+      <h1 class="sr-only">المكتبة القانونية المصرية</h1>
+      <p class="lede">١٣ قانون بنصوصها، وشرح مبدئي تحت كل مادة.</p>
+      
+      <p class="statsline"><b>١٣</b> قانون · <b id="stat-articles">٤٨١٣</b> مادة · <b id="stat-explain">٤٠١٥</b> شرح مبدئي</p>
+    </div>
+  </section>
+
+  <section class="section" id="laws">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <h2>القوانين</h2>
+          <p>اضغط على أي قانون تقرا مواده وشرحها.</p>
+        </div>
+      </div>
+      <div class="docs" id="home-laws"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="more">
+    <div class="wrap" id="home-more"></div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="tools">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <h2>أدوات للشغل والدراسة</h2>
+          <p>ابدأ من نوع القضية، خد الصيغة، امشي على خطوات الإجراء، وذاكر من ركن الطلاب.</p>
+        </div>
+        <a href="cases.html">أنواع القضايا ←</a>
+      </div>
+      <div class="tools" id="home-tools"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="small-note">النصوص منقولة من مصادر منشورة مذكورة في كل مستند، ومستوى التحقق مبيّن مع كل مادة. الموقع مش جهة رسمية ولا بديل عن النص الرسمي أو استشارة محامٍ.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:10px">
+          <span class="brand__mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/>
+              <path d="m5 7-3 7h6L5 7Z"/><path d="m19 7-3 7h6l-3-7Z"/>
+            </svg>
+          </span>
+          <span>المكتبة القانونية المصرية<small>نسخة للاطلاع · ١٣ قانون</small></span>
+        </a>
+        <p style="font-size:12.5px;color:var(--ink-3);margin:8px 0 0;max-width:32ch;line-height:1.8">
+          مكتبة قانونية مصرية: نصوص القوانين من مصادر منشورة، وشرح مبدئي تحت كل مادة، ومستوى التحقق مبيّن مع كل مادة.
+        </p>
+      </div>
+      <div>
+        <h4>الأقسام</h4>
+        <ul>
+          <li><a href="search.html?cat=constitution">الدستور</a></li>
+          <li><a href="search.html?cat=laws">القوانين واللوائح</a></li>
+          <li><a href="search.html?cat=decrees">قرارات جمهورية</a></li>
+          <li><a href="search.html?cat=judgments">أحكام المحاكم</a></li>
+          <li><a href="search.html?cat=doctrine">آراء فقهية</a></li>
+          <li><a href="books.html">الكتب والمراجع</a></li>
+          <li><a href="memos.html">المذكرات والقضايا</a></li>
+          <li><a href="cases.html">أنواع القضايا</a></li>
+          <li><a href="forms.html">الصيغ والعقود</a></li>
+          <li><a href="procedures.html">الإجراءات والأوراق</a></li>
+          <li><a href="students.html">ركن الطلاب</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ملاحظة</h4>
+        <ul>
+          <li><a href="about.html">عن المكتبة والمطوّر</a></li>
+          <li><a href="search.html">البحث</a></li>
+          <li><a href="document.html?id=civil-code">صفحة مستند نموذجية</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ٢٠٢٦ — محتوى للاطلاع، ولا يُستخدم كمرجع رسمي.</span>
+      <span>تصميم وتطوير: <a href="about.html">عبد الرحيم البدري</a> · <span dir="ltr">Abdalrhym Albadry</span></span>
+      <span>النصوص الرسمية تُنقل من الجريدة الرسمية عند الإطلاق.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/library.js?v=2a8120cc38"></script>
+<script src="assets/js/laws-data.js?v=2a8120cc38"></script>
+<script src="assets/js/edits.js?v=2a8120cc38"></script>
+<script src="assets/js/app.js?v=2a8120cc38"></script>
+<script src="assets/js/pwa.js?v=2a8120cc38" defer></script>
+</body>
+</html>

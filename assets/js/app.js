@@ -1541,8 +1541,10 @@
       '<p class="doc-sub">' + escapeHtml(N.intro || '') + '</p>' +
       '<p class="cat-note" style="margin-bottom:12px">' +
         toArabicDigits(N.total) + ' مقراً في ' + toArabicDigits(govs.length) + ' محافظات، منقولة من الكتيب كما هي. ' +
-        '<a href="' + escapeHtml(N.sourceUrl) + '" target="_blank" rel="noopener">' + escapeHtml(N.source) + ' ←</a>' +
+        '<a href="' + escapeHtml(N.sourceUrl) + '" target="_blank" rel="noopener">افتح نسخة الكتيب (PDF) ←</a>' +
       '</p>' +
+      '<p class="cat-note" style="margin-bottom:12px">' + escapeHtml(N.source) + '. والأصل منشور على موقع وزارة التخطيط: ' +
+        '<span dir="ltr" style="word-break:break-all">' + escapeHtml(N.sourceUrlOriginal || '') + '</span></p>' +
       govs.map(function (g) {
         return '<details class="card" style="margin-bottom:10px">' +
           '<summary style="cursor:pointer;font-weight:700;font-size:16px">' + escapeHtml(g) +

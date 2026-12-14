@@ -582,7 +582,7 @@
     if (toolsEl) {
       var tools = [
         { href: 'cases.html', icon: 'gavel', n: (L.caseTypes || []).length, name: 'أنواع القضايا', desc: 'ابدأ من نوع القضية، وشوف المواد والصيغ والإجراء المرتبط.' },
-        { href: 'forms.html', icon: 'memo', n: (L.forms || []).length, name: 'الصيغ والعقود', desc: 'صيغ قابلة للتعديل، مع أخطاء شائعة لكل صيغة.' },
+        { href: 'forms.html', icon: 'memo', n: ((window.FORMS || L.forms) || []).length, name: 'الصيغ والعقود', desc: 'صيغ قابلة للتعديل، مع أخطاء شائعة لكل صيغة.' },
         { href: 'procedures.html', icon: 'list', n: (L.procedures || []).length, name: 'الإجراءات والأوراق', desc: 'خطوات كل إجراء والأوراق المطلوبة فيه.' },
         { href: 'students.html', icon: 'users', n: (L.questions || []).length, name: 'ركن الطلاب', desc: 'ملخصات، تفكيك مواد، وبنك أسئلة.' }
       ];
@@ -1275,7 +1275,7 @@
   /* ---------------- فهرس الموضوعات: مواد حقيقية تذكر موضوع المدخل ---------------- */
   function lawShort(id) {
     var D = window.LAW_DATA || {};
-    var t = ((D[id] || {}).meta || {}).title || id;
+    var t = ((D[id] || {}).meta || {}).title || ((window.DOC_TITLES || {})[id] || {}).title || id;
     return t.split('—')[0].trim();
   }
 
@@ -1287,7 +1287,7 @@
     var T = (window.DOC_TITLES || {})[id];
     return T ? { id: id, title: T.title, cat: T.cat, short: T.short } : null;
   }
-  function formById(id) { return (L.forms || []).filter(function (f) { return f.id === id; })[0]; }
+  function formById(id) { return ((window.FORMS || L.forms) || []).filter(function (f) { return f.id === id; })[0]; }
   function procById(id) { return (L.procedures || []).filter(function (p) { return p.id === id; })[0]; }
 
   function branchChips(el, active, base, counts) {
@@ -1349,13 +1349,13 @@
       d.id = 'form-hint';
       d.className = 'doc-sub';
       d.style.margin = '0 0 12px';
-      d.textContent = 'البنود المنقوطة أماكن تُملأ. راجع الأسماء والتواريخ والمبالغ والمرفقات قبل الاستخدام، وتأكد من الإجراء والميعاد أمام الجهة المختصة؛ فهذه صيغ للعمل لا فتوى.';
+      d.textContent = 'صيغ من إعداد المكتبة، وليست نماذج رسمية صادرة عن جهة قضائية أو إدارية. البنود المنقوطة أماكن تُملأ، فراجع الأسماء والتواريخ والمبالغ والمرفقات قبل الاستخدام، وتأكد من الإجراء والميعاد أمام الجهة المختصة؛ فهذه صيغ للعمل لا فتوى.';
       hint.parentNode.insertBefore(d, hint);
     }
     var bId = params.get('branch') || '';
     var list = document.getElementById('form-list');
     if (!list) return;
-    var all = L.forms || [];
+    var all = window.FORMS || L.forms || [];
     var counts = {};
     all.forEach(function (f) { counts[f.branch] = (counts[f.branch] || 0) + 1; });
     branchChips(document.getElementById('form-filters'), bId, 'forms.html', counts);
@@ -1382,6 +1382,13 @@
         '<div class="form-doc" id="doc-' + f.id + '" contenteditable="true" spellcheck="false" dir="rtl">' +
           (f.lines || []).map(function (l) { return '<p>' + escapeHtml(l) + '</p>'; }).join('') +
         '</div>' +
+        ((f.refs || []).length ?
+          '<div class="xrefs"><span class="xrefs__label">المواد التي تستند إليها الصيغة</span>' +
+          f.refs.map(function (r) {
+            var dd = docById(r.doc);
+            return '<a class="xref" href="document.html?id=' + encodeURIComponent(r.doc) + artHref(r.doc, r.art) + '">' +
+              escapeHtml(dd ? lawShort(r.doc) : r.doc) + ' — م ' + toArabicDigits(r.art) + '</a>';
+          }).join('') + '</div>' : '') +
         '<div class="form-notes">' +
           '<h3>أخطاء شائعة</h3><ul>' + (f.notes || []).map(function (n) { return '<li>' + escapeHtml(n) + '</li>'; }).join('') + '</ul>' +
         '</div>' +

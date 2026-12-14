@@ -1,8 +1,8 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-c06e4ac717';
+const CACHE = 'legal-library-4cfa275afc';
 const ASSETS = [
   "./manifest.webmanifest",
-  "./_frame2.html",
+  "./404.html",
   "./about.html",
   "./assets/css/style.css",
   "./assets/fonts/NotoKufiArabic-Bold.woff",
@@ -17,9 +17,11 @@ const ASSETS = [
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/icon-maskable-512.png",
+  "./assets/js/aids.js",
   "./assets/js/app.js",
   "./assets/js/catalogue-data.js",
   "./assets/js/catalogue.js",
+  "./assets/js/docs.js",
   "./assets/js/edits.js",
   "./assets/js/international-data.js",
   "./assets/js/international.js",
@@ -29,7 +31,6 @@ const ASSETS = [
   "./assets/js/questions-bank.js",
   "./assets/js/references.js",
   "./assets/js/summaries.js",
-  "./assets/js/topics.js",
   "./books.html",
   "./calculators.html",
   "./cases.html",
@@ -50,13 +51,19 @@ const ASSETS = [
   "./summaries.html"
 ];
 
+function grab(cache, url, tries) {
+  var attempt = cache.add(url);
+  var timeout = new Promise((res, rej) => setTimeout(() => rej(new Error('timeout')), 25000));
+  return Promise.race([attempt, timeout]).catch(() => {
+    if (tries <= 1) { console.warn('precache: ' + url + ' لم يُخزَّن'); return null; }
+    return new Promise((res) => setTimeout(res, 1200)).then(() => grab(cache, url, tries - 1));
+  });
+}
+
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.all(ASSETS.map((u) => Promise.race([
-        c.add(u).catch(() => null),
-        new Promise((res) => setTimeout(res, 15000))
-      ]))))
+      .then((c) => Promise.all(ASSETS.map((u) => grab(c, u, 3))))
       .then(() => self.skipWaiting())
   );
 });

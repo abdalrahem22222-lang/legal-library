@@ -999,3 +999,89 @@ body.text-only .explain{display:none}
 .hero--list p.lede{margin-bottom:14px}
 .hero--list .hero__stats{margin-top:16px;padding-top:14px}
 @media (min-width:900px){.hero--list h1{font-size:38px}}
+
+.hero--compact{border-bottom:1px solid var(--line);background:var(--paper)}
+.hero--compact .wrap{padding-block:14px 12px;max-width:760px}
+.hero--compact h1{font-family:var(--font-display);font-size:19px;margin:0 0 2px;color:var(--ink);line-height:1.4}
+.hero--compact p.lede{margin:0 0 10px;font-size:12.5px;color:var(--ink-3);line-height:1.7;max-width:none}
+.hero--compact .searchbox{margin:0}
+.hero--compact .searchbox__field{padding:4px 8px}
+.hero--compact .statsline{margin:8px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.hero--compact .statsline b{color:var(--brand);font-weight:600}
+.small-note{font-size:11px;color:var(--ink-3);line-height:1.8;margin:18px 0 6px;text-align:center}
+@media (min-width:900px){
+  .hero--compact h1{font-size:22px}
+  .hero--compact p.lede{font-size:13.5px}
+}
+
+/* شريط علوي مضغوط على الموبايل */
+@media (max-width:640px){
+  .topbar .wrap{font-size:10.5px;line-height:1.5;padding-block:5px;flex-wrap:wrap}
+  .topbar span{white-space:normal}
+  .site-header .brand span{font-size:13.5px;line-height:1.3}
+  .site-header .brand small{font-size:10px}
+  .hero--compact .wrap{padding-block:12px 10px}
+}
+
+/* ---------- القائمة الجانبية ---------- */
+.menu-btn{flex:0 0 auto}
+.drawer{position:fixed;inset:0;z-index:80}
+.drawer__scrim{position:absolute;inset:0;background:rgba(20,24,22,.38);opacity:0;transition:opacity .18s ease}
+.drawer.is-open .drawer__scrim{opacity:1}
+.drawer__panel{position:absolute;inset-block:0;inset-inline-end:0;width:86%;max-width:340px;background:var(--paper);
+  box-shadow:-8px 0 24px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .18s ease;
+  display:flex;flex-direction:column;outline:none}
+[dir="rtl"] .drawer__panel{transform:translateX(-100%)}
+.drawer.is-open .drawer__panel{transform:translateX(0)}
+.drawer__head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;
+  border-bottom:1px solid var(--line);background:var(--brand);color:#f6f1e3}
+.drawer__head strong{font-family:var(--font-display);font-size:15px}
+.drawer__head .icon-btn{color:#f6f1e3;border-color:rgba(255,255,255,.35)}
+.drawer__body{overflow:auto;padding:8px 12px 24px;-webkit-overflow-scrolling:touch}
+.drawer__body h3{font-size:11.5px;color:var(--ink-3);margin:14px 0 6px;font-weight:600}
+.drawer__body ul{list-style:none;margin:0;padding:0}
+.drawer__body li a{display:block;padding:9px 6px;border-bottom:1px solid var(--line);
+  font-size:13.5px;color:var(--ink);text-decoration:none}
+.drawer__body li a:active,.drawer__body li a:hover{background:#f3ecdb}
+html.drawer-open,html.drawer-open body{overflow:hidden}
+@media (min-width:900px){.menu-btn{display:none}}
+
+/* ---------- هيدر رفيع على الموبايل: قائمة + بحث ---------- */
+.drawer__search{display:flex;gap:6px;margin:10px 0 4px}
+.drawer__search input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;
+  background:#fff;font-family:var(--font-ui);font-size:13px;color:var(--ink)}
+.drawer__search .btn{padding:8px 12px;font-size:12.5px}
+@media (max-width:899px){
+  .site-header .wrap{gap:8px;min-height:52px;padding-block:6px}
+  .site-header .nav{display:none}
+  .site-header .header-actions{display:none}
+  .site-header .header-search{display:block;flex:1 1 auto;max-width:none;margin-inline-start:0}
+  .site-header .header-search .searchbox__field{padding:3px 6px;border-radius:10px}
+  .site-header .header-search input{font-size:13px}
+  .brand{font-size:13.5px;gap:7px;flex:0 0 auto}
+  .brand small{display:none}
+  .brand__mark{width:32px;height:32px;border-radius:9px}
+  .brand__mark svg{width:18px;height:18px}
+  .menu-btn{display:grid;width:36px;height:36px}
+}
+@media (min-width:900px){
+  .drawer__search{display:none}
+}
+
+/* منع أي تمدد في هيدر الموبايل */
+@media (max-width:899px){
+  .site-header .wrap{min-width:0}
+  .site-header .header-search{min-width:0;flex:1 1 0%}
+  .site-header .header-search .searchbox__field{min-width:0}
+  .site-header .header-search input{min-width:0;width:100%}
+  .site-header .brand{min-width:0;overflow:hidden}
+  .site-header .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar{display:none}
+}
+
+/* على الشاشات الضيقة: شعار بس، والبحث ياخد المساحة */
+@media (max-width:520px){
+  .site-header .brand > span:not(.brand__mark){display:none}
+  .site-header .brand{flex:0 0 auto}
+  .site-header .header-search{flex:1 1 0%}
+}

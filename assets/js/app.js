@@ -545,6 +545,7 @@
       if (S.instruments) {
         rows.push(['international.html', 'الصكوك الدولية', cnt(S.instruments, 'صك واحد', 'صكّان', 'صكوك', 'صكاً') + ' موقعة ومصدقة من مصر']);
       }
+      rows.push(['courts.html', 'دليل المحاكم والجهات', 'المحاكم والنيابات والشهر العقاري والسجل التجاري، بمصادرها الرسمية']);
       rows.push(['services.html', 'الخدمات والجهات', 'المحاكم والنيابات والجهات التي تُنجز فيها الأوراق']);
       rows.push(['books.html', 'الكتب والمراجع', cnt(S.books, 'كتاب واحد', 'كتابان', 'كتب', 'كتاباً') + ' ببياناتها وفهارسها']);
       rows.push(['memos.html', 'المذكرات والقضايا', cnt(S.memos, 'هيكل واحد', 'هيكلان', 'هياكل', 'هيكلاً') + ' تدريبية']);
@@ -1341,6 +1342,29 @@
     }).join('');
   }
 
+  function renderDirectory() {
+    var D = window.DIRECTORY || null;
+    var host = document.getElementById('dir-sections');
+    if (!host || !D) return;
+    var cov = document.getElementById('dir-coverage');
+    if (cov && D.coverage) cov.textContent = D.coverage;
+    host.innerHTML = (D.sections || []).map(function (sec) {
+      return '<h2 class="about-h2" style="margin-top:22px">' + escapeHtml(sec.title) + '</h2>' +
+        '<p class="doc-sub">' + escapeHtml(sec.sub || '') + '</p>' +
+        '<div class="docs">' + (sec.items || []).map(function (it) {
+          return '<article class="card" style="margin-bottom:12px">' +
+            '<div class="form-card__top" style="margin-bottom:8px"><span class="chip chip--ghost">' + escapeHtml(it.kind || '') + '</span></div>' +
+            '<h3 style="margin:0 0 6px;font-size:17px">' + escapeHtml(it.name) + '</h3>' +
+            '<p class="cat-note" style="margin:0 0 10px">' + escapeHtml(it.what || '') + '</p>' +
+            (it.note ? '<p class="cat-note" style="margin:0 0 10px">' + escapeHtml(it.note) + '</p>' : '') +
+            '<div class="form-tools">' +
+              '<a class="btn btn--ghost btn--sm" href="' + escapeHtml(it.url) + '" target="_blank" rel="noopener">' + escapeHtml(it.urlLabel || 'الموقع الرسمي') + '</a>' +
+              ((it.source && it.source !== it.url) ? '<a class="btn btn--ghost btn--sm" href="' + escapeHtml(it.source) + '" target="_blank" rel="noopener">' + escapeHtml(it.sourceLabel || 'المصدر') + '</a>' : '') +
+            '</div></article>';
+        }).join('') + '</div>';
+    }).join('');
+  }
+
   function renderForms() {
     var params = new URLSearchParams(location.search);
     var hint = document.getElementById('form-list');
@@ -1686,6 +1710,7 @@
     if (page === 'memos') renderMemos();
     if (page === 'cases') renderCases();
     if (page === 'forms') renderForms();
+    if (page === 'directory') renderDirectory();
     if (page === 'procedures') renderProcedures();
     if (page === 'students') renderStudents();
     fixAnchors();

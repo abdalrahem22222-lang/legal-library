@@ -268,7 +268,7 @@
       '<div class="doc-row__top">' +
         '<span class="chip chip--ghost">' + escapeHtml(c.short) + '</span>' +
         '<span class="chip chip--gold">' + escapeHtml(explainLabel(d)) + '</span>' +
-        ((d.meta || (L.docSources || {})[d.id]) ? '' : '<span class="chip chip--demo">نموذج</span>') +
+        ((d.meta || (L.docSources || {})[d.id]) ? '' : '') +
         (L.amendments && L.amendments[d.id] ? '<span class="status-pill status-pill--' + (L.amendments[d.id].status === 'معدّل' ? 'mod' : 'ok') + '">' + escapeHtml(L.amendments[d.id].status) + '</span>' : '') +
         (d.meta ? '<span class="chip chip--ok">' + icon('check') + ' ' + toArabicDigits(d.meta.total) + ' مادة موثّقة</span>' : ((L.docSources || {})[d.id] ? '<span class="chip chip--ok">' + icon('check') + ' ' + toArabicDigits(L.docSources[d.id].verifiedCount) + ' مادة موثّقة</span>' : '')) +
         ((d.meta && d.meta.status) ? '<span class="chip ' + (/ملغى|مؤجل|مؤجلة/.test(d.meta.status) ? 'chip--repealed' : 'chip--ok') + '">' + escapeHtml(d.meta.status) + '</span>' : '') +
@@ -624,7 +624,7 @@
       html += '<div class="summary">' +
         '<div class="summary__head">' +
           '<span class="summary__title">ملخص للطلبة</span>' +
-          (full ? '<span class="chip">ملخص تحريري — ليس نص القانون</span>' : '<span class="chip chip--demo">نموذج</span>') +
+          (full ? '<span class="chip">ملخص تحريري — ليس نص القانون</span>' : '') +
         '</div>' +
         '<ul class="summary__list">' + points.map(function (p) {
           return '<li>' + escapeHtml(p) + '</li>';
@@ -640,7 +640,7 @@
           '<span class="amend__title">حالة النص والتعديلات</span>' +
           '<span class="status-pill status-pill--' + (amd.status === 'معدّل' ? 'mod' : 'ok') + '">' + escapeHtml(amd.status) + '</span>' +
           '<span class="amend__upd">آخر تحديث: ' + escapeHtml(amd.updated) + '</span>' +
-          '<span class="chip chip--demo">نموذج</span>' +
+          '' +
         '</div>' +
         '<ol class="amend__list">' + (amd.items || []).map(function (it) {
           return '<li><b>' + escapeHtml(it.y) + '</b><span>' + escapeHtml(it.note) + '</span></li>';
@@ -1003,7 +1003,7 @@
             '<span class="chip chip--gold">مادة ' + toArabicDigits(h.art.n) + '</span>' +
             (isRep
               ? '<span class="chip chip--repealed">ملغاة</span>'
-              : (h.art.verified ? '<span class="chip chip--ok">' + levelLabel(h.doc, h.art.level) + '</span>' : '<span class="chip chip--demo">نموذج</span>')) +
+              : (h.art.verified ? '<span class="chip chip--ok">' + levelLabel(h.doc, h.art.level) + '</span>' : '')) +
           '</div>' +
           '<h2>' + escapeHtml(h.doc.title) + '</h2>' +
           '<p class="result__snippet">' + (body ? escapeHtml(body) : '<i>النص الأصلي لهذه المادة غير متاح من مصدر موثّق، لكن الإلغاء مثبت.</i>') + '</p>' +
@@ -1050,7 +1050,7 @@
       return '<a class="result" href="document.html?id=' + encodeURIComponent(d.id) + '">' +
         '<div class="result__top">' +
           '<span class="chip chip--ghost">' + escapeHtml(c.short) + '</span>' +
-          ((d.meta || (L.docSources || {})[d.id]) ? '' : '<span class="chip chip--demo">نموذج</span>') +
+          ((d.meta || (L.docSources || {})[d.id]) ? '' : '') +
           ((d.meta && d.meta.status) ? '<span class="chip ' + (/ملغى|مؤجل/.test(d.meta.status) ? 'chip--repealed' : 'chip--ok') + '">' + escapeHtml(d.meta.status) + '</span>' : '') +
           (amd ? '<span class="status-pill status-pill--' + (amd.status === 'معدّل' ? 'mod' : 'ok') + '">' + escapeHtml(amd.status) + '</span>' : '') +
         '</div>' +
@@ -1163,7 +1163,7 @@
         '<span class="memo__kind">' + icon(isCase ? 'search' : 'memo') + (isCase ? 'قضية افتراضية' : 'مذكرة نموذجية') + '</span>' +
         '<span class="chip chip--ghost">' + escapeHtml(m.subject) + '</span>' +
         '<span class="chip chip--ghost">' + escapeHtml(m.level) + '</span>' +
-        '<span class="chip chip--demo">نموذج</span>' +
+        '' +
       '</div>' +
       '<h2 class="memo__title">' + escapeHtml(m.title) + '</h2>' +
       '<p class="memo__sum">' + escapeHtml(m.summary) + '</p>' +
@@ -1240,12 +1240,11 @@
         '<div class="case-card__top">' +
           '<span class="branch-tag">' + escapeHtml(b.short) + '</span>' +
           '<span class="chip chip--ghost">' + escapeHtml(c.level) + '</span>' +
-          '<span class="chip chip--demo">نموذج</span>' +
+          '' +
         '</div>' +
         '<h2 class="case-card__title">' + escapeHtml(c.name) + '</h2>' +
         '<p class="case-card__desc">' + escapeHtml(c.desc) + '</p>' +
         '<div class="xrefs"><span class="xrefs__label">المواد المرتبطة</span>' + laws + '</div>' +
-        topicBlock(c) +
         '<div class="xrefs"><span class="xrefs__label">الصيغ المناسبة</span>' + forms + '</div>' +
         (p ? '<div class="xrefs"><span class="xrefs__label">الإجراء</span><a class="xref xref--proc" href="procedures.html#' + p.id + '">' + escapeHtml(p.title) + '</a></div>' : '') +
         '<ul class="case-card__tips">' + (c.tips || []).map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul>' +
@@ -1255,6 +1254,15 @@
 
   function renderForms() {
     var params = new URLSearchParams(location.search);
+    var hint = document.getElementById('form-list');
+    if (hint && !document.getElementById('form-hint')) {
+      var d = document.createElement('p');
+      d.id = 'form-hint';
+      d.className = 'doc-sub';
+      d.style.margin = '0 0 12px';
+      d.textContent = 'البنود المنقوطة أماكن تُملأ. راجع الأسماء والتواريخ والمبالغ والمرفقات قبل الاستخدام، وتأكد من الإجراء والميعاد أمام الجهة المختصة؛ فهذه صيغ للعمل لا فتوى.';
+      hint.parentNode.insertBefore(d, hint);
+    }
     var bId = params.get('branch') || '';
     var list = document.getElementById('form-list');
     if (!list) return;
@@ -1271,11 +1279,10 @@
           '<span class="branch-tag">' + escapeHtml(b.short) + '</span>' +
           '<span class="chip chip--ghost">' + escapeHtml(f.kind) + '</span>' +
           '<span class="chip chip--ghost">' + escapeHtml(f.level) + '</span>' +
-          '<span class="chip chip--demo">نموذج</span>' +
+          '' +
         '</div>' +
         '<h2 class="form-card__title">' + escapeHtml(f.title) + '</h2>' +
         '<p class="form-card__desc">' + escapeHtml(f.desc) + '</p>' +
-        topicBlock(f) +
         '<div class="form-tools">' +
           '<button class="btn btn--ghost btn--sm" data-form-copy="' + f.id + '">' + icon('link') + ' نسخ النص</button>' +
           '<button class="btn btn--ghost btn--sm" data-form-print="' + f.id + '">' + icon('print') + ' طباعة</button>' +
@@ -1332,18 +1339,24 @@
         '<div class="proc-card__top">' +
           '<span class="branch-tag">' + escapeHtml(b.short) + '</span>' +
           '<span class="chip chip--ghost">' + escapeHtml(p.time) + '</span>' +
-          '<span class="chip chip--demo">نموذج</span>' +
+          '' +
         '</div>' +
         '<h2 class="proc-card__title">' + escapeHtml(p.title) + '</h2>' +
         '<p class="proc-card__desc">' + escapeHtml(p.desc) + '</p>' +
-        topicBlock(p) +
         '<ol class="steps">' + (p.steps || []).map(function (st) {
           return '<li><b>' + escapeHtml(st.t) + '</b><span>' + escapeHtml(st.d) + '</span></li>';
         }).join('') + '</ol>' +
+        ((p.refs || []).length ? '<div class="xrefs"><span class="xrefs__label">المواد التي تحكم هذا الإجراء</span>' +
+          p.refs.map(function (r) {
+            var d = docById(r.doc);
+            if (!d) return '';
+            return '<a class="xref" href="document.html?id=' + encodeURIComponent(r.doc) + '#a' + r.art + '">' +
+              escapeHtml(d.title) + ' — م ' + toArabicDigits(r.art) + '</a>';
+          }).join('') + '</div>' : '') +
         '<div class="proc-cols">' +
           '<div class="proc-box"><h4>الأوراق المطلوبة</h4><ul>' +
             (p.docs || []).map(function (d) { return '<li>' + escapeHtml(d) + '</li>'; }).join('') + '</ul></div>' +
-          '<div class="proc-box proc-box--warn"><h4>خد بالك</h4><ul>' +
+          '<div class="proc-box proc-box--warn"><h4>تنبيهات</h4><ul>' +
             (p.warn || []).map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') + '</ul></div>' +
         '</div>' +
       '</article>';

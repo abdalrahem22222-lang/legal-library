@@ -74,37 +74,21 @@
 </noscript>
 
 <main>
-  <section class="hero hero--list">
+  <section class="hero hero--compact">
     <div class="wrap">
-      <div class="hero__content">
-        <span class="eyebrow">
-          <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v5h5"/><path d="M19 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9l6 6v11a1 1 0 0 1-1 1Z"/></svg>
-          مكتبة قانونية مصرية
-        </span>
-        <h1>كل القانون المصري<br>في مكان واحد</h1>
-        <p class="lede">كل قانون بمواده كاملة، وتحت كل مادة شرح مبدئي، ومع كل مادة مستوى تحققها ومصدرها. كل حاجة ظاهرة تحت، وتقدر تبحث لو عايز توصل لحاجة بسرعة.</p>
-        <div class="hero__stats">
-          <div><b>١٣</b><span>قانون</span></div>
-          <div><b id="stat-articles">٤٨١٣</b><span>مادة</span></div>
-          <div><b id="stat-explain">٠</b><span>شرح مبدئي</span></div>
-        </div>
-      </div>
+      <h1 class="sr-only">المكتبة القانونية المصرية</h1>
+      <p class="lede">١٣ قانون بنصوصها، وشرح مبدئي تحت كل مادة.</p>
+      
+      <p class="statsline"><b>١٣</b> قانون · <b id="stat-articles">٤٨١٣</b> مادة · <b id="stat-explain">٤٠١٥</b> شرح مبدئي</p>
     </div>
   </section>
-
-  <div class="wrap" style="padding-top:18px">
-    <div class="notice">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
-      <div><b>النصوص منقولة من مصادر منشورة</b> مذكورة في كل مستند، ومع كل مادة مستوى تحققها. الموقع مش جهة رسمية، ومش بديل عن النص الرسمي أو استشارة محامٍ.</div>
-    </div>
-  </div>
 
   <section class="section" id="laws">
     <div class="wrap">
       <div class="section__head">
         <div>
           <h2>القوانين</h2>
-          <p>كل قانون في المكتبة، بعدد مواده وبعدد الشروح اللي تحته. اضغط على أي قانون تقرا مواده.</p>
+          <p>اضغط على أي قانون تقرا مواده وشرحها.</p>
         </div>
       </div>
       <div class="docs" id="home-laws"></div>
@@ -128,34 +112,9 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:0" id="search">
-    <div class="wrap">
-      <div class="section__head">
-        <div>
-          <h2>ابحث في المكتبة</h2>
-          <p>لو عايز توصل لحاجة معيّنة: اكتب اسم قانون، أو رقم مادة، أو كلمة من نص المادة.</p>
-        </div>
-      </div>
-      <form class="searchbox" action="search.html" role="search">
-        <div class="searchbox__field">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-          </svg>
-          <label class="sr-only" for="q">ابحث في المكتبة</label>
-          <input id="q" name="q" type="text" inputmode="search" placeholder="اسم القانون أو رقم المادة…" autocomplete="off">
-          <button class="btn" type="submit">ابحث</button>
-        </div>
-      </form>
-      <div class="quick">
-        <span>الأكثر بحثًا:</span>
-        <a href="search.html?q=القانون المدني">القانون المدني</a>
-        <a href="search.html?q=الأحوال الشخصية">الأحوال الشخصية</a>
-        <a href="search.html?q=نفقة">نفقة</a>
-        <a href="search.html?q=عقد العمل">عقد العمل</a>
-        <a href="search.html?q=131">رقم ١٣١</a>
-      </div>
-    </div>
-  </section>
+  <div class="wrap">
+    <p class="small-note">النصوص منقولة من مصادر منشورة مذكورة في كل مستند، ومستوى التحقق مبيّن مع كل مادة. الموقع مش جهة رسمية ولا بديل عن النص الرسمي أو استشارة محامٍ.</p>
+  </div>
 </main>
 
 <footer class="site-footer">

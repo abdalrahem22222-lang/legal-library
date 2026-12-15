@@ -237,6 +237,20 @@
     if (d.cat === 'doctrine') return 'الخلاصة العملية';
     return 'شرح مبسّط';
   }
+  function repealedRangesHtml(d) {
+    var rr = (d && d.meta && d.meta.repealedRanges) || [];
+    if (!rr.length) return '';
+    return '<div class="law-notice law-notice--ranges"><b>مواد ملغاة بنص:</b> ' +
+      rr.map(function (r) {
+        return 'المواد من ' + toArabicDigits(r.from) + ' إلى ' + toArabicDigits(r.to) +
+          ' — ' + escapeHtml(r.by) + (r.note ? ' (' + escapeHtml(r.note) + ')' : '');
+      }).join(' · ') + '</div>';
+  }
+  function docNotice(d) {
+    var n = (d && d.meta && d.meta.notice) || '';
+    if (!n) return '';
+    return '<div class="law-notice" role="note"><b>تنبيه:</b> ' + escapeHtml(n) + '</div>';
+  }
   function explainState(d, a) {
     var keys = [String(a.n)];
     if (a.aid) keys.unshift(String(a.aid));
@@ -535,7 +549,7 @@
     { name: 'قانون العقوبات', href: 'document.html?id=penal-code', icon: 'doc' },
     { name: 'المرافعات المدنية والتجارية', href: 'document.html?id=civil-procedure', icon: 'doc' },
     { name: 'الإجراءات الجنائية ١٩٥٠', href: 'document.html?id=crim-procedure', icon: 'doc' },
-    { name: 'الإجراءات الجنائية ٢٠٢٥', href: 'document.html?id=crim-procedure-2025', icon: 'doc' },
+    { name: 'الإجراءات الجنائية ٢٠٢٥ (العمل به مؤجل)', href: 'document.html?id=crim-procedure-2025', icon: 'doc' },
     { name: 'القانون التجاري', href: 'document.html?id=commerce-law', icon: 'doc' },
     { name: 'قانون الشركات', href: 'document.html?id=companies-law', icon: 'doc' },
     { name: 'قانون العمل ٢٠٠٣', href: 'document.html?id=labor-law', icon: 'doc' },
@@ -894,6 +908,8 @@
       ((d.meta || (L.docSources || {})[d.id])
         ? '<a class="chip chip--ok" href="#sources">' + icon('check') + ' نص موثّق — ' + cntAr(d.meta ? d.meta.total : L.docSources[d.id].verifiedCount, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</a>'
         : '<span class="chip chip--demo">نص تجريبي — نموذج</span>') +
+      docNotice(d) +
+      repealedRangesHtml(d) +
       '<h1 class="doc-title">' + escapeHtml(d.title) + '</h1>' +
       '<p class="doc-sub">' + escapeHtml(d.subtitle || '') + '</p>' +
       '<dl class="doc-meta">' + (d.fields || []).map(function (f) {
@@ -1336,6 +1352,7 @@
               : (h.art.verified ? '<span class="chip chip--ok">' + levelLabel(h.doc, h.art.level) + '</span>' : '')) +
           '</div>' +
           '<h2>' + escapeHtml(h.doc.title) + '</h2>' +
+          ((h.doc.meta && h.doc.meta.notice) ? '<p class="law-notice law-notice--sm">' + escapeHtml(h.doc.meta.notice) + '</p>' : '') +
           '<p class="result__snippet">' + (body ? escapeHtml(body) : '<i>النص الأصلي لهذه المادة غير متاح من مصدر موثّق، لكن الإلغاء مثبت.</i>') + '</p>' +
           '<div class="result__foot"><span>' + (isRep ? 'مادة ملغاة — ليست جزءًا من القانون الساري' : 'الشرح: ' + escapeHtml(explainLabel(h.doc))) + '</span><span class="go">افتح المادة ←</span></div>' +
         '</a>';
@@ -1417,6 +1434,7 @@
           (amd ? '<span class="status-pill status-pill--' + (amd.status === 'معدّل' ? 'mod' : 'ok') + '">' + escapeHtml(amd.status) + '</span>' : '') +
         '</div>' +
         '<h2>' + highlight(d.title, q) + ' <span class="sub">' + highlight(d.subtitle || '', q) + '</span></h2>' +
+        ((d.meta && d.meta.notice) ? '<p class="law-notice law-notice--sm">' + escapeHtml(d.meta.notice) + '</p>' : '') +
         '<p class="result__snippet">' + highlight(r.snippet, q) + '</p>' +
         '<div class="result__foot">' +
           '<span>' + cntAr((d.articles || []).length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</span>' +

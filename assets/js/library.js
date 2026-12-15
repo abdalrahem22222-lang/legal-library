@@ -341,7 +341,7 @@
       docs: ['civil-code', 'civil-procedure'] },
     { id: 'criminal', name: 'الجنائي', short: 'جنائي', icon: 'gavel',
       desc: 'الجرائم والعقوبات وإجراءات التحقيق والمحاكمة.',
-      docs: ['penal-code', 'crim-procedure', 'crim-procedure-2025'] },
+      docs: ['penal-code', 'crim-procedure'] },
     { id: 'family', name: 'الأحوال الشخصية', short: 'أحوال شخصية', icon: 'users',
       desc: 'الزواج والطلاق والنفقة والحضانة والميراث.',
       docs: ['ps-1920', 'ps-1929', 'ps-proc-2000'] },

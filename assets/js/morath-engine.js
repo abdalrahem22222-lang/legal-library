@@ -35,8 +35,8 @@
     { key: 'father', label: 'الأب', group: 'الأصول', max: 1 },
     { key: 'mother', label: 'الأم', group: 'الأصول', max: 1 },
     { key: 'grandfather', label: 'الجد الصحيح', group: 'الأصول', max: 1 },
-    { key: 'grandmotherM', label: 'الجدة لأم', group: 'الأصول', max: 4 },
-    { key: 'grandmotherF', label: 'الجدة لأب', group: 'الأصول', max: 4 },
+    { key: 'grandmotherM', label: 'أم الأم', group: 'الأصول', max: 1 },
+    { key: 'grandmotherF', label: 'أم الأب', group: 'الأصول', max: 1 },
     { key: 'fullBrother', label: 'الأخ لأبوين', group: 'الإخوة', max: 20 },
     { key: 'fullSister', label: 'الأخت لأبوين', group: 'الإخوة', max: 20 },
     { key: 'paternalBrother', label: 'الأخ لأب', group: 'الإخوة', max: 20 },
@@ -346,9 +346,8 @@
     }
     /* الأم: تحجب الجدات مطلقاً (م٢٥) */
     if (n.mother) { block('grandmotherM', 'mother', '٢٥'); block('grandmotherF', 'mother', '٢٥'); }
-    /* الجد الصحيح: يحجب الجدة التي هي أصل له (م٢٥)، ويحجب الإخوة بالجهة (م١٧) */
+    /* أم الأب لا تدلي بالجد فلا يحجبها؛ لا يتناول هذا المدخل جدات أبعد (م٢٥). */
     if (n.grandfather) {
-      block('grandmotherF', 'grandfather', '٢٥');
       ['fullNephew', 'paternalNephew', 'fullUncle', 'paternalUncle'].forEach(function (k) { block(k, 'grandfather', '١٧'); });
     }
     /* الابن: يحجب ابن الابن وبنت الابن، والإخوة والأخوات وأبناءهم والعمومة (م١٧، م٢٧، م٢٨) */
@@ -373,6 +372,11 @@
     if (n.fullBrother) block('paternalBrother', 'fullBrother', '١٧');
     if (n.fullBrother) block('paternalSister', 'fullBrother', '١٧');
 
+    if (hasDaughterLine && n.fullSister && !blocked.fullSister) {
+      block('paternalBrother', 'fullSister', '٢٠');
+      block('paternalSister', 'fullSister', '٢٠');
+    }
+
     function alive(k) { return n[k] > 0 && !blocked[k]; }
 
     /* ---------- الفروض ---------- */
@@ -384,11 +388,15 @@
     if (alive('wife')) setFard('wife', hasChild ? frac(1, 8) : frac(1, 4), '١١');
 
     /* الأم — م١٤ */
-    var sibAlive = ['fullBrother', 'fullSister', 'paternalBrother', 'paternalSister', 'maternalSibling']
-      .reduce(function (t, k) { return t + (alive(k) ? n[k] : 0); }, 0);
+    var sibKeys = ['fullBrother', 'fullSister', 'paternalBrother', 'paternalSister', 'maternalSibling'];
+    var sibAll = sibKeys.reduce(function (t, k) { return t + n[k]; }, 0);
+    var sibAlive = sibKeys.reduce(function (t, k) { return t + (alive(k) ? n[k] : 0); }, 0);
     if (alive('mother')) {
       var spouseShare = shares.husband ? shares.husband.share : (shares.wife ? shares.wife.share : null);
-      if (hasChild || sibAlive >= 2) setFard('mother', frac(1, 6), '١٤', 'السدس مع الفرع أو اثنين من الإخوة');
+      if (hasChild || sibAll >= 2) {
+        var blockedSiblingsAffect = !hasChild && sibAlive < 2 && sibAll >= 2;
+        setFard('mother', frac(1, 6), blockedSiblingsAffect ? '١٤، ٢٣' : '١٤', blockedSiblingsAffect ? 'السدس لوجود اثنين أو أكثر من الإخوة ولو حُجبوا؛ فالمحجوب قد يحجب غيره' : 'السدس مع الفرع أو اثنين من الإخوة');
+      }
       else if (spouseShare && alive('father') && sibAlive === 0) setFard('mother', mul(sub({ n: 1, d: 1 }, spouseShare), frac(1, 3)), '١٤', 'ثلث الباقي بعد فرض أحد الزوجين (الغراوان)');
       else setFard('mother', frac(1, 3), '١٤', 'الثلث');
     }
@@ -476,30 +484,22 @@
       if (!sibCount) {
         setAsaba([{ key: 'grandfather', weight: 1 }], '١٦', 'الباقي للجد تعصيباً');
       } else {
-        var malesOnly = (n.fullBrother + n.paternalBrother) > 0;
+        var malesOnly = alive('fullBrother') || alive('paternalBrother');
         var caseOne = malesOnly || hasDaughterLine; /* ذكور فقط، أو ذكور وإناث، أو إناث عصبن مع الفرع */
         var group = [{ key: 'grandfather', weight: 2 }];
         if (alive('fullBrother')) group.push({ key: 'fullBrother', weight: 2 * n.fullBrother });
-        if (alive('fullSister')) group.push({ key: 'fullSister', weight: 1 * n.fullSister });
+        if (alive('fullSister') && !shares.fullSister) group.push({ key: 'fullSister', weight: 1 * n.fullSister });
         if (alive('paternalBrother')) group.push({ key: 'paternalBrother', weight: 2 * n.paternalBrother });
-        if (alive('paternalSister')) group.push({ key: 'paternalSister', weight: 1 * n.paternalSister });
+        if (alive('paternalSister') && !shares.paternalSister) group.push({ key: 'paternalSister', weight: 1 * n.paternalSister });
         var wsum = group.reduce(function (t, x) { return t + x.weight; }, 0);
         var gfProspective = caseOne ? mul(remainder, frac(2, wsum)) : remainder;
-        var singleSister = (alive('fullSister') ? n.fullSister : 0) === 1 && !alive('paternalSister');
-        var onlyHusbandAndSisterFards = Object.keys(shares).length === 2 && shares.husband && shares.fullSister;
-        var sisterFlag = !caseOne && singleSister && onlyHusbandAndSisterFards;
-        if (sisterFlag) flag(flags, 'الجد مع أخت شقيقة وزوج', 'هذه الصورة تتطلب مراجعة تطبيق المادة ٢٢ على فرض الأخت مع الزوج وسدس الجد، ولا تُعرض أنصبة فيها.', ['٢٢', '١٣', '١٥']);
-        if (!sisterFlag && cmp(gfProspective, frac(1, 6)) < 0) {
+        if (cmp(gfProspective, frac(1, 6)) < 0) {
           /* الحد الأدنى محسوم: الجد يأخذ السدس فرضاً، والباقي للإخوة بالتعصيب (م٢٢ وم١٦) */
-          shares.grandfather = { share: frac(1, 6), art: '٢٢', status: 'فرض', basis: 'اعتُبر صاحب فرض بالسدس لأن ما يناله بالمقاسمة أو التعصيب أقل منه، والباقي للإخوة بالتعصيب' };
+          shares.grandfather = { share: frac(1, 6), art: '٢٢', status: 'فرض', basis: caseOne ? 'اعتُبر صاحب فرض بالسدس لأن ما يناله بالمقاسمة أقل منه، والباقي للإخوة بالتعصيب' : 'اعتُبر صاحب فرض بالسدس لأن الباقي بعد أصحاب الفروض أقل منه (المادة ٢٢)' };
           remainder = sub({ n: 1, d: 1 }, add(fardTotal, frac(1, 6)));
-          var sibGroup = [];
-          if (alive('fullBrother')) sibGroup.push({ key: 'fullBrother', weight: 2 * n.fullBrother });
-          if (alive('fullSister')) sibGroup.push({ key: 'fullSister', weight: n.fullSister });
-          if (alive('paternalBrother')) sibGroup.push({ key: 'paternalBrother', weight: 2 * n.paternalBrother });
-          if (alive('paternalSister')) sibGroup.push({ key: 'paternalSister', weight: n.paternalSister });
+          var sibGroup = group.slice(1);
           if (caseOne) setAsaba(sibGroup, '١٦', 'الباقي للإخوة بالتعصيب بعد سدس الجد');
-        } else if (!sisterFlag) {
+        } else {
           setAsaba(caseOne ? group : [{ key: 'grandfather', weight: 1 }], '٢٢', caseOne ? 'مقاسمة الجد للإخوة كأخ (الحالة الأولى)' : 'الباقي للجد بعد أصحاب الفروض بالتعصيب (الحالة الثانية)');
         }
       }
@@ -627,11 +627,9 @@
         note: mode === 'إرث ذوي الأرحام' ? 'قُدّم عليه غيره من ذوي الأرحام بحسب الصنف أو ترتيب القرابة' : 'لا نصيب له لوجود عاصب بالنسب أو صاحب فرض نسبي' });
     });
 
-    /* الأكدرية لا تقوم بوجود أخ مع الأخت أو بتعدد الأخوات. */
+    /* عرض قراءة القانون وحدها، لا إعادة القسمة الفقهية بعد العول. */
     var sistersAlive = (alive('fullSister') ? n.fullSister : 0) + (alive('paternalSister') ? n.paternalSister : 0);
-    if (n.husband && n.mother && n.grandfather && sistersAlive === 1 && !n.father && !hasChild && !alive('fullBrother') && !alive('paternalBrother')) {
-      flag(flags, 'المسألة الأكدرية', 'صورتها زوج وأم وجد وأخت شقيقة أو لأب، وحلها المعهود يضم نصيب الجد إلى نصيب الأخت ثم يقسم للذكر مثل حظ الأنثيين. المادة ٢٢ لا تنص على هذا الضم، فلا تُعرض أنصبة هنا.', ['٢٢', '١٤', '١١', '١٣']);
-    }
+    var statutoryNote = n.husband && n.mother && n.grandfather && sistersAlive === 1 && sibAll === 1 && !n.father && !hasChild && !alive('fullBrother') && !alive('paternalBrother');
     /* لا وارث من ذوي الفروض ولا عصبة */
     if (!rows.filter(function (r) { return r.status !== 'محجوب'; }).length) {
       flag(flags, 'لا وارث مستحق', 'لا يوجد في المدخلات من يرث بالفرض أو التعصيب. والنص يحسم أن التركة تُصرف على الترتيب في المادة ٤، فإذا لم يوجد وارث آلت إلى الخزانة العامة، ويُراجع قلم الكتاب في الإجراء.', ['٤', '٧']);
@@ -647,6 +645,7 @@
       estate: estate,
       perSahm: estate != null && base ? estate / base : null,
       flags: flags,
+      afterNote: statutoryNote ? 'هذه الصورة تُعرف فقهياً بالأكدرية. المعروض هو حاصل تطبيق فروض المواد ١١ و١٣ و١٤ و٢٢ والعول بالمادة ١٥ من قانون المواريث. لا تطبق الحاسبة ضم نصيبي الجد والأخت وإعادة قسمتهما بعد العول، وهي طريقة فقهية لا تنص عليها هذه المواد.' : null,
       needsReview: flags.length > 0,
       presentable: flags.length === 0
     };

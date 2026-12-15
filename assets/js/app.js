@@ -1833,7 +1833,7 @@
           '<div class="proc-box proc-box--warn"><h4>تنبيهات</h4><ul>' +
             (p.warn || []).map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') + '</ul></div>' +
         '</div>' +
-        '<div class="xrefs"><span class="xrefs__label">الرسم</span><a class="xref" href="calculators.html#court-fees">طريق الرسم بحسب نوع الدعوى — الحاسبات القانونية ←</a></div>' +
+        '<div class="xrefs"><span class="xrefs__label">الرسم</span><a class="xref" href="calculators.html#fee-routes">طريق الرسم بحسب نوع الدعوى — الحاسبات القانونية ←</a></div>' +
       '</article>';
     }).join('');
   }

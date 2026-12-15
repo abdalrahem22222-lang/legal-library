@@ -1179,3 +1179,37 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .drawer__panel nav a .icon--menu{width:17px;height:17px;flex:0 0 17px;stroke-width:1.7;opacity:.72;color:var(--ink-3)}
 .drawer__panel nav a span{overflow:hidden;text-overflow:ellipsis}
 @media (max-width:400px){.drawer__panel nav a{gap:8px;font-size:13.5px}.drawer__panel nav a .icon--menu{width:16px;height:16px;flex-basis:16px}}
+
+/* ---------- حاسبة المواريث ---------- */
+.m-group{margin-bottom:14px}
+.m-group__title{font-family:'Kufi',sans-serif;font-size:14px;margin:12px 0 8px;color:var(--ink-3)}
+.m-heir{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(20,40,35,.07)}
+.m-heir__label{font-size:14.5px}
+.m-heir__ctrl{display:flex;align-items:center;gap:6px}
+.m-heir__ctrl input{width:58px;text-align:center;padding:7px 4px;border:1px solid var(--line);border-radius:9px;font-size:15px}
+.m-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:17px;line-height:1;cursor:pointer}
+.m-opts{margin-top:14px;display:grid;gap:10px}
+.m-opt{display:flex;align-items:center;gap:10px;font-size:14px}
+.m-opt input[type=number]{flex:1;min-width:0;padding:9px;border:1px solid var(--line);border-radius:9px}
+.m-opt--check span{font-size:13.5px;line-height:1.6}
+.m-actions{display:flex;gap:10px;margin-top:16px}
+.m-go{flex:1;padding:12px;border:0;border-radius:10px;background:#0d4a41;color:#f6f1e3;font-family:'SansA',sans-serif;font-weight:600;font-size:15px;cursor:pointer}
+.m-reset{padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:'SansA',sans-serif;cursor:pointer}
+.m-sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.m-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.m-table th,.m-table td{padding:8px 6px;border-bottom:1px solid rgba(20,40,35,.08);text-align:right;vertical-align:top}
+.m-table th{font-weight:600;font-size:12.5px;color:var(--ink-3)}
+.m-flag{border:1px solid #e6cf9a;background:#fdf7e7;border-radius:12px;padding:12px;margin-bottom:10px}
+.m-flag__title{font-weight:600;margin-bottom:6px}
+.m-why{margin-top:14px;font-size:13.5px}
+.m-why ul{margin:6px 0 0;padding-inline-start:18px;line-height:1.9}
+@media (max-width:420px){.m-table{font-size:12.5px}.m-table th,.m-table td{padding:7px 4px}}
+
+/* جدول الأنصبة يتحول بطاقات على الشاشة الضيقة، فلا يمرر الصفحة جانباً */
+@media (max-width:520px){
+  .m-table thead{display:none}
+  .m-table,.m-table tbody,.m-table tr,.m-table td{display:block;width:100%}
+  .m-table tr{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;background:#fff}
+  .m-table td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .m-table td::before{content:attr(data-th);color:var(--ink-3);font-size:12.5px;white-space:nowrap}
+}

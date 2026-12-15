@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=fd02f0f06b">
+<link rel="stylesheet" href="assets/css/style.css?v=50cbe478ee">
 </head>
 <body data-page="calculators">
 
@@ -99,18 +99,8 @@
       <p>تدخل الورثة الموجودين فقط، وتعرض الحاسبة فروضهم وتعصيبهم وأصل المسألة والعول والرد، وتربط كل نصيب بمادته. وما لا يحسمه نص المادة يعود بعلامة «محتاجة مراجعة بشرية» ولا يُحسب فيه.</p>
       <a class="xref" href="morath-calc.html">افتح حاسبة المواريث ←</a>
     </div>
-    <h2 class="about-h2">رسوم الدعاوى على قيمة الطلب</h2>
-    <p class="doc-sub">على فئات المادة ١ من قانون الرسوم القضائية ٩٠/١٩٤٤، بحد الرسوم النسبية في المادة ٩.</p>
-    <div class="sum-law" style="margin-bottom:12px">
-      <label for="fee-value" style="font-size:13px;color:var(--ink-3)">قيمة الطلب بالجنيه</label>
-      <input id="fee-value" type="number" min="0" step="100" placeholder="مثال: 50000" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
-      <div id="fee-out" class="doc-sub" style="font-size:14px;color:var(--ink)">أدخل القيمة لعرض الرسم.</div>
-      <div id="fee-steps" class="cat-note" style="margin-top:8px"></div>
-      <p class="cat-note" style="margin-top:8px">المادة ١: ٢% لغاية ٢٥٠ جنيهاً، و٣% فيما زاد على ٢٥٠ حتى ٢٠٠٠ جنيه، و٤% فيما زاد على ٢٠٠٠ لغاية ٤٠٠٠ جنيه، و٥% فيما زاد على ٤٠٠٠. والمادة ٩: لا تُحصل الرسوم النسبية على أكثر من ألف جنيه.</p>
-      <p class="cat-note">وتمام المادة ٩: الحد الألف جنيه للرسم وقت رفع الدعوى، فإذا حُكم بأكثر من ذلك سُوِّي الرسم على أساس ما حُكم به. ولا تشمل الحاسبة الرسوم الثابتة ولا رسوم الإعلان والصور والتنفيذ ولا حالات التخفيض والرد والإعفاء (المواد ٣ و٤ و٦ و٢٢ و٢٣)، وهي مبينة في القانون نفسه.</p>
-      <a class="xref" href="document.html?id=judicial-fees-1944#a١">المادة ١ من قانون الرسوم القضائية ←</a>
-      <a class="xref" href="document.html?id=judicial-fees-1944#a٩">المادة ٩ ←</a>
-    </div>
+    <h2 class="about-h2" id="court-fees">رسوم الدعاوى</h2>
+    <div class="notice" id="fee-review"><div><b>حساب الرسوم موقوف للمراجعة.</b> عدل القانون ١٢٦ لسنة ٢٠٠٩ أحكام الرسوم القضائية. لا تعتمد على أي مبلغ سبق أن عرضته الحاسبة هنا. اطلب تقدير الرسم الحالي من قلم كتاب المحكمة المختصة.</div></div>
 
     <h2 class="about-h2" style="margin-top:26px">حاسبة المواعيد القانونية مع العطلات</h2>
     <p class="doc-sub">على المواد ١٥ و١٨ و٢١٣ و٢٢٧ من قانون المرافعات المدنية والتجارية، مع جدول العطلات الرسمية.</p>
@@ -218,42 +208,18 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=fd02f0f06b"></script>
-<script src="assets/js/aids.js?v=fd02f0f06b"></script>
-  <script src="assets/js/docs.js?v=fd02f0f06b"></script>
-  <script src="assets/js/holidays-data.js?v=fd02f0f06b"></script>
-  <script src="assets/js/deadlines.js?v=fd02f0f06b"></script>
-  <script src="assets/js/app.js?v=fd02f0f06b"></script>
-<script src="assets/js/pwa.js?v=fd02f0f06b" defer></script>
+<script src="assets/js/library.js?v=50cbe478ee"></script>
+<script src="assets/js/aids.js?v=50cbe478ee"></script>
+  <script src="assets/js/docs.js?v=50cbe478ee"></script>
+  <script src="assets/js/holidays-data.js?v=50cbe478ee"></script>
+  <script src="assets/js/deadlines.js?v=50cbe478ee"></script>
+  <script src="assets/js/app.js?v=50cbe478ee"></script>
+<script src="assets/js/pwa.js?v=50cbe478ee" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
     function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
     function money(n) { return ar(Math.round(n * 100) / 100); }
-    var inp = document.getElementById('fee-value');
-    var out = document.getElementById('fee-out');
-    var steps = document.getElementById('fee-steps');
-    function calc() {
-      var v = parseFloat(inp.value || '0');
-      if (!v || v <= 0) { out.textContent = 'أدخل القيمة لعرض الرسم.'; steps.textContent = ''; return; }
-      var brackets = [[250, 0.02], [2000, 0.03], [4000, 0.04], [Infinity, 0.05]];
-      var prev = 0, total = 0, lines = [];
-      brackets.forEach(function (b) {
-        if (v > prev) {
-          var part = Math.min(v, b[0]) - prev;
-          var fee = part * b[1];
-          total += fee;
-          lines.push('من ' + money(prev) + ' إلى ' + money(Math.min(v, b[0])) + ': ' + money(fee) + ' جنيه (' + ar(b[1] * 100) + '%)');
-          prev = Math.min(v, b[0]);
-        }
-      });
-      var capped = total > 1000;
-      if (capped) total = 1000;
-      out.innerHTML = 'الرسم التقديري: <b>' + money(total) + ' جنيه</b>' + (capped ? ' (بحد الألف جنيه في المادة ٩)' : '');
-      steps.innerHTML = lines.map(function (l) { return '<div>' + l + '</div>'; }).join('');
-    }
-    if (inp) inp.addEventListener('input', calc);
-
     var w = document.getElementById('eos-wage');
     var y = document.getElementById('eos-years');
     var ins = document.getElementById('eos-insured');

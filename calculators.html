@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=50cbe478ee">
+<link rel="stylesheet" href="assets/css/style.css?v=ba5caf1280">
 </head>
 <body data-page="calculators">
 
@@ -100,7 +100,21 @@
       <a class="xref" href="morath-calc.html">افتح حاسبة المواريث ←</a>
     </div>
     <h2 class="about-h2" id="court-fees">رسوم الدعاوى</h2>
-    <div class="notice" id="fee-review"><div><b>حساب الرسوم موقوف للمراجعة.</b> عدل القانون ١٢٦ لسنة ٢٠٠٩ أحكام الرسوم القضائية. لا تعتمد على أي مبلغ سبق أن عرضته الحاسبة هنا. اطلب تقدير الرسم الحالي من قلم كتاب المحكمة المختصة.</div></div>
+    <p class="doc-sub">الرسم النسبي بفئات المادة ١، والحد الأقصى بالمادة ٩، من قانون الرسوم القضائية ورسوم التوثيق في المواد المدنية ٩٠ لسنة ١٩٤٤، كما عدلهما القانون ١٢٦ لسنة ٢٠٠٩ (الجريدة الرسمية، العدد ٢٢ مكرر، ٣١ مايو ٢٠٠٩، ص ٦–٧).</p>
+    <div class="sum-law" style="margin-bottom:22px">
+      <label for="fee-value" style="font-size:13px;color:var(--ink-3)">قيمة الدعوى بالجنيه</label>
+      <input id="fee-value" type="number" min="1" step="100" inputmode="decimal" placeholder="مثال: 50000" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+      <label for="fee-judgment" style="font-size:13px;color:var(--ink-3)">المبلغ المحكوم به بالجنيه — اختياري</label>
+      <input id="fee-judgment" type="number" min="0" step="100" inputmode="decimal" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+      <div id="fee-out" class="doc-sub" style="font-size:15px;color:var(--ink)">أدخل قيمة الدعوى لعرض الرسم.</div>
+      <div id="fee-steps" class="cat-note" style="margin-top:10px"></div>
+      <a class="xref" href="document.html?id=judicial-fees-1944#a١">المادة ١ ←</a>
+      <a class="xref" href="document.html?id=judicial-fees-1944#a٩">المادة ٩ ←</a>
+      <a class="xref" href="document.html?id=judicial-fees-1944#a٣">المادة ٣ ←</a>
+      <div id="fee-fixed" style="margin-top:14px"></div>
+      <p class="cat-note">الحاسبة تعرض الرسم النسبي على قيمة الدعوى وما يقيده الحد الأقصى، ولا تحسب رسوم التنفيذ ولا الرسوم الجنائية ولا الرسوم أمام مجلس الدولة ولا رسم التوثيق ولا مصاريف النشر واللصق. وتقدير رسم دعاوى الإفلاس والصلح الواقي يخضع للمادتين ٧٥ و٧٦، فلا تحسبه الحاسبة.</p>
+      <p class="cat-note">والقاعدة الأخيرة في المادة ٩: إذا حكم في الدعوى بأكثر من قيمتها سُوّي الرسم على أساس ما حكم به، فإذا أدخلت مبلغاً محكوماً به أكبر من قيمة الدعوى حسبت الحاسبة الرسم عليه.</p>
+    </div>
 
     <h2 class="about-h2" style="margin-top:26px">حاسبة المواعيد القانونية مع العطلات</h2>
     <p class="doc-sub">على المواد ١٥ و١٨ و٢١٣ و٢٢٧ من قانون المرافعات المدنية والتجارية، مع جدول العطلات الرسمية.</p>
@@ -208,13 +222,13 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=50cbe478ee"></script>
-<script src="assets/js/aids.js?v=50cbe478ee"></script>
-  <script src="assets/js/docs.js?v=50cbe478ee"></script>
-  <script src="assets/js/holidays-data.js?v=50cbe478ee"></script>
-  <script src="assets/js/deadlines.js?v=50cbe478ee"></script>
-  <script src="assets/js/app.js?v=50cbe478ee"></script>
-<script src="assets/js/pwa.js?v=50cbe478ee" defer></script>
+<script src="assets/js/library.js?v=ba5caf1280"></script>
+<script src="assets/js/aids.js?v=ba5caf1280"></script>
+  <script src="assets/js/docs.js?v=ba5caf1280"></script>
+  <script src="assets/js/holidays-data.js?v=ba5caf1280"></script>
+  <script src="assets/js/deadlines.js?v=ba5caf1280"></script>
+  <script src="assets/js/app.js?v=ba5caf1280"></script>
+<script src="assets/js/pwa.js?v=ba5caf1280" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -245,6 +259,72 @@
     if (w) w.addEventListener('input', eos);
     if (y) y.addEventListener('input', eos);
     if (ins) ins.addEventListener('change', eos);
+  })();
+  </script>
+  <script>
+  (function () {
+    var AR = '٠١٢٣٤٥٦٧٨٩';
+    function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+    function money(n) { var r = Math.round(n * 100) / 100; return ar(Math.round(r) === r ? String(r) : r.toFixed(2)); }
+    var RATES = [{ to: 250, pct: 2 }, { to: 2000, pct: 3 }, { to: 4000, pct: 4 }, { to: Infinity, pct: 5 }];
+    var CAPS = [{ to: 40000, cap: 1000 }, { to: 100000, cap: 2000 }, { to: 1000000, cap: 5000 }, { to: Infinity, cap: 10000 }];
+    var FIXED = [
+      { t: 'دعاوى مجهولة القيمة — المادة ١ (الفقرة الثانية)', rows: [['المنازعات التي تطرح على القضاء المستعجل', 10], ['الدعاوى الجزئية', 5], ['الدعاوى الكلية الابتدائية', 15], ['دعاوى شهر الإفلاس أو طلب الصلح الواقي من الإفلاس', 50]] },
+      { t: 'استئناف دعاوى مجهولة القيمة — المادة ٣ (الفقرة الثانية)', rows: [['الاستئنافات التي تنظر أمام المحاكم الابتدائية', 10], ['الاستئنافات أمام المحاكم الابتدائية عن أحكام القضاء المستعجل', 15], ['الاستئنافات التي تنظر أمام محاكم الاستئناف العليا', 30]] }
+    ];
+    function relFee(v) {
+      var fee = 0, prev = 0, steps = [];
+      for (var i = 0; i < RATES.length; i++) {
+        var b = RATES[i];
+        if (v > prev) {
+          var top = Math.min(v, b.to);
+          var part = (top - prev) * b.pct / 100;
+          fee += part;
+          steps.push('فئة ' + ar(b.pct) + '٪: ' + money(top - prev) + ' × ' + ar(b.pct) + '٪ = ' + money(part) + ' جنيه');
+          prev = b.to;
+        }
+      }
+      return { fee: fee, steps: steps };
+    }
+    function capFor(v) { for (var i = 0; i < CAPS.length; i++) { if (v <= CAPS[i].to) return CAPS[i]; } return CAPS[CAPS.length - 1]; }
+    var vIn = document.getElementById('fee-value');
+    var jIn = document.getElementById('fee-judgment');
+    var out = document.getElementById('fee-out');
+    var st = document.getElementById('fee-steps');
+    function calc() {
+      if (!out) return;
+      var raw = (vIn && vIn.value || '').trim();
+      var v = parseFloat(raw);
+      if (!raw || isNaN(v) || v <= 0) { out.textContent = 'أدخل قيمة الدعوى بالجنيه.'; st.textContent = ''; return; }
+      if (v > 1000000000) { out.textContent = 'القيمة المدخلة أكبر من أن تعرضها الحاسبة.'; st.textContent = ''; return; }
+      var jraw = (jIn && jIn.value || '').trim();
+      var j = jraw ? parseFloat(jraw) : 0;
+      var base = v, extra = '';
+      if (!isNaN(j) && j > v) {
+        base = j;
+        extra = '<div>المبلغ المحكوم به أكبر من قيمة الدعوى، والرسم يسوى على أساس ما حكم به (المادة ٩).</div>';
+      }
+      var r = relFee(base);
+      var c = capFor(base);
+      var final = Math.min(r.fee, c.cap);
+      out.innerHTML = 'الرسم النسبي التقديري: <b>' + money(final) + ' جنيه</b>';
+      var html = '<div>قيمة يُحسب عليها الرسم: ' + money(base) + ' جنيه</div>' + r.steps.map(function (x) { return '<div>' + x + '</div>'; }).join('');
+      if (r.fee > c.cap) {
+        html += '<div>الحد الأقصى لهذه القيمة ' + money(c.cap) + ' جنيه (المادة ٩)، والرسم النسبي ' + money(r.fee) + ' جنيه، فأُخذ الحد الأقصى.</div>';
+      } else {
+        html += '<div>الرسم النسبي أقل من الحد الأقصى ' + money(c.cap) + ' جنيه (المادة ٩).</div>';
+      }
+      st.innerHTML = html + extra;
+    }
+    if (vIn) vIn.addEventListener('input', calc);
+    if (jIn) jIn.addEventListener('input', calc);
+    var box = document.getElementById('fee-fixed');
+    if (box) {
+      box.innerHTML = FIXED.map(function (g) {
+        return '<div style="margin-top:12px"><b style="font-size:14px">' + g.t + '</b><ul class="cat-note" style="margin:6px 0 0;padding-inline-start:18px">' +
+          g.rows.map(function (r) { return '<li>' + r[0] + ': <b>' + money(r[1]) + ' جنيه</b></li>'; }).join('') + '</ul></div>';
+      }).join('');
+    }
   })();
   </script>
 </body>

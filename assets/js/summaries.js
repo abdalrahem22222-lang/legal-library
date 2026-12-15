@@ -28,7 +28,7 @@
         var p = D[id], m = p.meta || {}, ex = p.explain || {};
         var n = Object.keys(ex).length, arts = (p.articles || []).length;
         return '<a class="sum-law" href="summaries.html?law=' + encodeURIComponent(id) + '">' +
-          '<div class="sum-law__top"><span class="chip chip--ok">' + ad(n) + ' شرح</span>' +
+          '<div class="sum-law__top"><span class="chip chip--ok">' + (n ? ad(n) + ' شرح' : 'لا شروح') + '</span>' +
           '<span class="chip chip--ghost">' + ad(arts) + ' مادة</span></div>' +
           '<h3>' + esc(m.title || id) + '</h3>' +
           '<p>' + esc(m.status || '') + '</p></a>';
@@ -63,7 +63,7 @@
     panel.innerHTML =
       '<div class="sum-head">' +
         '<h2>' + esc(meta.title || '') + '</h2>' +
-        '<p>' + esc(meta.status || '') + ' · ' + ad(nums.length) + ' شرحاً · ' +
+        '<p>' + esc(meta.status || '') + ' · ' + (nums.length ? ad(nums.length) + ' شرحاً' : 'لا شروح') + ' · ' +
           '<a href="document.html?id=' + encodeURIComponent(law) + '">نص القانون كاملاً</a></p>' +
       '</div>' +
       '<div class="sum-tools">' +
@@ -89,7 +89,7 @@
         c.hidden = !hit;
         if (hit) shown++;
       });
-      countEl.textContent = q ? (ad(shown) + ' شرحاً مطابقاً') : (ad(cards.length) + ' شرحاً');
+      countEl.textContent = q ? (shown ? ad(shown) + ' شرحاً مطابقاً' : 'لا شروح مطابقة') : (cards.length ? ad(cards.length) + ' شرحاً' : 'لا شروح');
     }
     qEl.addEventListener('input', refresh);
     sel.addEventListener('change', function () {

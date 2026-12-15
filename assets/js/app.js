@@ -1086,7 +1086,7 @@
             (es.state === 'summary' ? '' : '<span class="explain__chip">' + escapeHtml(es.state === 'flagged' ? 'محتاج مراجعة' : 'من غير شرح') + '</span>') +
             '<span class="explain__for">' + escapeHtml(a.label || articleLabel(a.n) || '') + '</span>' +
           '</div>' +
-          '<p class="explain__body">' + escapeHtml(es.state === 'summary' ? es.text : (es.state === 'flagged' ? 'الشرح موقوف على هذه المادة: معناها يحتاج مراجعة بشرية قبل أي تبسيط.' : 'لا يوجد شرح لهذه المادة.')) + '</p>' +
+          '<p class="explain__body">' + escapeHtml(es.state === 'summary' ? es.text : (es.state === 'flagged' ? (es.text || 'الشرح موقوف على هذه المادة: معناها يحتاج مراجعة بشرية قبل أي تبسيط.') : 'لا يوجد شرح لهذه المادة.')) + '</p>' +
         '</div>') +
       '</article>';
     });

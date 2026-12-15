@@ -1831,6 +1831,7 @@
           '<button class="btn btn--ghost btn--sm" data-form-print="' + f.id + '">' + icon('print') + ' طباعة</button>' +
           '<button class="btn btn--ghost btn--sm" data-form-reset="' + f.id + '">' + icon('refresh') + ' تفريغ</button>' +
           '<a class="btn btn--ghost btn--sm" href="files/' + encodeURIComponent(f.id) + '.docx" download>' + icon('download') + ' تنزيل Word</a>' +
+          '<a class="btn btn--ghost btn--sm" href="files/' + encodeURIComponent(f.id) + '.pdf" target="_blank" rel="noopener">' + icon('download') + ' PDF</a>' +
           '<span class="form-tools__hint">المستطيلات قابلة للتعديل — اكتب مكان النقط</span>' +
         '</div>' +
         '<div class="form-doc" id="doc-' + f.id + '" contenteditable="true" spellcheck="false" dir="rtl">' +

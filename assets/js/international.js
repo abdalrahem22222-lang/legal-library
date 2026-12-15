@@ -1,4 +1,8 @@
 /* الصكوك الدولية والقانون الدولي الخاص — يُبنى من content/international.json */
+function aidOf(law, n) {
+    var m = (window.AIDS || {})[law];
+    return (m && m[String(n)]) || ('a' + n);
+  }
 (function () {
   'use strict';
   function esc(s) {
@@ -38,10 +42,10 @@
         '<div class="sum-grid">' + d.egyptian_rules.map(function (r) {
           var links = '';
           if (r.holds && r.law_id) {
-            links = '<a class="xref" href="document.html?id=' + encodeURIComponent(r.law_id) + '#a' + r.from + '">المواد ' + r.from + ' وما بعدها في ' + esc(r.law_title) + ' ←</a>';
+            links = '<a class="xref" href="document.html?id=' + encodeURIComponent(r.law_id) + '#' + aidOf(r.law_id, r.from) + '">المواد ' + r.from + ' وما بعدها في ' + esc(r.law_title) + ' ←</a>';
             if (r.extra && r.extra.length) {
               links += r.extra.map(function (n) {
-                return ' <a class="xref" href="document.html?id=' + encodeURIComponent(r.law_id) + '#a' + n + '">المادة ' + n + ' ←</a>';
+                return ' <a class="xref" href="document.html?id=' + encodeURIComponent(r.law_id) + '#' + aidOf(r.law_id, n) + '">المادة ' + n + ' ←</a>';
               }).join('');
             }
           } else if (r.source && r.source.url) {

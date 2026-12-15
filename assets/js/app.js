@@ -1233,7 +1233,7 @@
         searchAll(q, '').forEach(function (r) { counts[r.doc.cat] = (counts[r.doc.cat] || 0) + 1; });
         allCount = searchAll(q, '').length;
       }
-      var allHref = q ? (base + '&scope=' + scope) : 'index.html#laws';
+      var allHref = q ? (base + '&scope=' + scope) : 'laws.html#laws';
       var chips = '<a class="filter' + (catId ? '' : ' is-on') + '" href="' + allHref + '">الكل <b>' + toArabicDigits(allCount) + '</b></a>';
       chips += L.categories.filter(function (c) {
         if (c.id === 'books' || c.id === 'memos') return false;

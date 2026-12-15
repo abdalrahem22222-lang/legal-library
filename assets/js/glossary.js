@@ -9,7 +9,17 @@
     var entries = rows.map(function (r) { return { row:r, searchable:norm([r.term].concat(r.aliases || []).concat(r.definition).join(' ')), name:norm(r.term) }; });
     entries.sort(function (a,b) { return a.row.term.localeCompare(b.row.term,'ar'); });
     var categories = Array.from(new Set(rows.map(function (r) { return r.category; })));
-    box.innerHTML='<div class="card gl-control"><label class="gl-field"><span>ابحث عن مصطلح</span><input type="search" inputmode="search" data-gl="q" placeholder="مثال: إعلام الوراثة"></label>'+
+    var counts = {};
+    rows.forEach(function (r) { counts[r.category] = (counts[r.category] || 0) + 1; });
+    var initialCat = '';
+    try { initialCat = new URLSearchParams(location.search).get('cat') || ''; } catch (e) { initialCat = ''; }
+    if (initialCat && categories.indexOf(initialCat) === -1) initialCat = '';
+    var filterRow = '<div class="filters" id="glossary-filters" aria-label="تصفية حسب فرع القانون">' +
+      '<a class="filter' + (initialCat ? '' : ' is-on') + '" href="glossary.html">الكل <b>' + n(rows.length) + '</b></a>' +
+      categories.map(function (c) {
+        return '<a class="filter' + (initialCat === c ? ' is-on' : '') + '" href="glossary.html?cat=' + encodeURIComponent(c) + '">' + esc(c) + ' <b>' + n(counts[c]) + '</b></a>';
+      }).join('') + '</div>';
+    box.innerHTML= filterRow + '<div class="card gl-control"><label class="gl-field"><span>ابحث عن مصطلح</span><input type="search" inputmode="search" data-gl="q" placeholder="مثال: إعلام الوراثة"></label>'+
       '<label class="gl-field"><span>فرع القانون</span><select data-gl="cat"><option value="">كل الفروع</option>'+categories.map(function (c) { return '<option>'+esc(c)+'</option>'; }).join('')+'</select></label>'+
       '<p class="cat-note" data-gl="count" role="status" aria-live="polite"></p></div><div class="gl-list" data-gl="list"></div>';
     var q=box.querySelector('[data-gl="q"]'), cat=box.querySelector('[data-gl="cat"]'), out=box.querySelector('[data-gl="list"]'), count=box.querySelector('[data-gl="count"]');
@@ -25,6 +35,7 @@
           '<div class="gl-source"><span class="cat-note">'+esc(r.title)+'</span><span>'+r.articles.map(function (a) { return '<a href="'+href+encodeURIComponent(a.aid)+'">'+esc(a.label)+'</a>'; }).join('، ')+'</span></div></article>';
       }).join('') : '<div class="notice"><div>لا توجد نتيجة. جرّب كلمة أقصر أو اختر كل الفروع.</div></div>';
     }
+    if (initialCat) cat.value = initialCat;
     q.addEventListener('input',render); cat.addEventListener('change',render); render();
   }
   root.LEGAL_GLOSSARY={mount:mount};

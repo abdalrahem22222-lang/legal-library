@@ -1213,3 +1213,16 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .m-table td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
   .m-table td::before{content:attr(data-th);color:var(--ink-3);font-size:12.5px;white-space:nowrap}
 }
+
+/* ---------- موسوعة المبادئ ---------- */
+.pr-filters{display:flex;gap:6px;flex-wrap:wrap}
+.pr-filters .filter{font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;color:var(--ink-2)}
+.pr-filters .filter.is-on{background:#0d4a41;color:#f6f1e3;border-color:#0d4a41}
+.pr-search{width:100%;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit}
+.pr-card{background:#fff;border:1px solid rgba(20,40,35,.12);border-radius:14px;padding:14px 15px;margin-bottom:12px}
+.pr-top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pr-cite{font-size:14.5px;margin:0 0 4px}
+.pr-meta{font-size:12.5px;color:var(--ink-3);margin:0 0 8px}
+.pr-text{font-size:14px;line-height:1.95;margin:0 0 8px}
+.pr-refs{font-size:12.5px;color:var(--ink-3);margin:0 0 6px}
+.pr-src{font-size:12.5px;margin:0}

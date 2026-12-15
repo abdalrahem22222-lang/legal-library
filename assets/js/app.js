@@ -1895,8 +1895,10 @@
         });
         return order.map(function (docId) {
           var d = docById(docId);
-          return '<a class="xref" href="document.html?id=' + encodeURIComponent(docId) + artHref(docId, byDoc[docId][0]) + '">' +
-            escapeHtml(d.title) + '</a> — م ' + byDoc[docId].map(toArabicDigits).join('، ');
+          var arts = byDoc[docId].map(function (n) {
+            return '<a class="xref" href="document.html?id=' + encodeURIComponent(docId) + artHref(docId, n) + '">م ' + toArabicDigits(n) + '</a>';
+          }).join('، ');
+          return escapeHtml(d.title) + ' — ' + arts;
         }).join(' · ');
       }
       var rows = (L.procPapers || []).filter(function (e) {

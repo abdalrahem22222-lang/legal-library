@@ -545,6 +545,22 @@
     { name: 'مسائل الأحوال الشخصية', href: 'document.html?id=ps-proc-2000', icon: 'doc' }
   ];
 
+
+  /* روابط قديمة للبوابة: نحوّلها لأنكور الجديد وننزل عليه، عشان اللينك القديم يفتح على القسم مش على أول الصفحة */
+  var ALIAS = { 'bg-dict': 'bg-p4-1', 'bg-courts': 'bg-p2-2', 'bg-bar': 'bg-p1-1', 'bg-caps': 'bg-p6', 'bg-deadlines': 'bg-p5-1' };
+  function resolveAlias() {
+    var h = (location.hash || '').replace('#', '');
+    if (!h || !ALIAS[h]) return;
+    var target = document.getElementById(ALIAS[h]);
+    if (!target) return;
+    target.scrollIntoView({ block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#' + ALIAS[h]);
+  }
+  function aliasTick() { resolveAlias(); setTimeout(resolveAlias, 300); setTimeout(resolveAlias, 1200); }
+  if (document.readyState === 'complete') setTimeout(aliasTick, 0);
+  else window.addEventListener('load', function () { setTimeout(aliasTick, 0); });
+  window.addEventListener('hashchange', function () { setTimeout(resolveAlias, 0); });
+
   function initDrawer() {
     var header = document.querySelector('.site-header .wrap');
     if (!header) return;

@@ -1290,3 +1290,5 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .drawer__sub-head>a{font-weight:600;color:var(--ink-1);background:#f2ecdd;padding:12px 8px;display:block;
   font-size:13px;line-height:1.6;border-bottom:1px solid rgba(20,40,35,.08)}
 .drawer__sub-item{padding-inline-start:24px;font-size:13px;color:var(--ink-2)}
+
+.anchor-alias{display:block;height:0;margin:0;padding:0;overflow:hidden;scroll-margin-top:8px}

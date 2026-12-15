@@ -78,6 +78,21 @@
     { t: 'المعارضة في حكم غيابي في جنحة', v: '١٠ أيام', note: 'من إعلان الحكم الغيابي، خلاف ميعاد المسافة القانونية.', law: 'crim-procedure', aid: 'a٣٩٨-r359', label: 'المادة ٣٩٨' }
   ];
 
+
+  /* خارطة رفع الدعوى: كل مرحلة مسندة إلى مادتها. */
+  var STAGES = [
+    { t: '١. تحضير الصحيفة', d: 'تُرفع الدعوى بصحيفة تودع قلم كتاب المحكمة، ويجب أن تشتمل على البيانات التي عددتها المادة ٦٣: اسم المدعي ولقبه ومهنته وموطنه، واسم المدعى عليه وموطنه، والموضوع، والطلبات، وتوقيع المدعي أو وكيله.', arts: [{ aid: 'a63', label: 'المادة ٦٣' }] },
+    { t: '٢. الرسوم والمرفقات', d: 'لا يقيد قلم الكتاب الصحيفة إلا إذا كانت مصحوبة بما يدل على سداد الرسوم المقررة أو إعفاء المدعي منها، وبصور من الصحيفة بقدر عدد المدعى عليهم فضلاً عن صورتين تودعان في ملف الدعوى.', arts: [{ aid: 'a65', label: 'المادة ٦٥' }], extra: '<a class="xref" href="calculators.html#fee-routes">طريق الرسم بحسب نوع الدعوى ←</a>' },
+    { t: '٣. القيد وتحديد الجلسة', d: 'يقيد قلم الكتاب الدعوى في يوم تقديم الصحيفة في السجل الخاص بذلك، بعد أن يثبت في حضور المدعي أو من يمثله تاريخ الجلسة المحددة لنظرها في أصل الصحيفة وصورها.', arts: [{ aid: 'a67', label: 'المادة ٦٧' }] },
+    { t: '٤. الإعلان', d: 'كل إعلان أو تنفيذ يكون بواسطة المحضرين، وعلى قلم المحضرين أن يعلن صحيفة الدعوى خلال ثلاثين يوماً من تسليمها إليه إلا إذا كانت الجلسة تقع داخل الميعاد. وعدم مراعاة الميعاد لا يترتب عليه بطلان الإعلان. ويجوز للمدعى عليه طلب اعتبار الدعوى كأن لم تكن إذا لم يُكلَّف بالحضور خلال ثلاثة أشهر من تقديم الصحيفة وكان التأخير من فعل المدعي.', arts: [{ aid: 'a6', label: 'المادة ٦' }, { aid: 'a68', label: 'المادة ٦٨' }, { aid: 'a69', label: 'المادة ٦٩' }, { aid: 'a70', label: 'المادة ٧٠' }] }
+  ];
+
+  var OFFICES = [
+    { t: 'قلم الكتاب', d: 'يستلم الصحيفة ويقيدها في السجل في يوم التقديم، ويثبت تاريخ الجلسة في الأصل والصور. دوره منصوص في المادتين ٦٥ و٦٧.', arts: [{ aid: 'a65', label: 'المادة ٦٥' }, { aid: 'a67', label: 'المادة ٦٧' }] },
+    { t: 'قلم المحضرين', d: 'يتولى الإعلان والتنفيذ، وميعاد إعلان الصحيفة ثلاثون يوماً من تسليمها إليه. منصوص في المادتين ٦ و٦٨.', arts: [{ aid: 'a6', label: 'المادة ٦' }, { aid: 'a68', label: 'المادة ٦٨' }] },
+    { t: 'سكرتير الجلسة والجدول والحفظ والتنفيذ', d: 'تقسيم العمل اليومي بين هذه المكاتب متعارف عليه في المحاكم ولا تنص عليه مادة في المكتبة، فاسأل في محكمتك عن المسار المتبع فيها.', arts: [], practice: true }
+  ];
+
   function link(law, aid, label) {
     if (!law || !aid) return '';
     return '<a class="xref" href="document.html?id=' + encodeURIComponent(law) + '#' + encodeURIComponent(aid) + '">' + esc(label) + '</a>';
@@ -111,6 +126,29 @@
     var count = document.getElementById('bg-count');
     if (dbox) dbox.innerHTML = DICTIONARY.map(dictCard).join('');
     if (lbox) lbox.innerHTML = DEADLINES.map(deadlineRow).join('');
+
+    var cbox = document.getElementById('bg-courts-list');
+    if (cbox) {
+      cbox.innerHTML = STAGES.map(function (s) {
+        return '<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px">' +
+          '<b style="font-size:14.5px">' + esc(s.t) + '</b>' +
+          '<div style="font-size:14.5px;line-height:1.9;color:var(--ink-2);margin-top:4px">' + esc(s.d) + '</div>' +
+          '<div class="gl-source" style="margin-top:6px"><span class="cat-note">قانون المرافعات</span><span>' +
+            (s.arts || []).map(function (a) { return link('civil-procedure', a.aid, a.label); }).join('، ') +
+            (s.extra ? ' · ' + s.extra : '') + '</span></div></div>';
+      }).join('') +
+      '<h3 style="font-size:15px;margin:16px 0 6px">دور كل مكتب</h3>' +
+      OFFICES.map(function (o) {
+        return '<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px">' +
+          '<b style="font-size:14px">' + esc(o.t) + '</b>' +
+          (o.practice ? ' <span class="chip chip--ghost" style="font-size:11px">إرشاد عملي</span>' : '') +
+          '<div style="font-size:14px;line-height:1.9;color:var(--ink-2);margin-top:4px">' + esc(o.d) + '</div>' +
+          ((o.arts || []).length ? '<div class="gl-source" style="margin-top:6px"><span class="cat-note">قانون المرافعات</span><span>' +
+            o.arts.map(function (a) { return link('civil-procedure', a.aid, a.label); }).join('، ') + '</span></div>' : '') +
+          '</div>';
+      }).join('');
+    }
+
     if (!q) return;
 
     var index = [];

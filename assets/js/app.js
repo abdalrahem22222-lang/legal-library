@@ -99,6 +99,11 @@
     if (v >= 3 && v <= 10) return toArabicDigits(v) + ' ' + few;
     return toArabicDigits(v) + ' ' + many;
   }
+  /* عدد الشروح: الصفر يُقرأ «لا شروح» ولا يُقرأ «٠ شرحاً». */
+  function cntSum(v) {
+    v = Number(v) || 0;
+    return v ? cntAr(v, 'شرح واحد', 'شرحان', 'شروح', 'شرحاً') : 'لا شروح';
+  }
   var ORDINALS = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة', 'العاشرة'];
   /* Strip source-page footnotes / neighbouring headings from a repeal note */
   function cleanRepealNote(note) {
@@ -1841,9 +1846,9 @@
           var m = D[id].meta || {}, n = Object.keys(D[id].explain || {}).length;
           return '<a class="stu-card" href="summaries.html?law=' + encodeURIComponent(id) + '">' +
             '<div class="stu-card__top"><span class="branch-tag">' + escapeHtml(m.status || '') + '</span>' +
-            '<span class="chip chip--ok">' + cntAr(n, 'شرح واحد', 'شرحان', 'شروح', 'شرحاً') + '</span></div>' +
+            '<span class="chip chip--ok">' + cntSum(n) + '</span></div>' +
             '<h3>' + escapeHtml(m.title || id) + '</h3>' +
-            '<p>' + cntAr((D[id].articles || []).length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' · ' + cntAr(n, 'شرح واحد', 'شرحان', 'شروح', 'شرحاً') + '</p>' +
+            '<p>' + cntAr((D[id].articles || []).length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' · ' + cntSum(n) + '</p>' +
           '</a>';
         }).join('') + '</div>';
     } else if (tab === 'breakdown') {

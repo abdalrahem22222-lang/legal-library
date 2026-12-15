@@ -522,6 +522,7 @@
     { name: 'الإجراءات والأوراق', href: 'procedures.html', icon: 'stamp' },
     { name: 'ركن الطلاب', href: 'students.html', icon: 'users' },
     { name: 'القاموس القانوني', href: 'glossary.html', icon: 'book' },
+    { name: 'بوابة المحامي المبتدئ', href: 'beginner.html', icon: 'stamp' },
     { name: 'مراجع المحامين', href: 'references.html', icon: 'doc' },
     { name: 'المبادئ', href: 'principles.html', icon: 'scale' },
     { name: 'الخدمات والمصادر', href: 'services.html', icon: 'briefcase' },

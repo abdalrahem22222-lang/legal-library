@@ -1,0 +1,149 @@
+/* بوابة المحامي المبتدئ: مصطلحات الرول وجدول المواعيد، مع بحث داخل القسم فقط. */
+(function () {
+  'use strict';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function n(x) { return String(x).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function norm(x) { return String(x || '').toLowerCase().replace(/[\u064B-\u065F\u0670ـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\w\u0600-\u06ff ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+  var LAW = {
+    'civil-procedure': 'قانون المرافعات المدنية والتجارية',
+    'crim-procedure': 'قانون الإجراءات الجنائية',
+    'ps-proc-2000': 'قانون تنظيم بعض أوضاع وإتقاضي مسائل الأحوال الشخصية'
+  };
+
+  /* المصطلحات: كل بند إما مسند إلى مادة، أو مكتوب عليه أنه متداول في العمل. */
+  var DICTIONARY = [
+    {
+      term: 'شطب الدعوى',
+      aliases: ['شطب', 'الشطب'],
+      definition: 'إذا لم يحضر المدعي ولا المدعى عليه، ولم تكن الدعوى صالحة للحكم فيها، قررت المحكمة شطبها. وإذا انقضى ستون يوماً بعد الشطب ولم يطلب أحد الخصوم السير فيها، أو لم يحضر الطرفان بعد السير، اعتُبرت الدعوى كأن لم تكن. وتحكم المحكمة إذا غاب المدعي وحده في الجلسة الأولى وحضر المدعى عليه.',
+      law: 'civil-procedure', articles: [{ aid: 'a82', label: 'المادة ٨٢' }]
+    },
+    {
+      term: 'اعتبار الدعوى كأن لم تكن',
+      aliases: ['كأن لم تكن'],
+      definition: 'أثر يمحو الدعوى ويرجع الأمر إلى ما كان عليه قبل رفعها. ومن صوره نص المادة ٧٠: يجوز للمدعى عليه أن يطلب اعتبار الدعوى كأن لم تكن إذا لم يُكلَّف بالحضور خلال ثلاثة أشهر من تقديم الصحيفة إلى قلم الكتاب، وكان التأخير راجعاً إلى فعل المدعي.',
+      law: 'civil-procedure', articles: [{ aid: 'a70', label: 'المادة ٧٠' }, { aid: 'a82', label: 'المادة ٨٢' }]
+    },
+    {
+      term: 'انقطاع سير الخصومة',
+      aliases: ['انقطاع الخصومة'],
+      definition: 'ينقطع سير الخصومة بحكم القانون بوفاة أحد الخصوم، أو بفقده أهلية الخصومة، أو بزوال صفة من كان يباشر الخصومة عنه من النائبين، إلا إذا كانت الدعوى قد تهيأت للحكم. ويترتب على الانقطاع وقف جميع مواعيد المرافعات التي كانت جارية في حق الخصوم، وبطلان الإجراءات التي تحصل أثناءه.',
+      law: 'civil-procedure', articles: [{ aid: 'a130', label: 'المادة ١٣٠' }, { aid: 'a132', label: 'المادة ١٣٢' }]
+    },
+    {
+      term: 'إعلان صحيفة الدعوى',
+      aliases: ['إعلان الصحيفة', 'إعادة الإعلان'],
+      definition: 'على قلم المحضرين أن يعلن صحيفة الدعوى خلال ثلاثين يوماً على الأكثر من تاريخ تسليمها إليه، إلا إذا كانت الجلسة تقع داخل هذا الميعاد فيجب الإعلان قبلها. وعدم مراعاة هذا الميعاد لا يترتب عليه بطلان الإعلان.',
+      law: 'civil-procedure', articles: [{ aid: 'a68', label: 'المادة ٦٨' }, { aid: 'a69', label: 'المادة ٦٩' }]
+    },
+    {
+      term: 'المعارضة في حكم غيابي (جنح)',
+      aliases: ['معارضة', 'المعارضة'],
+      definition: 'تُقبل المعارضة في الأحكام الغيابية الصادرة في الجنح المعاقب عليها بعقوبة مقيدة للحرية، من المتهم أو المسؤول عن الحقوق المدنية، في خلال العشرة أيام التالية لإعلانه بالحكم الغيابي، خلاف ميعاد المسافة القانونية. وإذا لم يحصل الإعلان لشخص المتهم فله ميعاد آخر على التفصيل الوارد في المادة.',
+      law: 'crim-procedure', articles: [{ aid: 'a٣٩٨-r359', label: 'المادة ٣٩٨' }]
+    },
+    {
+      term: 'أجل للمذكرات',
+      aliases: ['للمذكرات', 'مذكرات'],
+      practice: true,
+      definition: 'مصطلح متداول في قرارات الجلسات، معناه تأجيل الجلسة لتبادل المذكرات بين الخصوم. ولا تحدد المادة مدته، وإنما يحدده القاضي في الجلسة، فراجع قرار الجلسة نفسه.',
+      law: '', articles: []
+    },
+    {
+      term: 'حجز للحكم',
+      aliases: ['حجز الدعوى', 'للحكم'],
+      practice: true,
+      definition: 'مصطلح متداول، معناه أن المحكمة أنهت المرافعة وحجزت الدعوى للحكم، ويُحدد النطق بالحكم في جلسة لاحقة. الميعاد الذي يُعلن في الجلسة هو الذي يُعمل به.',
+      law: '', articles: []
+    },
+    {
+      term: 'مد أجل الحكم',
+      aliases: ['مد الأجل'],
+      practice: true,
+      definition: 'مصطلح متداول، معناه تأجيل النطق بالحكم إلى جلسة أخرى بعد حجز الدعوى. يُتبع فيه ما يُعلن في الجلسة.',
+      law: '', articles: []
+    }
+  ];
+
+  /* جدول المواعيد: الميعاد من نص المادة. */
+  var DEADLINES = [
+    { t: 'استئناف حكم في دعوى مدنية أو تجارية', v: '٤٠ يوماً', note: 'ما لم ينص القانون على غير ذلك.', law: 'civil-procedure', aid: 'a227', label: 'المادة ٢٢٧' },
+    { t: 'استئناف في المواد المستعجلة', v: '١٥ يوماً', note: 'أياً كانت المحكمة التي أصدرت الحكم.', law: 'civil-procedure', aid: 'a227', label: 'المادة ٢٢٧' },
+    { t: 'استئناف النائب العام أو من يقوم مقامه', v: '٦٠ يوماً', note: '', law: 'civil-procedure', aid: 'a227', label: 'المادة ٢٢٧' },
+    { t: 'تجديد الدعوى بعد شطبها', v: '٦٠ يوماً', note: 'إن انقضت ولم يطلب أحد الخصوم السير في الدعوى اعتُبرت كأن لم تكن.', law: 'civil-procedure', aid: 'a82', label: 'المادة ٨٢' },
+    { t: 'إعلان صحيفة الدعوى', v: '٣٠ يوماً', note: 'من تاريخ تسليم الصحيفة إلى قلم المحضرين، إلا إذا كانت الجلسة تقع داخل الميعاد.', law: 'civil-procedure', aid: 'a68', label: 'المادة ٦٨' },
+    { t: 'اعتبار الدعوى كأن لم تكن', v: '٣ أشهر', note: 'من تاريخ تقديم الصحيفة إلى قلم الكتاب، إذا لم يُكلَّف المدعى عليه بالحضور وكان التأخير من فعل المدعي.', law: 'civil-procedure', aid: 'a70', label: 'المادة ٧٠' },
+    { t: 'المعارضة في حكم غيابي في جنحة', v: '١٠ أيام', note: 'من إعلان الحكم الغيابي، خلاف ميعاد المسافة القانونية.', law: 'crim-procedure', aid: 'a٣٩٨-r359', label: 'المادة ٣٩٨' }
+  ];
+
+  function link(law, aid, label) {
+    if (!law || !aid) return '';
+    return '<a class="xref" href="document.html?id=' + encodeURIComponent(law) + '#' + encodeURIComponent(aid) + '">' + esc(label) + '</a>';
+  }
+
+  function dictCard(d) {
+    return '<article class="card gl-entry">' +
+      '<span class="chip chip--ghost">' + (d.practice ? 'مصطلح متداول في العمل' : 'مسند إلى مادة') + '</span>' +
+      '<h3 style="margin:6px 0 4px;font-size:17px">' + esc(d.term) + '</h3>' +
+      '<p style="font-size:14.5px;line-height:1.9;color:var(--ink-2)">' + esc(d.definition) + '</p>' +
+      ((d.articles || []).length ? '<div class="gl-source"><span class="cat-note">' + esc(LAW[d.law] || '') + '</span><span>' +
+        d.articles.map(function (a) { return link(d.law, a.aid, a.label); }).join('، ') + '</span></div>' : '') +
+      '</article>';
+  }
+
+  function deadlineRow(r) {
+    return '<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px">' +
+      '<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">' +
+        '<b style="font-size:14.5px">' + esc(r.t) + '</b>' +
+        '<span class="chip chip--ghost" style="font-size:12px">' + esc(r.v) + '</span></div>' +
+      (r.note ? '<div class="cat-note" style="margin-top:4px">' + esc(r.note) + '</div>' : '') +
+      '<div class="gl-source" style="margin-top:6px"><span class="cat-note">' + esc(LAW[r.law] || '') + '</span><span>' + link(r.law, r.aid, r.label) + '</span></div>' +
+      '</div>';
+  }
+
+  function boot() {
+    var dbox = document.getElementById('bg-dictionary');
+    var lbox = document.getElementById('bg-deadlines-list');
+    var q = document.getElementById('bg-q');
+    var hits = document.getElementById('bg-hits');
+    var count = document.getElementById('bg-count');
+    if (dbox) dbox.innerHTML = DICTIONARY.map(dictCard).join('');
+    if (lbox) lbox.innerHTML = DEADLINES.map(deadlineRow).join('');
+    if (!q) return;
+
+    var index = [];
+    DICTIONARY.forEach(function (d) {
+      index.push({
+        kind: 'مصطلح',
+        title: d.term,
+        body: d.definition,
+        hay: norm([d.term].concat(d.aliases || []).concat([d.definition]).join(' ')),
+        html: dictCard(d)
+      });
+    });
+    DEADLINES.forEach(function (r) {
+      index.push({
+        kind: 'ميعاد',
+        title: r.t + ' — ' + r.v,
+        body: r.note || '',
+        hay: norm([r.t, r.v, r.note || '', r.label].join(' ')),
+        html: deadlineRow(r)
+      });
+    });
+
+    function render() {
+      var needle = norm(q.value);
+      if (!needle) { hits.innerHTML = ''; count.textContent = ''; return; }
+      var terms = needle.split(' ').filter(Boolean);
+      var found = index.filter(function (e) { return terms.every(function (t) { return e.hay.indexOf(t) >= 0; }); });
+      count.textContent = found.length ? 'نتائج داخل البوابة: ' + n(found.length) : 'لا نتيجة داخل البوابة. جرّب كلمة أقصر.';
+      hits.innerHTML = found.map(function (e) { return '<div style="margin-top:10px">' + e.html + '</div>'; }).join('');
+    }
+    q.addEventListener('input', render);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

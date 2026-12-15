@@ -1295,3 +1295,16 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
 /* أي أنكور في الموقع ينزل تحت الهيدر الثابت، مش تحته */
 [id]{scroll-margin-top:calc(var(--anchor-off,72px) + 10px)}
+
+/* جدول الأوراق والرسوم لكل إجراء */
+.pp-row{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--paper)}
+.pp-head{font-family:var(--font-display);font-size:15.5px;margin-bottom:8px}
+.pp-head a{color:var(--ink-1);text-decoration:none}
+.pp-field{font-size:14px;line-height:1.85;color:var(--ink-2);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.pp-lbl{display:block;font-size:12px;color:var(--ink-3);font-weight:600;margin-bottom:2px}
+.pp-list{margin:0;padding-inline-start:18px}
+.pp-refs{margin-top:4px;font-size:13px}
+.pp-note{font-size:11.5px;color:var(--ink-3);margin-top:4px}
+.pp-tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--ink-3)}
+.pp-soon{display:inline-block;border:1px dashed #c9b98c;background:#fbf6e7;color:#6b5a2a;border-radius:8px;padding:2px 8px;font-size:12.5px}
+.pp-why{font-size:12.5px;color:var(--ink-3)}

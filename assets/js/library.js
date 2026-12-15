@@ -669,6 +669,38 @@
 (function () {
   var L = window.LIBRARY;
 
+  /* جدول الأوراق والرسوم لكل إجراء: الرسم ما لوش نص في المكتبة يبقى unknown، والأوراق دايمًا إرشاد عملي */
+  L.procPapers = [
+    { proc: 'p-civil-claim',
+      to: { t: 'قلم كتاب المحكمة المختصة', refs: [{ doc: 'civil-procedure', art: 63 }, { doc: 'civil-procedure', art: 65 }] },
+      fee: { t: 'رسم نسبي على قيمة الدعوى بفئات المادة ١، بحد أقصى للمادة ٩', refs: [{ doc: 'judicial-fees-1944', art: 1 }, { doc: 'judicial-fees-1944', art: 9 }] } },
+    { proc: 'p-family-nafaqa',
+      to: { t: 'محكمة الأسرة الجزئية', practical: true },
+      fee: { t: 'الدعاوى الجزئية مجهولة القيمة: ٥ جنيهات رسم ثابت', refs: [{ doc: 'judicial-fees-1944', art: 1 }] } },
+    { proc: 'p-criminal-complaint',
+      to: { t: 'قسم الشرطة أو النيابة العامة', refs: [{ doc: 'crim-procedure', art: 10 }] },
+      fee: { unknown: true, why: 'مفيش نص في المكتبة بيحدد رسم الشكوى الجنائية' } },
+    { proc: 'p-labour-complaint',
+      to: { t: 'مكتب العمل ثم المحكمة العمالية', practical: true },
+      fee: { t: 'معفاة من الرسوم القضائية في جميع مراحل التقاضي للدعاوى التي يرفعها العامل', refs: [{ doc: 'labor-law', art: 6 }] } },
+    { proc: 'p-eviction',
+      to: { t: 'قلم كتاب المحكمة', refs: [{ doc: 'civil-procedure', art: 63 }] },
+      fee: { t: 'رسم نسبي على قيمة الدعوى (المادة ١)، والقيمة تقدّرها المحكمة', refs: [{ doc: 'judicial-fees-1944', art: 1 }] } },
+    { proc: 'p-admin-appeal',
+      to: { t: 'الجهة الإدارية بالتظلم، ثم محكمة القضاء الإداري', refs: [{ doc: 'state-council', art: 24 }] },
+      fee: { unknown: true, why: 'رسوم مجلس الدولة مش منصوصة في قانون الرسوم القضائية اللي في المكتبة' } },
+    { proc: 'p-commercial-cheque',
+      to: { t: 'قلم كتاب المحكمة', refs: [{ doc: 'civil-procedure', art: 63 }] },
+      fee: { t: 'رسم نسبي على قيمة الشيك (المادة ١)', refs: [{ doc: 'judicial-fees-1944', art: 1 }] } },
+    { proc: 'p-constitutional',
+      to: { t: 'الدفع أمام المحكمة الموضوعية ثم المحكمة الدستورية العليا', practical: true },
+      fee: { unknown: true, why: 'مفيش نص في المكتبة بيحدد رسم الدفع بعدم الدستورية' } },
+    { title: 'التنفيذ (الحجز وبيع المال)',
+      to: { unknown: true, why: 'خطوات التنفيذ نفسها مش مبنية في المكتبة لسه' },
+      fee: { unknown: true, why: 'رسوم التنفيذ مش منصوصة في قانون الرسوم القضائية اللي في المكتبة' },
+      papersUnknown: true }
+  ];
+
   L.procedures = [
     { id: 'p-civil-claim', branch: 'civil', title: 'رفع دعوى مدنية', time: 'من أسبوع إلى شهر للإعلان',
       desc: 'الخطوات العامة من تحضير المستندات لحد أول جلسة.',

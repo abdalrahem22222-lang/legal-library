@@ -1883,6 +1883,52 @@
     all.forEach(function (p) { counts[p.branch] = (counts[p.branch] || 0) + 1; });
     branchChips(document.getElementById('proc-filters'), bId, 'procedures.html', counts);
 
+    var ptab = document.getElementById('proc-papers-table');
+    if (ptab) {
+      var FEE_NOTE = 'آخر تحديث للرسوم: قانون ١٢٦ لسنة ٢٠٠٩ — الجريدة الرسمية، ٣١ مايو ٢٠٠٩.';
+      function refList(refs) {
+        var byDoc = {}, order = [];
+        (refs || []).forEach(function (r) {
+          if (!docById(r.doc)) return;
+          if (!byDoc[r.doc]) { byDoc[r.doc] = []; order.push(r.doc); }
+          byDoc[r.doc].push(r.art);
+        });
+        return order.map(function (docId) {
+          var d = docById(docId);
+          return '<a class="xref" href="document.html?id=' + encodeURIComponent(docId) + artHref(docId, byDoc[docId][0]) + '">' +
+            escapeHtml(d.title) + '</a> — م ' + byDoc[docId].map(toArabicDigits).join('، ');
+        }).join(' · ');
+      }
+      var rows = (L.procPapers || []).filter(function (e) {
+        if (!bId || !e.proc) return !bId;
+        var pr = all.filter(function (x) { return x.id === e.proc; })[0];
+        return pr && pr.branch === bId;
+      });
+      ptab.innerHTML = rows.map(function (e) {
+        var pr = e.proc ? all.filter(function (x) { return x.id === e.proc; })[0] : null;
+        var title = pr ? pr.title : e.title;
+        var papers = (pr && pr.docs || []);
+        var papersHtml = e.papersUnknown
+          ? '<span class="pp-soon">مستني مصدر</span>'
+          : '<ul class="pp-list">' + papers.map(function (d) { return '<li>' + escapeHtml(d) + '</li>'; }).join('') + '</ul>' +
+            '<span class="pp-tag">إرشاد عملي</span>';
+        var toHtml = e.to && e.to.unknown
+          ? '<span class="pp-soon">مستني مصدر</span> <span class="pp-why">' + escapeHtml(e.to.why || '') + '</span>'
+          : escapeHtml(e.to.t) + ((e.to.refs || []).length ? '<div class="pp-refs">' + refList(e.to.refs) + '</div>' : '') +
+            (e.to.practical ? ' <span class="pp-tag">إرشاد عملي</span>' : '');
+        var feeHtml = e.fee.unknown
+          ? '<span class="pp-soon">مستني مصدر</span> <span class="pp-why">' + escapeHtml(e.fee.why || '') + '</span>'
+          : escapeHtml(e.fee.t) + ((e.fee.refs || []).length ? '<div class="pp-refs">' + refList(e.fee.refs) + '</div>' : '') +
+            '<div class="pp-note">' + FEE_NOTE + '</div>';
+        return '<div class="pp-row">' +
+          '<div class="pp-head">' + (pr ? '<a href="#' + pr.id + '">' + escapeHtml(title) + '</a>' : escapeHtml(title)) + '</div>' +
+          '<div class="pp-field"><span class="pp-lbl">الأوراق المطلوبة</span>' + papersHtml + '</div>' +
+          '<div class="pp-field"><span class="pp-lbl">تُقدَّم إلى</span>' + toHtml + '</div>' +
+          '<div class="pp-field"><span class="pp-lbl">الرسم</span>' + feeHtml + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
     var items = all.filter(function (p) { return !bId || p.branch === bId; });
     list.innerHTML = items.map(function (p) {
       var b = branch(p.branch);

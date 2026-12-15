@@ -1292,3 +1292,6 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .drawer__sub-item{padding-inline-start:24px;font-size:13px;color:var(--ink-2)}
 
 .anchor-alias{display:block;height:0;margin:0;padding:0;overflow:hidden;scroll-margin-top:8px}
+
+/* أي أنكور في الموقع ينزل تحت الهيدر الثابت، مش تحته */
+[id]{scroll-margin-top:calc(var(--anchor-off,72px) + 10px)}

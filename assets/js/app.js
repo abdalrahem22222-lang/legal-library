@@ -546,6 +546,27 @@
   ];
 
 
+
+  /* ارتفاع الهيدر الثابت عند العرض الحالي، عشان كل أنكور ينزل تحته بالكامل */
+  function setAnchorOffset() {
+    var h = document.querySelector('.site-header');
+    var top = 0;
+    if (h) {
+      var cs = getComputedStyle(h);
+      if (cs.position === 'sticky' || cs.position === 'fixed') top += h.offsetHeight;
+    }
+    var tb = document.querySelector('.topbar');
+    if (tb) {
+      var c2 = getComputedStyle(tb);
+      if (c2.position === 'sticky' || c2.position === 'fixed') top += tb.offsetHeight;
+    }
+    document.documentElement.style.setProperty('--anchor-off', Math.round(top) + 'px');
+  }
+  setAnchorOffset();
+  window.addEventListener('load', setAnchorOffset);
+  window.addEventListener('resize', setAnchorOffset);
+  window.addEventListener('orientationchange', setAnchorOffset);
+
   /* روابط قديمة للبوابة: نحوّلها لأنكور الجديد وننزل عليه، عشان اللينك القديم يفتح على القسم مش على أول الصفحة */
   var ALIAS = { 'bg-dict': 'bg-p4-1', 'bg-courts': 'bg-p2-2', 'bg-bar': 'bg-p1-1', 'bg-caps': 'bg-p6', 'bg-deadlines': 'bg-p5-1' };
   function resolveAlias() {

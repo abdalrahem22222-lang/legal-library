@@ -563,6 +563,31 @@
       header.insertBefore(btn, header.firstChild);
     }
 
+    var NAV = window.NAV_SECTIONS || {};
+    var accSeq = 0;
+    function accLi(x) {
+      var parts = NAV[x.href] || [];
+      accSeq += 1;
+      var subId = 'drawer-sub-' + accSeq;
+      var rows = parts.map(function (p) {
+        var head = '<li class="drawer__sub-head"><a href="' + x.href + '#' + p.id + '">' + p.title + '</a></li>';
+        var kids = (p.items || []).map(function (it) {
+          return '<li><a class="drawer__sub-item" href="' + x.href + '#' + it.id + '">' + it.title + '</a></li>';
+        }).join('');
+        return head + kids;
+      }).join('');
+      return '<li class="drawer__acc">' +
+        '<div class="drawer__acc-row">' +
+          '<a href="' + x.href + '">' + icon(x.icon || 'doc', 'icon--menu') + '<span>' + x.name + '</span></a>' +
+          '<button type="button" class="drawer__acc-btn" aria-expanded="false" aria-controls="' + subId + '" aria-label="أقسام ' + x.name + '">' +
+            '<svg class="icon drawer__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<ul class="drawer__sub" id="' + subId + '" hidden>' +
+          '<li><a class="drawer__sub-top" href="' + x.href + '">أعلى الصفحة</a></li>' + rows +
+        '</ul></li>';
+    }
+
     var wrap = document.createElement('div');
     wrap.className = 'drawer';
     wrap.id = 'drawer';
@@ -583,7 +608,7 @@
             '<button type="submit" class="btn btn--sm">ابحث</button>' +
           '</form>' +
           '<h3>أقسام المكتبة</h3><ul>' +
-            MENU_SECTIONS.map(function (x) { return '<li><a href="' + x.href + '">' + icon(x.icon || 'doc', 'icon--menu') + '<span>' + x.name + '</span></a></li>'; }).join('') +
+            MENU_SECTIONS.map(function (x) { return (NAV[x.href] && NAV[x.href].length) ? accLi(x) : '<li><a href="' + x.href + '">' + icon(x.icon || 'doc', 'icon--menu') + '<span>' + x.name + '</span></a></li>'; }).join('') +
           '</ul>' +
           '<h3>القوانين</h3><ul>' +
             MENU_LAWS.map(function (x) { return '<li><a href="' + x.href + '">' + x.name + '</a></li>'; }).join('') +
@@ -612,6 +637,25 @@
     }
     function isOpen() { return !wrap.hidden && wrap.classList.contains('is-open'); }
 
+    var ACC_BTNS = Array.prototype.slice.call(wrap.querySelectorAll('.drawer__acc-btn'));
+    ACC_BTNS.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var sub = document.getElementById(b.getAttribute('aria-controls'));
+        var openNow = b.getAttribute('aria-expanded') === 'true';
+        ACC_BTNS.forEach(function (o) {
+          if (o === b) return;
+          o.setAttribute('aria-expanded', 'false');
+          var s2 = document.getElementById(o.getAttribute('aria-controls'));
+          if (s2) s2.hidden = true;
+        });
+        b.setAttribute('aria-expanded', openNow ? 'false' : 'true');
+        if (sub) sub.hidden = openNow;
+      });
+    });
+    Array.prototype.forEach.call(wrap.querySelectorAll('.drawer__sub a'), function (a) {
+      a.addEventListener('click', function () { close(); });
+    });
+
     btn.addEventListener('click', function () { isOpen() ? close() : open(); });
     wrap.addEventListener('click', function (e) {
       if (e.target.hasAttribute('data-close') || e.target.closest('[data-close]')) close();
@@ -619,7 +663,8 @@
     wrap.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); close(); return; }
       if (e.key !== 'Tab') return;
-      var items = panel.querySelectorAll('a[href], button');
+      var items = Array.prototype.filter.call(panel.querySelectorAll('a[href], button'),
+        function (el) { return !el.closest('[hidden]') && el.offsetParent !== null; });
       if (!items.length) return;
       var first = items[0], last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }

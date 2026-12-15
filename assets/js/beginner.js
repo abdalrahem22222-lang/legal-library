@@ -193,7 +193,7 @@
       '<p class="cat-note">' + '<a class="xref" href="' + BAR_SRC + '" target="_blank" rel="noopener">صفحة إدارة القيد بالنقابة ←</a></p>';
     }
 
-    var cbox = document.getElementById('bg-courts-list');
+    var cbox = document.getElementById('bg-stages');
     if (cbox) {
       cbox.innerHTML = STAGES.map(function (s) {
         return '<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px">' +
@@ -202,9 +202,11 @@
           '<div class="gl-source" style="margin-top:6px"><span class="cat-note">قانون المرافعات</span><span>' +
             (s.arts || []).map(function (a) { return link('civil-procedure', a.aid, a.label); }).join('، ') +
             (s.extra ? ' · ' + s.extra : '') + '</span></div></div>';
-      }).join('') +
-      '<h3 style="font-size:15px;margin:16px 0 6px">دور كل مكتب</h3>' +
-      OFFICES.map(function (o) {
+      }).join('');
+    }
+    var obox = document.getElementById('bg-offices');
+    if (obox) {
+      obox.innerHTML = OFFICES.map(function (o) {
         return '<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px">' +
           '<b style="font-size:14px">' + esc(o.t) + '</b>' +
           (o.practice ? ' <span class="chip chip--ghost" style="font-size:11px">إرشاد عملي</span>' : '') +

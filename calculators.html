@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=ba5caf1280">
+<link rel="stylesheet" href="assets/css/style.css?v=80b02a8eec">
 </head>
 <body data-page="calculators">
 
@@ -111,6 +111,7 @@
       <a class="xref" href="document.html?id=judicial-fees-1944#a١">المادة ١ ←</a>
       <a class="xref" href="document.html?id=judicial-fees-1944#a٩">المادة ٩ ←</a>
       <a class="xref" href="document.html?id=judicial-fees-1944#a٣">المادة ٣ ←</a>
+      <a class="xref" href="document.html?id=judicial-fees-1944#a٤">المادة ٤ ←</a>
       <div id="fee-fixed" style="margin-top:14px"></div>
       <p class="cat-note">الحاسبة تعرض الرسم النسبي على قيمة الدعوى وما يقيده الحد الأقصى، ولا تحسب رسوم التنفيذ ولا الرسوم الجنائية ولا الرسوم أمام مجلس الدولة ولا رسم التوثيق ولا مصاريف النشر واللصق. وتقدير رسم دعاوى الإفلاس والصلح الواقي يخضع للمادتين ٧٥ و٧٦، فلا تحسبه الحاسبة.</p>
       <p class="cat-note">والقاعدة الأخيرة في المادة ٩: إذا حكم في الدعوى بأكثر من قيمتها سُوّي الرسم على أساس ما حكم به، فإذا أدخلت مبلغاً محكوماً به أكبر من قيمة الدعوى حسبت الحاسبة الرسم عليه.</p>
@@ -222,13 +223,13 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=ba5caf1280"></script>
-<script src="assets/js/aids.js?v=ba5caf1280"></script>
-  <script src="assets/js/docs.js?v=ba5caf1280"></script>
-  <script src="assets/js/holidays-data.js?v=ba5caf1280"></script>
-  <script src="assets/js/deadlines.js?v=ba5caf1280"></script>
-  <script src="assets/js/app.js?v=ba5caf1280"></script>
-<script src="assets/js/pwa.js?v=ba5caf1280" defer></script>
+<script src="assets/js/library.js?v=80b02a8eec"></script>
+<script src="assets/js/aids.js?v=80b02a8eec"></script>
+  <script src="assets/js/docs.js?v=80b02a8eec"></script>
+  <script src="assets/js/holidays-data.js?v=80b02a8eec"></script>
+  <script src="assets/js/deadlines.js?v=80b02a8eec"></script>
+  <script src="assets/js/app.js?v=80b02a8eec"></script>
+<script src="assets/js/pwa.js?v=80b02a8eec" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -270,7 +271,8 @@
     var CAPS = [{ to: 40000, cap: 1000 }, { to: 100000, cap: 2000 }, { to: 1000000, cap: 5000 }, { to: Infinity, cap: 10000 }];
     var FIXED = [
       { t: 'دعاوى مجهولة القيمة — المادة ١ (الفقرة الثانية)', rows: [['المنازعات التي تطرح على القضاء المستعجل', 10], ['الدعاوى الجزئية', 5], ['الدعاوى الكلية الابتدائية', 15], ['دعاوى شهر الإفلاس أو طلب الصلح الواقي من الإفلاس', 50]] },
-      { t: 'استئناف دعاوى مجهولة القيمة — المادة ٣ (الفقرة الثانية)', rows: [['الاستئنافات التي تنظر أمام المحاكم الابتدائية', 10], ['الاستئنافات أمام المحاكم الابتدائية عن أحكام القضاء المستعجل', 15], ['الاستئنافات التي تنظر أمام محاكم الاستئناف العليا', 30]] }
+      { t: 'استئناف دعاوى مجهولة القيمة — المادة ٣ (الفقرة الثانية)', rows: [['الاستئنافات التي تنظر أمام المحاكم الابتدائية', 10], ['الاستئنافات أمام المحاكم الابتدائية عن أحكام القضاء المستعجل', 15], ['الاستئنافات التي تنظر أمام محاكم الاستئناف العليا', 30]] },
+      { t: 'الطعون — المادة ٤ (الفقرة الأولى)', rows: [['الطعون بالنقض', 75], ['طلبات وقف تنفيذ الأحكام أمام محكمة النقض', 40]] }
     ];
     function relFee(v) {
       var fee = 0, prev = 0, steps = [];

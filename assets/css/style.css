@@ -1260,3 +1260,4 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .site-header .header-search{display:block;flex:1 1 auto;min-width:0;max-width:340px}
   .site-header .header-search .searchbox__field,.site-header .header-search input{min-width:0;width:100%}
 }
+.article__amend{font-size:11px;line-height:1.5;color:var(--ink-3);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:normal;max-width:11em;display:inline-block}

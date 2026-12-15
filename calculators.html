@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الحاسبات القانونية — المكتبة القانونية المصرية</title>
-<meta name="description" content="الحاسبات القانونية — المكتبة القانونية المصرية: نصوص ١٨ قانوناً، و٥٢٦٠ مادة، و٤٤٣٠ شرحاً، ومصدر كل نص ومستوى تحققه.">
+<meta name="description" content="الحاسبات القانونية — المكتبة القانونية المصرية: نصوص ١٨ قانوناً، و٥٢٦٠ مادة، و٤٤١٥ شرحاً، ومصدر كل نص ومستوى تحققه.">
 <meta name="theme-color" content="#0d4a41">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=80b02a8eec">
+<link rel="stylesheet" href="assets/css/style.css?v=0cf79f161e">
 </head>
 <body data-page="calculators">
 
@@ -113,6 +113,7 @@
       <a class="xref" href="document.html?id=judicial-fees-1944#a٣">المادة ٣ ←</a>
       <a class="xref" href="document.html?id=judicial-fees-1944#a٤">المادة ٤ ←</a>
       <div id="fee-fixed" style="margin-top:14px"></div>
+      <div id="fee-routes" style="margin-top:18px"></div>
       <p class="cat-note">الحاسبة تعرض الرسم النسبي على قيمة الدعوى وما يقيده الحد الأقصى، ولا تحسب رسوم التنفيذ ولا الرسوم الجنائية ولا الرسوم أمام مجلس الدولة ولا رسم التوثيق ولا مصاريف النشر واللصق. وتقدير رسم دعاوى الإفلاس والصلح الواقي يخضع للمادتين ٧٥ و٧٦، فلا تحسبه الحاسبة.</p>
       <p class="cat-note">والقاعدة الأخيرة في المادة ٩: إذا حكم في الدعوى بأكثر من قيمتها سُوّي الرسم على أساس ما حكم به، فإذا أدخلت مبلغاً محكوماً به أكبر من قيمة الدعوى حسبت الحاسبة الرسم عليه.</p>
     </div>
@@ -223,13 +224,13 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=80b02a8eec"></script>
-<script src="assets/js/aids.js?v=80b02a8eec"></script>
-  <script src="assets/js/docs.js?v=80b02a8eec"></script>
-  <script src="assets/js/holidays-data.js?v=80b02a8eec"></script>
-  <script src="assets/js/deadlines.js?v=80b02a8eec"></script>
-  <script src="assets/js/app.js?v=80b02a8eec"></script>
-<script src="assets/js/pwa.js?v=80b02a8eec" defer></script>
+<script src="assets/js/library.js?v=0cf79f161e"></script>
+<script src="assets/js/aids.js?v=0cf79f161e"></script>
+  <script src="assets/js/docs.js?v=0cf79f161e"></script>
+  <script src="assets/js/holidays-data.js?v=0cf79f161e"></script>
+  <script src="assets/js/deadlines.js?v=0cf79f161e"></script>
+  <script src="assets/js/app.js?v=0cf79f161e"></script>
+<script src="assets/js/pwa.js?v=0cf79f161e" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -320,6 +321,34 @@
     }
     if (vIn) vIn.addEventListener('input', calc);
     if (jIn) jIn.addEventListener('input', calc);
+
+    var ROUTES = [
+      ['دعوى بمبلغ أو قيمة معلومة (دين، تعويض، عقار)', 'رسم نسبي بفئات المادة ١: ٢٪ حتى ٢٥٠، ثم ٣٪ حتى ٢٠٠٠، ثم ٤٪ حتى ٤٠٠٠، ثم ٥٪ فيما زاد، ولا يزيد على سقف المادة ٩ بحسب قيمة الدعوى.', 'م ١ و٩، وأساس التقدير م ٧٥'],
+      ['صحة التوقيع', 'دعوى مجهولة القيمة بنص المادة ٧٦ (أولًا)، فرسمها ثابت بالمادة ١ (الفقرة الثانية). والفئة (جزئي أو كلي) تتبع المحكمة التي ترفع أمامها الدعوى، وقلم الكتاب هو الذي يحددها.', 'م ٧٦ (أولًا) وم ١/٢'],
+      ['الدعاوى والإشكالات أمام قاضي الأمور المستعجلة', 'مجهولة القيمة بالمادة ٧٦ (ثانيًا)، ورسمها الثابت ١٠ جنيهات في المنازعات التي تطرح على القضاء المستعجل.', 'م ٧٦ (ثانيًا) وم ١/٢'],
+      ['دعاوى شهر الإفلاس وطلب الصلح الواقي من الإفلاس', 'رسم ثابت ٥٠ جنيهاً بالمادة ١ (الفقرة الثانية)، ويشمل الإجراءات حتى إنهاء التفليسة أو الصلح، ولا يدخل فيه مصاريف النشر واللصق، ويكون التقدير في الحالين طبقاً للمادتين ٧٥ و٧٦.', 'م ١/٢ وم ٧٥ و٧٦'],
+      ['المعارضة في قوائم التوزيع النهائية', 'مجهولة القيمة بالمادة ٧٦ (حادي عشر)، ورسمها الثابت بالمادة ١ (الفقرة الثانية).', 'م ٧٦ (حادي عشر) وم ١/٢'],
+      ['طلبات رد القضاة والخبراء والمحكمين', 'مجهولة القيمة بالمادة ٧٦ (ثالث عشر)، ورسمها الثابت بالمادة ١ (الفقرة الثانية).', 'م ٧٦ (ثالث عشر) وم ١/٢'],
+      ['دعاوى تفسير الأحكام أو تصحيحها', 'مجهولة القيمة بالمادة ٧٦ (ثامن عشر)، ورسمها الثابت بالمادة ١ (الفقرة الثانية).', 'م ٧٦ (ثامن عشر) وم ١/٢'],
+      ['التظلم من الأوامر على العرائض', 'مجهولة القيمة بالمادة ٧٦ (خامس عشر)، ورسمها الثابت بالمادة ١ (الفقرة الثانية).', 'م ٧٦ (خامس عشر) وم ١/٢'],
+      ['دعاوى التزوير الأصلية', 'مجهولة القيمة بالمادة ٧٦ (سابعًا)، ورسمها الثابت بالمادة ١ (الفقرة الثانية).', 'م ٧٦ (سابعًا) وم ١/٢'],
+      ['استئناف حكم في دعوى معلومة القيمة', 'رسم نسبي على أساس الفئات نفسها، ويُراعى في التقدير القيمة المرفوع بها الاستئناف، ثم سقف المادة ٩.', 'م ٣/١ وم ٩'],
+      ['استئناف في دعوى مجهولة القيمة', 'رسم ثابت: ١٠ جنيهات أمام المحاكم الابتدائية، و١٥ عن أحكام القضاء المستعجل، و٣٠ أمام محاكم الاستئناف العليا.', 'م ٣/٢'],
+      ['الطعن بالنقض وطلب وقف تنفيذ الحكم', 'رسم ثابت ٧٥ جنيهاً على الطعن بالنقض، و٤٠ جنيهاً على طلب وقف التنفيذ.', 'م ٤/١'],
+      ['الرسوم الجنائية والرسوم أمام مجلس الدولة ورسوم التنفيذ والتوثيق', 'ليست في هذه المكتبة ولا تحسبها الحاسبة. قانون الرسوم الجنائية وقانون رسوم مجلس الدولة لم يُحمّلا بعد، فاسأل قلم الكتاب.', 'لا نص في المكتبة']
+    ];
+    var rb = document.getElementById('fee-routes');
+    if (rb) {
+      rb.innerHTML = '<h3 style="font-size:15px;margin:0 0 6px">الرسوم بحسب نوع الدعوى</h3>' +
+        '<p class="cat-note" style="margin:0 0 10px">الجدول يربط نوع الدعوى بطريق الرسم المنصوص عليه، لا بمبلغ جاهز، لأن الفئة (جزئي أو كلي) تتبع المحكمة المختصة.</p>' +
+        ROUTES.map(function (r) {
+          return '<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px">' +
+            '<b style="font-size:14px">' + r[0] + '</b>' +
+            '<div style="font-size:14px;color:var(--ink-2);margin-top:4px">' + r[1] + '</div>' +
+            '<div class="cat-note" style="margin-top:6px">' + r[2] + '</div></div>';
+        }).join('');
+    }
+
     var box = document.getElementById('fee-fixed');
     if (box) {
       box.innerHTML = FIXED.map(function (g) {

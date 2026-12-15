@@ -950,10 +950,22 @@
       if (i === 0 && chapters.length && chapters[0].at === 1 && a.n !== 1) html = html;
       var id = a.aid || ('a' + (a.n != null ? a.n : 'x' + i));
       var es = explainState(d, a);
+      var amd = null;
+      ((d.meta && d.meta.amendments) || []).forEach(function (m) {
+        if (!amd && (m.articles || []).indexOf(a.n) >= 0) amd = m;
+      });
+      var amdChip = '';
+      if (amd) {
+        var done = (amd.transcribed || []).indexOf(a.n) >= 0;
+        amdChip = '<span class="article__amend" title="' + escapeHtml(amd.source || '') + '">' +
+          (done ? 'نصها المعدل بالقانون ' : 'عُدلت بالقانون ') + escapeHtml(amd.law) +
+          (done ? '' : ' — النص المعروض قبل التعديل') + '</span>';
+      }
       html += '<article class="article" id="' + id + '">' +
         '<div class="article__head">' +
           (a.n != null ? '<span class="article__num">' + toArabicDigits(a.n) + '</span>' : '') +
           '<span class="article__label">' + escapeHtml(a.label_dup || a.label || articleLabel(a.n)) + '</span>' +
+          amdChip +
           (a.verified
             ? '<a class="article__verified article__verified--' + (a.level || 'both') + '" href="#sources" title="' +
                 (a.level === 'both' ? 'النص مقابَل بنسختين منشورتين' : (a.level === 'current' ? 'النص مطابق لنسخة واحدة منشورة' : 'المادة تحتاج مراجعة بشرية')) +
@@ -1810,11 +1822,18 @@
               escapeHtml(d.title) + ' — م ' + toArabicDigits(r.art) + '</a>';
           }).join('') + '</div>' : '') +
         '<div class="proc-cols">' +
-          '<div class="proc-box"><h4>الأوراق المطلوبة</h4><ul>' +
-            (p.docs || []).map(function (d) { return '<li>' + escapeHtml(d) + '</li>'; }).join('') + '</ul></div>' +
+          '<div class="proc-box"><h4>الأوراق المطلوبة <span style="font-weight:400;font-size:12px;color:var(--ink-3)">(إرشاد عملي)</span></h4><ul>' +
+            (p.docs || []).map(function (d) {
+              var da = (p.docArts || {})[d];
+              var link = '';
+              if (da && docById(da.doc)) link = ' <a class="xref" href="document.html?id=' + encodeURIComponent(da.doc) + artHref(da.doc, da.art) + '">م ' + toArabicDigits(da.art) + '</a>';
+              return '<li>' + escapeHtml(d) + link + '</li>';
+            }).join('') + '</ul>' +
+            '<p class="cat-note" style="margin:8px 0 0;font-size:12px">القائمة إرشاد عملي متعارف عليه في أقلام الكتاب، وليست نص مادة. وما بجانبه رقم مادة فرابط إلى النص الذي يسنده في المكتبة.</p></div>' +
           '<div class="proc-box proc-box--warn"><h4>تنبيهات</h4><ul>' +
             (p.warn || []).map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') + '</ul></div>' +
         '</div>' +
+        '<div class="xrefs"><span class="xrefs__label">الرسم</span><a class="xref" href="calculators.html#court-fees">طريق الرسم بحسب نوع الدعوى — الحاسبات القانونية ←</a></div>' +
       '</article>';
     }).join('');
   }

@@ -1,4 +1,4 @@
-window.LAW_EDITS = {"version":1,"generated_at":"١٢ ديسمبر ٢٠٢٦","laws":{}};
+window.LAW_EDITS = {"version":1,"generated_at":"١٥ ديسمبر ٢٠٢٦","laws":{}};
 (function () {
   var E = window.LAW_EDITS, D = window.LAW_DATA;
   if (!E || !E.laws || !D) return;

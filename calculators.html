@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=452932661e">
+<link rel="stylesheet" href="assets/css/style.css?v=2b10bedd30">
 </head>
 <body data-page="calculators">
 
@@ -100,15 +100,21 @@
       <div id="fee-out" class="doc-sub" style="font-size:14px;color:var(--ink)">أدخل القيمة لعرض الرسم.</div>
       <div id="fee-steps" class="cat-note" style="margin-top:8px"></div>
       <p class="cat-note" style="margin-top:8px">المادة ١: ٢% لغاية ٢٥٠ جنيهاً، و٣% فيما زاد على ٢٥٠ حتى ٢٠٠٠ جنيه، و٤% فيما زاد على ٢٠٠٠ لغاية ٤٠٠٠ جنيه، و٥% فيما زاد على ٤٠٠٠. والمادة ٩: لا تُحصل الرسوم النسبية على أكثر من ألف جنيه.</p>
-      <p class="cat-note">لا تشمل الحاسبة الرسوم الثابتة ولا رسوم الإعلان والصور والتنفيذ ولا حالات التخفيض والرد والإعفاء (المواد ٣ و٤ و٦ و٢٢ و٢٣)، وهي مبينة في القانون نفسه.</p>
+      <p class="cat-note">وتمام المادة ٩: الحد الألف جنيه للرسم وقت رفع الدعوى، فإذا حُكم بأكثر من ذلك سُوِّي الرسم على أساس ما حُكم به. ولا تشمل الحاسبة الرسوم الثابتة ولا رسوم الإعلان والصور والتنفيذ ولا حالات التخفيض والرد والإعفاء (المواد ٣ و٤ و٦ و٢٢ و٢٣)، وهي مبينة في القانون نفسه.</p>
       <a class="xref" href="document.html?id=judicial-fees-1944#a١">المادة ١ من قانون الرسوم القضائية ←</a>
       <a class="xref" href="document.html?id=judicial-fees-1944#a٩">المادة ٩ ←</a>
     </div>
 
     <h2 class="about-h2" style="margin-top:26px">حاسبة المواعيد القانونية مع العطلات</h2>
-    <p class="doc-sub">على المواد ١٥ و١٨ و٢٢٧ من قانون المرافعات المدنية والتجارية، مع جدول العطلات الرسمية.</p>
+    <p class="doc-sub">على المواد ١٥ و١٨ و٢١٣ و٢٢٧ من قانون المرافعات المدنية والتجارية، مع جدول العطلات الرسمية.</p>
     <div class="sum-law">
-      <label for="dl-date" style="font-size:13px;color:var(--ink-3)">تاريخ الحكم أو تاريخ الإعلان</label>
+      <label for="dl-trigger" style="font-size:13px;color:var(--ink-3)">الميعاد يبدأ من</label>
+      <select id="dl-trigger" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+        <option value="unknown" selected>لا أعرف — اعرض حساباً توضيحياً</option>
+        <option value="issue">تاريخ صدور الحكم — الأصل في المادة ٢١٣</option>
+        <option value="serve">تاريخ إعلان الحكم — إذا تخلف المحكوم عليه عن الحضور في جميع الجلسات أو انقطعت الخصومة (المادة ٢١٣)</option>
+      </select>
+      <label for="dl-date" style="font-size:13px;color:var(--ink-3)">التاريخ الذي تختاره بحسب ما سبق</label>
       <input id="dl-date" type="date" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
       <label for="dl-kind" style="font-size:13px;color:var(--ink-3)">الميعاد</label>
       <select id="dl-kind" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
@@ -124,7 +130,10 @@
       <div id="dl-out" class="doc-sub" style="font-size:15px;color:var(--ink)">اختر التاريخ لعرض الميعاد.</div>
       <div id="dl-steps" class="cat-note" style="margin-top:10px"></div>
       <p class="cat-note" style="margin-top:10px">القاعدة المطبقة بنص المكتبة: الميعاد لا يُحسب فيه يوم الإعلان أو حدوث الأمر، وينقضي بانقضاء اليوم الأخير (المادة ١٥)، وإذا صادف آخر الميعاد عطلة رسمية امتد إلى أول يوم عمل بعدها (المادة ١٨). والميعاد في القانون المصري ميعاد سقوط.</p>
+      <p class="cat-note">وبيانه في المادة ٢١٣: يبدأ ميعاد الطعن من تاريخ صدور الحكم، ومن تاريخ إعلانه في الأحوال التي يكون فيها المحكوم عليه قد تخلف عن الحضور في جميع الجلسات المحددة ولم يقدم مذكرة بدفاعه، أو إذا حدث سبب من أسباب انقطاع الخصومة. فإن لم تكن الحالة معلومة، فاختر «لا أعرف» ليُعرض الحساب توضيحياً بشرطه، ولا تعتمده ميعاداً.</p>
+      <p class="cat-note">التقويم الذي تفترضه الحاسبة: جدول العطلات الرسمية المعلنة في الملف أدناه فقط، ولا تفترض أسبوع عمل معيناً، ولا تعتبر الجمعة أو السبت عطلة رسمية من تلقاء نفسها. فإن وقع آخر الميعاد في يوم راحة أسبوعية، أو كان عمل المحكمة في دائرتك على تقويم آخر، فالميعاد يحتاج تأكيداً من قلم الكتاب.</p>
       <a class="xref" href="document.html?id=civil-procedure#a15">المادة ١٥ من قانون المرافعات ←</a>
+      <a class="xref" href="document.html?id=civil-procedure#a213">المادة ٢١٣ ←</a>
       <a class="xref" href="document.html?id=civil-procedure#a18">المادة ١٨ ←</a>
       <a class="xref" href="document.html?id=civil-procedure#a227">المادة ٢٢٧ ←</a>
     </div>
@@ -202,13 +211,13 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=452932661e"></script>
-<script src="assets/js/aids.js?v=452932661e"></script>
-  <script src="assets/js/docs.js?v=452932661e"></script>
-  <script src="assets/js/holidays-data.js?v=452932661e"></script>
-  <script src="assets/js/deadlines.js?v=452932661e"></script>
-  <script src="assets/js/app.js?v=452932661e"></script>
-<script src="assets/js/pwa.js?v=452932661e" defer></script>
+<script src="assets/js/library.js?v=2b10bedd30"></script>
+<script src="assets/js/aids.js?v=2b10bedd30"></script>
+  <script src="assets/js/docs.js?v=2b10bedd30"></script>
+  <script src="assets/js/holidays-data.js?v=2b10bedd30"></script>
+  <script src="assets/js/deadlines.js?v=2b10bedd30"></script>
+  <script src="assets/js/app.js?v=2b10bedd30"></script>
+<script src="assets/js/pwa.js?v=2b10bedd30" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';

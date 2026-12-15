@@ -566,13 +566,13 @@
     var NAV = window.NAV_SECTIONS || {};
     var accSeq = 0;
     function accLi(x) {
-      var parts = NAV[x.href] || [];
+      var parts = (NAV[x.href] && NAV[x.href].items) || [];
       accSeq += 1;
       var subId = 'drawer-sub-' + accSeq;
       var rows = parts.map(function (p) {
-        var head = '<li class="drawer__sub-head"><a href="' + x.href + '#' + p.id + '">' + p.title + '</a></li>';
+        var head = '<li class="drawer__sub-head"><a href="' + p.href + '">' + p.title + '</a></li>';
         var kids = (p.items || []).map(function (it) {
-          return '<li><a class="drawer__sub-item" href="' + x.href + '#' + it.id + '">' + it.title + '</a></li>';
+          return '<li><a class="drawer__sub-item" href="' + it.href + '">' + it.title + '</a></li>';
         }).join('');
         return head + kids;
       }).join('');
@@ -608,7 +608,7 @@
             '<button type="submit" class="btn btn--sm">ابحث</button>' +
           '</form>' +
           '<h3>أقسام المكتبة</h3><ul>' +
-            MENU_SECTIONS.map(function (x) { return (NAV[x.href] && NAV[x.href].length) ? accLi(x) : '<li><a href="' + x.href + '">' + icon(x.icon || 'doc', 'icon--menu') + '<span>' + x.name + '</span></a></li>'; }).join('') +
+            MENU_SECTIONS.map(function (x) { return (NAV[x.href] && NAV[x.href].items && NAV[x.href].items.length) ? accLi(x) : '<li><a href="' + x.href + '">' + icon(x.icon || 'doc', 'icon--menu') + '<span>' + x.name + '</span></a></li>'; }).join('') +
           '</ul>' +
           '<h3>القوانين</h3><ul>' +
             MENU_LAWS.map(function (x) { return '<li><a href="' + x.href + '">' + x.name + '</a></li>'; }).join('') +

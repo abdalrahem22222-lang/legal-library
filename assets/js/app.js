@@ -521,6 +521,7 @@
     { name: 'الصيغ والعقود', href: 'forms.html', icon: 'doc' },
     { name: 'الإجراءات والأوراق', href: 'procedures.html', icon: 'stamp' },
     { name: 'ركن الطلاب', href: 'students.html', icon: 'users' },
+    { name: 'القاموس القانوني', href: 'glossary.html', icon: 'book' },
     { name: 'مراجع المحامين', href: 'references.html', icon: 'doc' },
     { name: 'المبادئ', href: 'principles.html', icon: 'scale' },
     { name: 'الخدمات والمصادر', href: 'services.html', icon: 'briefcase' },
@@ -1039,7 +1040,7 @@
     /* Deep link to an article */
     if (location.hash) {
       var target = null;
-      try { target = document.querySelector(location.hash); } catch (e) { target = null; }
+      try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { target = null; }
       if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 60);
     }
 

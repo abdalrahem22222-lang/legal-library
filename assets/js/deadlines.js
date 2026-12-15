@@ -26,6 +26,7 @@
     var dateEl = document.getElementById('dl-date');
     if (!dateEl) return;
     var kindEl = document.getElementById('dl-kind');
+    var triggerEl = document.getElementById('dl-trigger');
     var daysEl = document.getElementById('dl-days');
     var customWrap = document.getElementById('dl-custom-wrap');
     var out = document.getElementById('dl-out');
@@ -66,9 +67,19 @@
       var guard = 0;
       while (HM.map[key(end)] && guard < 60) { moved.push({ d: new Date(end), h: HM.map[key(end)] }); end = addDays(end, 1); guard++; }
       var unknownYear = !HM.meta[String(end.getFullYear())];
+      var trig = triggerEl ? triggerEl.value : 'unknown';
+      var baseLabel = trig === 'serve' ? 'تاريخ إعلان الحكم'
+        : (trig === 'issue' ? 'تاريخ صدور الحكم' : 'التاريخ المدخل');
 
       var lines = [];
-      lines.push('تاريخ الحكم أو الإعلان: <b>' + fmt(base) + '</b> — لا يُحسب هذا اليوم من الميعاد (المادة ١٥).');
+      lines.push(baseLabel + ': <b>' + fmt(base) + '</b> — لا يُحسب هذا اليوم من الميعاد (المادة ١٥).');
+      if (trig === 'issue') {
+        lines.push('يبدأ ميعاد الطعن من تاريخ صدور الحكم ما لم ينص القانون على غير ذلك (المادة ٢١٣).');
+      } else if (trig === 'serve') {
+        lines.push('يبدأ الميعاد من تاريخ إعلان الحكم في الأحوال المنصوص عليها في المادة ٢١٣: تخلف المحكوم عليه عن الحضور في جميع الجلسات المحددة ولم يقدم مذكرة بدفاعه، أو حدوث سبب من أسباب انقطاع الخصومة.');
+      } else {
+        lines.push('لم يُحدَّد أصل الميعاد: هل هو تاريخ صدور الحكم أم تاريخ إعلانه؟ الأمر في المادة ٢١٣، والحساب أدناه توضيحي حتى يُحدَّد.');
+      }
       lines.push('يبدأ الميعاد من: <b>' + fmt(start) + '</b>.');
       lines.push('عدد أيام الميعاد: <b>' + ar(days) + '</b> يوماً، فينقضي بانقضاء اليوم الأخير منه (المادة ١٥).');
       lines.push('آخر يوم قبل النظر في العطلات: ' + fmt(addDays(start, days - 1)) + '.');
@@ -88,8 +99,26 @@
         inVac = md >= (from[0] * 100 + from[1]) && md <= (to[0] * 100 + to[1]);
       }
 
-      out.innerHTML = 'آخر يوم مقدَّر للميعاد: <b>' + fmt(end) + '</b>';
+      var yrMeta = HM.meta[String(end.getFullYear())];
+      var weeklyRest = (end.getDay() === 5 || end.getDay() === 6);
+      var softYear = !!(yrMeta && yrMeta.status && yrMeta.status !== 'منشور');
+      var illustrative = (trig === 'unknown') || unknownYear || weeklyRest || softYear;
+      out.innerHTML = (illustrative ? 'حساب توضيحي — آخر يوم تقديري للميعاد: <b>' : 'آخر يوم مقدَّر للميعاد: <b>') + fmt(end) + '</b>';
       var extra = '';
+      if (trig === 'unknown') {
+        extra += '<div class="notice" style="margin-top:10px"><div><b>هذا حساب توضيحي لا ميعاد معتمد.</b> ' +
+          'الميعاد يبدأ من تاريخ صدور الحكم أو من تاريخ إعلانه بحسب الحالة (المادة ٢١٣)، فحدد أيهما قبل الاعتماد، ' +
+          'ولا يُعتد بهذا التاريخ إلا بعد تأكيده من قلم الكتاب.</div></div>';
+      }
+      if (weeklyRest) {
+        extra += '<div class="notice" style="margin-top:10px"><div>آخر يوم يقع يوم ' + WEEK[end.getDay()] +
+          '، وهو يوم راحة أسبوعية غير مدرج في جدول العطلات الرسمية، ولا تعتبره الحاسبة عطلة رسمية من تلقاء نفسها. ' +
+          'فإن كان عمل المحكمة في دائرتك يتوقف فيه، فالميعاد يحتاج تأكيداً من قلم الكتاب.</div></div>';
+      }
+      if (softYear) {
+        extra += '<div class="notice" style="margin-top:10px"><div>جدول عطلات سنة ' + ar(end.getFullYear()) + ' حالته «' + esc(yrMeta.status) +
+          '»، فقد تتغير عطلاته، ويُراجع بعد إعلانها نهائياً.</div></div>';
+      }
       if (inVac) {
         extra += '<div class="notice" style="margin-top:10px"><div><b>آخر الميعاد يقع في العطلة القضائية.</b> ' +
           'العطلة القضائية تبدأ أول يوليو وتنتهي آخر سبتمبر (المادتان ١٠٥ و١٠٦ من قانون مجلس الدولة). ' +
@@ -114,6 +143,7 @@
     dateEl.addEventListener('change', compute);
     dateEl.addEventListener('input', compute);
     kindEl.addEventListener('change', syncKind);
+    if (triggerEl) triggerEl.addEventListener('change', compute);
     if (daysEl) daysEl.addEventListener('input', compute);
     syncKind();
   }

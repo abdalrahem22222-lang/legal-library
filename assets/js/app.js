@@ -1919,7 +1919,8 @@
         var feeHtml = e.fee.unknown
           ? '<span class="pp-soon">مستني مصدر</span> <span class="pp-why">' + escapeHtml(e.fee.why || '') + '</span>'
           : escapeHtml(e.fee.t) + ((e.fee.refs || []).length ? '<div class="pp-refs">' + refList(e.fee.refs) + '</div>' : '') +
-            '<div class="pp-note">' + FEE_NOTE + '</div>';
+            (e.fee.ext ? '<div class="pp-refs"><a class="xref" href="' + e.fee.ext + '" target="_blank" rel="noopener">نص المادة على المصدر ←</a></div>' : '') +
+            (e.fee.note ? '<div class="pp-note">' + escapeHtml(e.fee.note) + '</div>' : '<div class="pp-note">' + FEE_NOTE + '</div>');
         return '<div class="pp-row">' +
           '<div class="pp-head">' + (pr ? '<a href="#' + pr.id + '">' + escapeHtml(title) + '</a>' : escapeHtml(title)) + '</div>' +
           '<div class="pp-field"><span class="pp-lbl">الأوراق المطلوبة</span>' + papersHtml + '</div>' +

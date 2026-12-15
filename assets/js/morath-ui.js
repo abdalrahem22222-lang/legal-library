@@ -43,11 +43,12 @@
         return '<div class="m-group"><h3 class="m-group__title">' + esc(g.name) + '</h3>' +
           g.items.map(stepper).join('') + '</div>';
       }).join('') +
+      window.MORATH_FIELDS.markup('m-kin') +
+      window.MORATH_FIELDS.specialMarkup('m-special') +
       '<div class="m-opts">' +
         '<label class="m-opt"><span>قيمة التركة بالجنيه (اختياري)</span><input type="number" id="m-estate" min="0" step="1000" inputmode="numeric" placeholder="مثال: 500000"></label>' +
         '<label class="m-opt m-opt--check"><input type="checkbox" id="m-killer"> <span>الوارث قاتل المورث عمداً</span></label>' +
         '<label class="m-opt m-opt--check"><input type="checkbox" id="m-religion"> <span>اختلاف الدين بين الوارث والمورث</span></label>' +
-        '<label class="m-opt m-opt--check"><input type="checkbox" id="m-special"> <span>حمل أو مفقود أو خنثى مشكل أو ولد زنا (المواد ٤٢–٤٧)</span></label>' +
       '</div>' +
       '<div class="m-actions">' +
         '<button type="button" class="m-go" id="m-run">احسب الأنصباء</button>' +
@@ -55,9 +56,13 @@
       '</div>' +
     '</div>';
 
+  var kinFields = window.MORATH_FIELDS.bind('m-kin', 'document.html?id=morath-1943#a٣١', function () { out.innerHTML = ''; });
+
+  var specialFields = window.MORATH_FIELDS.specialBind('m-special', function () { out.innerHTML = ''; });
+
   /* ---------- القراءة ---------- */
   function read() {
-    var input = {};
+    var input = { kin: kinFields.read(), special:specialFields.read() };
     M.heirs.forEach(function (h) {
       var el = document.getElementById('h-' + h.key);
       input[h.key] = el ? (parseInt(el.value, 10) || 0) : 0;
@@ -66,12 +71,6 @@
     input.estate = est && est.value !== '' ? Number(est.value) : null;
     input.killer = document.getElementById('m-killer').checked;
     input.differentReligion = document.getElementById('m-religion').checked;
-    if (document.getElementById('m-special').checked) {
-      input.pregnantHeir = true;
-      input.missingHeir = true;
-      input.hermaphrodite = true;
-      input.illegitimateChild = true;
-    }
     return input;
   }
 
@@ -93,6 +92,7 @@
       out.innerHTML = '<div class="notice"><div>' + esc(res.message) + '</div></div>';
       return;
     }
+    if (res.resultNote) { out.innerHTML='<div class="notice"><div><b>'+esc(res.mode)+'</b><p>'+esc(res.resultNote)+'</p></div></div>'; return; }
     var head = '<div class="m-sum">' +
       '<span class="chip chip--ghost">أصل المسألة: ' + ar(res.base) + '</span> ' +
       '<span class="chip chip--ghost">' + esc(res.mode) + '</span>' +
@@ -100,8 +100,8 @@
       '</div>';
 
     if (!res.presentable) {
-      out.innerHTML = head + flagsHtml(res) +
-        '<div class="notice" style="margin-top:12px"><div><b>لم تُحسب أنصبة.</b> هذه الواقعة لا يحسمها نص المادة وحدها، فلا تُعرض أرقام حتى تُراجع. والمرجع في تقديرها قلم الكتاب أو مختص في المواريث.</div></div>';
+      out.innerHTML = flagsHtml(res) +
+        '<div class="notice" style="margin-top:12px"><div><b>لم تُحسب أنصبة.</b> لم تُعرض أرقام. راجع السبب الموضح أعلاه. والمرجع في تقديرها قلم الكتاب أو مختص في المواريث.</div></div>';
       return;
     }
 
@@ -126,7 +126,7 @@
 
     var notesRows = rows.map(function (r) { return '<li><b>' + esc(r.label) + ':</b> ' + esc(r.note) + '</li>'; }).join('');
 
-    out.innerHTML = head + table +
+    out.innerHTML = head + table + (res.afterNote ? '<div class="notice"><div>'+esc(res.afterNote)+'</div></div>' : '') +
       '<div class="m-why"><h3 class="m-group__title">لماذا هذا النصيب</h3><ul>' + notesRows + '</ul>' +
       (blocked.length ? '<h3 class="m-group__title">المحجوبون</h3><ul>' +
         blocked.map(function (r) { return '<li><b>' + esc(r.label) + ':</b> ' + esc(r.note) + ' (' + r.articles.map(artLink).join('،&nbsp;') + ')</li>'; }).join('') + '</ul>' : '') +
@@ -150,8 +150,9 @@
     if (e.target.id === 'm-run') render();
     if (e.target.id === 'm-reset') {
       M.heirs.forEach(function (h) { var el = document.getElementById('h-' + h.key); if (el) el.value = 0; });
-      ['m-killer', 'm-religion', 'm-special'].forEach(function (id) { var el = document.getElementById(id); if (el) el.checked = false; });
+      ['m-killer', 'm-religion'].forEach(function (id) { var el = document.getElementById(id); if (el) el.checked = false; });
       var est = document.getElementById('m-estate'); if (est) est.value = '';
+      kinFields.reset(); specialFields.reset();
       out.innerHTML = '';
     }
   });
@@ -160,6 +161,6 @@
   });
 
   if (notes) {
-    notes.innerHTML = 'المحرك يعمل على نصوص قانون المواريث ٧٧ لسنة ١٩٤٣ كما هي منشورة في المكتبة: الفروض (المواد ٨–١٥)، والتعصيب (١٦–٢٢)، والحجب (٢٣–٢٩)، والرد (٣٠)، مع الإشارة إلى موضع كل قاعدة. ولا يغطي ذوي الأرحام (٣١–٣٨) ولا العصوبة السببية (٣٩–٤٠) ولا أحكام الحمل والمفقود والخنثى (٤٢–٤٧)، ويوقف الحساب عندها.';
+    notes.innerHTML = 'المحرك يعمل على نصوص قانون المواريث ٧٧ لسنة ١٩٤٣ كما هي منشورة في المكتبة: الفروض (المواد ٨–١٥)، والتعصيب (١٦–٢٢)، والحجب (٢٣–٢٩)، والرد (٣٠)، وإرث ذوي الأرحام (٣١–٣٨)، مع الإشارة إلى موضع كل قاعدة. وتتوفر حسابات الحالات الخاصة في المواد ٤٢–٤٧ لشخص واحد في المرة. لا تشمل الحاسبة العصوبة السببية (٣٩–٤٠) أو الوصية الواجبة.';
   }
 })();

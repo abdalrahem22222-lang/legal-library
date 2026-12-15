@@ -1826,6 +1826,8 @@
         '</div>' +
         '<h2 class="form-card__title">' + escapeHtml(f.title) + '</h2>' +
         '<p class="form-card__desc">' + escapeHtml(f.desc) + '</p>' +
+        (f.use ? '<div class="form-use"><h3>متى تستخدمها</h3><p>' + escapeHtml(f.use) + '</p></div>' : '') +
+        (f.wrong ? '<div class="form-use form-use--warn"><h3>متى تكون الأداة الغلط</h3><p>' + escapeHtml(f.wrong) + '</p></div>' : '') +
         '<div class="form-tools">' +
           '<button class="btn btn--ghost btn--sm" data-form-copy="' + f.id + '">' + icon('link') + ' نسخ النص</button>' +
           '<button class="btn btn--ghost btn--sm" data-form-print="' + f.id + '">' + icon('print') + ' طباعة</button>' +

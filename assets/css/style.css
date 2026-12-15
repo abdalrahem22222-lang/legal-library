@@ -805,6 +805,11 @@ body.text-only .explain{display:none}
 .form-notes{margin-top:14px;background:#fdf6e7;border:1px solid #f0e2c4;border-radius:12px;padding:12px 14px}
 .form-notes h3{font-family:var(--font-head);font-size:13px;margin:0 0 6px;color:#8a5a12}
 .form-notes ul{margin:0;padding-inline-start:16px;font-size:12.5px;line-height:1.95;color:#6b5426}
+.form-use{margin-top:12px;background:#f1f6f2;border:1px solid #d8e6dc;border-radius:12px;padding:11px 14px}
+.form-use h3{font-family:var(--font-head);font-size:13px;margin:0 0 4px;color:#0d4a41}
+.form-use p{margin:0;font-size:12.5px;line-height:1.9;color:#2b3d34}
+.form-use--warn{background:#fdf1ee;border-color:#f2d7cf}
+.form-use--warn h3{color:#a3321f}.form-use--warn p{color:#5c2f24}
 
 /* ================= Procedures ================= */
 .procs{display:grid;grid-template-columns:1fr;gap:16px}

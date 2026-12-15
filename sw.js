@@ -1,5 +1,5 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-96c41be017';
+const CACHE = 'legal-library-31891c504d';
 const ASSETS = [
   "./manifest.webmanifest",
   "./404.html",
@@ -95,12 +95,19 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+self.addEventListener('message', (e) => {
+  if (e.data === 'SKIP_WAITING') self.skipWaiting();
+});
+
+/* الشبكة أولًا دائمًا: الصفحات والملفات بتتطلب من غير كاش HTTP،
+   والكاش بيبقى للاحتياطي وقت انقطاع الشبكة بس. */
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  const fresh = { cache: req.mode === 'navigate' ? 'no-store' : 'no-cache' };
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then((res) => {
+      fetch(req, fresh).then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         return res;
@@ -109,7 +116,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   e.respondWith(
-    fetch(req).then((res) => {
+    fetch(req, fresh).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
       return res;

@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex">
 <style>
 body{font-family:-apple-system,"Segoe UI",Tahoma,sans-serif;margin:0;background:#fbf8f1;color:#1c1a16;line-height:1.7}
-.wrap{max-width:1000px;margin:0 auto;padding:18px 14px 44px}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 14px 44px}
 h1{font-size:23px;margin:0 0 4px}h2{font-size:17px;margin:26px 0 8px;color:#0d4a41}
 .sub{color:#6b6357;font-size:13.5px;margin:0 0 14px}
 .hero{background:#0d4a41;color:#f6f1e3;border-radius:12px;padding:14px;margin-bottom:16px}
@@ -14,66 +14,67 @@ h1{font-size:23px;margin:0 0 4px}h2{font-size:17px;margin:26px 0 8px;color:#0d4a
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3dcc9;font-size:13px}
 th,td{padding:8px;border-bottom:1px solid #eee5d3;text-align:right;vertical-align:top}
 th{background:#f2ecdd;font-size:12px;font-weight:700}
-td.n{font-weight:600}.bad{color:#a3321f;font-weight:600}.ok{color:#1d6b3f;font-weight:600}.unk{color:#8a7f6a}
-.p{color:#8a7f6a;font-size:11.5px}
+td.n{font-weight:600}.bad{color:#a3321f;font-weight:600}.ok{color:#1d6b3f;font-weight:600}
+.warn{color:#9a6b12;font-weight:600}.unk{color:#8a7f6a}
 .note{margin-top:12px;font-size:12.5px;color:#6b6357}
-@media(max-width:600px){table{font-size:12px}th,td{padding:6px 5px}}
+@media(max-width:620px){table{font-size:12px}th,td{padding:6px 5px}}
 </style></head><body><div class="wrap">
 <h1>تقرير التغطية</h1>
-<p class="sub">قياس آلي على بيانات المكتبة نفسها: كل رقم هنا محسوب من ملفات المحتوى، مش تقدير، ويتحدّث مع كل بناء.</p>
-<div class="hero"><b>22755</b><span>فجوة إجمالية: 452 مادة ناقصة من القوانين اللي تحققنا من عددها، و22303 خانة فاضية في المصفوفة (شرح، صيغة، إجراء، مصطلح، تعديل).</span></div>
+<p class="sub">كل رقم هنا مقروء من بيانات الصفحات المنشورة نفسها (laws-data.js وخريطة الشروح)، ومتحقق منه بعدّ العناصر في صفحة المستند. بيتحدّث مع كل بناء.</p>
+<div class="hero"><b>22108</b><span>330 مادة ناقصة بشكل مؤكد مقابل المرجع، و29 فارق صغير محتاج مراجعة، و21778 خانة فاضية في مصفوفة الشرح والصيغ والإجراءات والمصطلحات والتعديل.</span></div>
 <div class="cards">
-<div class="card"><b>5260</b>مادة في المكتبة</div>
-<div class="card"><b>3861</b>مادة عليها شرح <span class="p">(73%)</span></div>
-<div class="card"><b>1399</b>مادة بدون شرح</div>
-<div class="card"><b>61</b>مادة مرتبطة بصيغة</div>
+<div class="card"><b>5260</b>مادة نشطة</div>
+<div class="card"><b>164</b>مادة ملغاة محفوظة</div>
+<div class="card"><b>4415</b>مادة عليها شرح <span class="unk">(84)</span></div>
+<div class="card"><b>845</b>مادة بدون شرح</div>
+<div class="card"><b>58</b>مادة مرتبطة بصيغة</div>
 <div class="card"><b>20</b>مادة مرتبطة بإجراء</div>
-<div class="card"><b>19</b>مادة بتعديل مسند بتاريخ سريان</div>
+<div class="card"><b>19</b>مادة بتعديل مسند</div>
 </div>
-<h2>١. النصوص الناقصة — المكتبة مقابل المرجع</h2>
-<table><thead><tr><th>القانون</th><th>عندنا</th><th>في المرجع</th><th>الفارق</th><th>المصدر</th></tr></thead><tbody>
-<tr><td class="n">القانون المدني — القانون رقم ١٣١ لسنة ١٩٤٨</td><td>1093</td><td>1151</td><td class="bad">ناقص 58</td><td><a href="https://fahmqanon.com/laws/131-1948" target="_blank" rel="noopener">المرجع</a></td></tr>
-<tr><td class="n">قانون المرافعات المدنية والتجارية ١٣/١٩٦٨</td><td>504</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">قانون الخدمة المدنية — القانون رقم ٨١ لسنة ٢٠١٦</td><td>77</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">اللائحة التنفيذية لقانون الخدمة المدنية — قرار رقم ١٢١٦ لسنة ٢٠١٧</td><td>122</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">القانون التجاري — القانون رقم ١٧ لسنة ١٩٩٩</td><td>549</td><td>774</td><td class="bad">ناقص 225</td><td><a href="https://fahmqanon.com/laws/17-1999" target="_blank" rel="noopener">المرجع</a></td></tr>
-<tr><td class="n">قانون شركات المساهمة والتوصية بالأسهم والشركات ذات المسئولية المحدودة وشركات الشخص الواحد — القانون رقم ١٥٩ لسنة ١٩٨١</td><td>202</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">دستور جمهورية مصر العربية ٢٠١٤ (المعدّل ٢٠١٩)</td><td>254</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">قانون الإجراءات الجنائية — القانون رقم ١٧٤ لسنة ٢٠٢٥</td><td>546</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">قانون الإجراءات الجنائية — القانون رقم ١٥٠ لسنة ١٩٥٠</td><td>496</td><td>595</td><td class="bad">ناقص 99</td><td><a href="https://fahmqanon.com/laws/150-1950" target="_blank" rel="noopener">المرجع</a></td></tr>
-<tr><td class="n">قانون الرسوم القضائية ورسوم التوثيق في المواد المدنية — القانون رقم ٩٠ لسنة ١٩٤٤</td><td>83</td><td>83</td><td class="ok">مطابق</td><td><a href="https://alhasswalawfirm.com/law-library/law-90-1944" target="_blank" rel="noopener">المرجع</a></td></tr>
-<tr><td class="n">قانون العمل — القانون رقم ١٤ لسنة ٢٠٢٥</td><td>298</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">قانون العمل — القانون رقم ١٢ لسنة ٢٠٠٣</td><td>257</td><td>265</td><td class="bad">ناقص 8</td><td><a href="https://fahmqanon.com/laws/12-2003" target="_blank" rel="noopener">المرجع</a></td></tr>
-<tr><td class="n">قانون المواريث — القانون رقم ٧٧ لسنة ١٩٤٣</td><td>49</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">قانون العقوبات — القانون رقم ٥٨ لسنة ١٩٣٧</td><td>473</td><td>531</td><td class="bad">ناقص 58</td><td><a href="https://fahmqanon.com/laws/58-1937" target="_blank" rel="noopener">المرجع</a></td></tr>
-<tr><td class="n">قانون الأحوال الشخصية — القانون رقم ٢٥ لسنة ١٩٢٠</td><td>10</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">قانون الأحوال الشخصية — القانون رقم ٢٥ لسنة ١٩٢٩</td><td>34</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">قانون تنظيم بعض أوضاع وإجراءات التقاضي في مسائل الأحوال الشخصية — رقم ١ لسنة ٢٠٠٠</td><td>80</td><td colspan="3" class="unk">مش متحقق — مفيش عدد مرجعي مقروء بعد</td></tr>
-<tr><td class="n">قانون مجلس الدولة — القانون رقم ٤٧ لسنة ١٩٧٢</td><td>133</td><td>137</td><td class="bad">ناقص 4</td><td><a href="https://fahmqanon.com/laws/47-1972/issuing-4" target="_blank" rel="noopener">المرجع</a></td></tr>
+<h2>١. النصوص: المكتبة مقابل المرجع</h2>
+<table><thead><tr><th>القانون</th><th>نشط</th><th>ملغى</th><th>إجمالي</th><th>المرجع</th><th>الحكم</th><th>المصدر</th></tr></thead><tbody>
+<tr><td class="n">القانون المدني — القانون رقم ١٣١ لسنة ١٩٤٨</td><td>1093</td><td>56</td><td>1149</td><td>1151</td><td class="warn">فارق صغير 2 — غالبًا مواد إصدار</td><td><a href="https://fahmqanon.com/laws/131-1948" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">القانون التجاري — القانون رقم ١٧ لسنة ١٩٩٩</td><td>549</td><td>0</td><td>549</td><td>774</td><td class="bad">ناقص 225</td><td><a href="https://fahmqanon.com/laws/17-1999" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون الإجراءات الجنائية — القانون رقم ١٧٤ لسنة ٢٠٢٥</td><td>546</td><td>0</td><td>546</td><td>552</td><td class="warn">فارق صغير 6 — غالبًا مواد إصدار</td><td><a href="https://fahmqanon.com/laws/174-2025" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون المرافعات المدنية والتجارية ١٣/١٩٦٨</td><td>504</td><td>15</td><td>519</td><td>521</td><td class="warn">فارق صغير 2 — غالبًا مواد إصدار</td><td><a href="https://fahmqanon.com/laws/13-1968" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون الإجراءات الجنائية — القانون رقم ١٥٠ لسنة ١٩٥٠</td><td>496</td><td>15</td><td>511</td><td>595</td><td class="bad">ناقص 84</td><td><a href="https://fahmqanon.com/laws/150-1950" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون العقوبات — القانون رقم ٥٨ لسنة ١٩٣٧</td><td>473</td><td>65</td><td>538</td><td>531</td><td class="warn">عندنا زيادة 7</td><td><a href="https://fahmqanon.com/laws/58-1937" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون العمل — القانون رقم ١٤ لسنة ٢٠٢٥</td><td>298</td><td>0</td><td>298</td><td>311</td><td class="bad">ناقص 13</td><td><a href="https://fahmqanon.com/laws/14-2025" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون العمل — القانون رقم ١٢ لسنة ٢٠٠٣</td><td>257</td><td>0</td><td>257</td><td>265</td><td class="bad">ناقص 8</td><td><a href="https://fahmqanon.com/laws/12-2003" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">دستور جمهورية مصر العربية ٢٠١٤ (المعدّل ٢٠١٩)</td><td>254</td><td>0</td><td>254</td><td>254</td><td class="ok">مطابق</td><td><a href="https://fahmqanon.com/laws/" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون شركات المساهمة والتوصية بالأسهم والشركات ذات المسئولية المحدودة وشركات الشخص الواحد — القانون رقم ١٥٩ لسنة ١٩٨١</td><td>202</td><td>10</td><td>212</td><td>216</td><td class="warn">فارق صغير 4 — غالبًا مواد إصدار</td><td><a href="https://fahmqanon.com/laws/159-1981" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون مجلس الدولة — القانون رقم ٤٧ لسنة ١٩٧٢</td><td>133</td><td>0</td><td>133</td><td>137</td><td class="warn">فارق صغير 4 — غالبًا مواد إصدار</td><td><a href="https://fahmqanon.com/laws/47-1972" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">اللائحة التنفيذية لقانون الخدمة المدنية — قرار رقم ١٢١٦ لسنة ٢٠١٧</td><td>122</td><td>0</td><td>122</td><td colspan="3" class="unk">مفيش عدد مرجعي مقروء</td></tr>
+<tr><td class="n">قانون الرسوم القضائية ورسوم التوثيق في المواد المدنية — القانون رقم ٩٠ لسنة ١٩٤٤</td><td>83</td><td>0</td><td>83</td><td>83</td><td class="ok">مطابق</td><td><a href="https://alhasswalawfirm.com/law-library/law-90-1944" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون تنظيم بعض أوضاع وإجراءات التقاضي في مسائل الأحوال الشخصية — رقم ١ لسنة ٢٠٠٠</td><td>80</td><td>0</td><td>80</td><td>86</td><td class="warn">فارق صغير 6 — غالبًا مواد إصدار</td><td><a href="https://fahmqanon.com/laws/1-2000" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون الخدمة المدنية — القانون رقم ٨١ لسنة ٢٠١٦</td><td>77</td><td>0</td><td>77</td><td>82</td><td class="warn">فارق صغير 5 — غالبًا مواد إصدار</td><td><a href="https://fahmqanon.com/laws/81-2016" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون المواريث — القانون رقم ٧٧ لسنة ١٩٤٣</td><td>49</td><td>0</td><td>49</td><td>49</td><td class="ok">مطابق</td><td><a href="https://fahmqanon.com/laws/77-1943" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون الأحوال الشخصية — القانون رقم ٢٥ لسنة ١٩٢٩</td><td>34</td><td>0</td><td>34</td><td>32</td><td class="warn">عندنا زيادة 2</td><td><a href="https://fahmqanon.com/laws/25-1929" target="_blank" rel="noopener">المرجع</a></td></tr>
+<tr><td class="n">قانون الأحوال الشخصية — القانون رقم ٢٥ لسنة ١٩٢٠</td><td>10</td><td>3</td><td>13</td><td>13</td><td class="ok">مطابق</td><td><a href="https://fahmqanon.com/laws/25-1920" target="_blank" rel="noopener">المرجع</a></td></tr>
 </tbody></table>
-<p class="note">«مش متحقق» معناها إن مفيش عدد مرجعي مقروء بعد، فمفيش رقم مخترع. اللي اتحقق منه اتقرأ من صفحة نص القانون نفسه.</p>
+<p class="note">«ملغى» مواد محفوظة في قائمة منفصلة والمرجع بيعدّها مع النشطة. «فارق صغير» سبع مواد أو أقل وغالبًا مواد إصدار أو مواد مستثناة في المرجع — مراجعة يدوية مش ملء.</p>
 <h2>٢. مصفوفة ما تحمله كل مادة</h2>
-<table><thead><tr><th>القانون</th><th>مواد</th><th>نص</th><th>شرح</th><th>صيغة</th><th>إجراء</th><th>مصطلح</th><th>تعديل</th></tr></thead><tbody>
-<tr><td class="n">القانون المدني — القانون رقم ١٣١ لسنة ١٩٤٨</td><td>1093</td><td>1093</td><td>965 <span class="p">(88%)</span></td><td>31</td><td>2</td><td>9</td><td>0</td></tr>
-<tr><td class="n">قانون المرافعات المدنية والتجارية ١٣/١٩٦٨</td><td>504</td><td>504</td><td>458 <span class="p">(91%)</span></td><td>11</td><td>6</td><td>8</td><td>0</td></tr>
-<tr><td class="n">قانون الخدمة المدنية — القانون رقم ٨١ لسنة ٢٠١٦</td><td>77</td><td>77</td><td>0 <span class="p">(0%)</span></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td class="n">اللائحة التنفيذية لقانون الخدمة المدنية — قرار رقم ١٢١٦ لسنة ٢٠١٧</td><td>122</td><td>122</td><td>0 <span class="p">(0%)</span></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td class="n">القانون التجاري — القانون رقم ١٧ لسنة ١٩٩٩</td><td>549</td><td>549</td><td>542 <span class="p">(99%)</span></td><td>0</td><td>2</td><td>1</td><td>0</td></tr>
-<tr><td class="n">قانون شركات المساهمة والتوصية بالأسهم والشركات ذات المسئولية المحدودة وشركات الشخص الواحد — القانون رقم ١٥٩ لسنة ١٩٨١</td><td>202</td><td>202</td><td>148 <span class="p">(73%)</span></td><td>0</td><td>0</td><td>2</td><td>0</td></tr>
-<tr><td class="n">دستور جمهورية مصر العربية ٢٠١٤ (المعدّل ٢٠١٩)</td><td>254</td><td>254</td><td>111 <span class="p">(44%)</span></td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
-<tr><td class="n">قانون الإجراءات الجنائية — القانون رقم ١٧٤ لسنة ٢٠٢٥</td><td>546</td><td>546</td><td>184 <span class="p">(34%)</span></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td class="n">قانون الإجراءات الجنائية — القانون رقم ١٥٠ لسنة ١٩٥٠</td><td>496</td><td>496</td><td>398 <span class="p">(80%)</span></td><td>3</td><td>2</td><td>0</td><td>0</td></tr>
-<tr><td class="n">قانون الرسوم القضائية ورسوم التوثيق في المواد المدنية — القانون رقم ٩٠ لسنة ١٩٤٤</td><td>83</td><td>83</td><td>0 <span class="p">(0%)</span></td><td>0</td><td>0</td><td>0</td><td>19</td></tr>
-<tr><td class="n">قانون العمل — القانون رقم ١٤ لسنة ٢٠٢٥</td><td>298</td><td>298</td><td>290 <span class="p">(97%)</span></td><td>5</td><td>2</td><td>1</td><td>0</td></tr>
-<tr><td class="n">قانون العمل — القانون رقم ١٢ لسنة ٢٠٠٣</td><td>257</td><td>257</td><td>250 <span class="p">(97%)</span></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td class="n">قانون المواريث — القانون رقم ٧٧ لسنة ١٩٤٣</td><td>49</td><td>49</td><td>0 <span class="p">(0%)</span></td><td>0</td><td>0</td><td>8</td><td>0</td></tr>
-<tr><td class="n">قانون العقوبات — القانون رقم ٥٨ لسنة ١٩٣٧</td><td>473</td><td>473</td><td>283 <span class="p">(60%)</span></td><td>6</td><td>0</td><td>3</td><td>0</td></tr>
-<tr><td class="n">قانون الأحوال الشخصية — القانون رقم ٢٥ لسنة ١٩٢٠</td><td>10</td><td>10</td><td>8 <span class="p">(80%)</span></td><td>1</td><td>2</td><td>1</td><td>0</td></tr>
-<tr><td class="n">قانون الأحوال الشخصية — القانون رقم ٢٥ لسنة ١٩٢٩</td><td>34</td><td>34</td><td>16 <span class="p">(47%)</span></td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
-<tr><td class="n">قانون تنظيم بعض أوضاع وإجراءات التقاضي في مسائل الأحوال الشخصية — رقم ١ لسنة ٢٠٠٠</td><td>80</td><td>80</td><td>75 <span class="p">(94%)</span></td><td>2</td><td>1</td><td>2</td><td>0</td></tr>
-<tr><td class="n">قانون مجلس الدولة — القانون رقم ٤٧ لسنة ١٩٧٢</td><td>133</td><td>133</td><td>133 <span class="p">(100%)</span></td><td>1</td><td>2</td><td>0</td><td>0</td></tr>
+<table><thead><tr><th>القانون</th><th>نشط</th><th>ملغى</th><th>إجمالي</th><th>شرح</th><th>صيغة</th><th>إجراء</th><th>مصطلح</th><th>تعديل</th></tr></thead><tbody>
+<tr><td class="n">القانون المدني — القانون رقم ١٣١ لسنة ١٩٤٨</td><td>1093</td><td>56</td><td>1149</td><td>965 <span class="unk">(88%)</span></td><td>31</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><td class="n">القانون التجاري — القانون رقم ١٧ لسنة ١٩٩٩</td><td>549</td><td>0</td><td>549</td><td>542 <span class="unk">(99%)</span></td><td>0</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><td class="n">قانون الإجراءات الجنائية — القانون رقم ١٧٤ لسنة ٢٠٢٥</td><td>546</td><td>0</td><td>546</td><td>184 <span class="unk">(34%)</span></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="n">قانون المرافعات المدنية والتجارية ١٣/١٩٦٨</td><td>504</td><td>15</td><td>519</td><td>462 <span class="unk">(92%)</span></td><td>11</td><td>6</td><td>1</td><td>0</td></tr>
+<tr><td class="n">قانون الإجراءات الجنائية — القانون رقم ١٥٠ لسنة ١٩٥٠</td><td>496</td><td>15</td><td>511</td><td>442 <span class="unk">(89%)</span></td><td>3</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td class="n">قانون العقوبات — القانون رقم ٥٨ لسنة ١٩٣٧</td><td>473</td><td>65</td><td>538</td><td>461 <span class="unk">(97%)</span></td><td>3</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td class="n">قانون العمل — القانون رقم ١٤ لسنة ٢٠٢٥</td><td>298</td><td>0</td><td>298</td><td>290 <span class="unk">(97%)</span></td><td>5</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><td class="n">قانون العمل — القانون رقم ١٢ لسنة ٢٠٠٣</td><td>257</td><td>0</td><td>257</td><td>250 <span class="unk">(97%)</span></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="n">دستور جمهورية مصر العربية ٢٠١٤ (المعدّل ٢٠١٩)</td><td>254</td><td>0</td><td>254</td><td>111 <span class="unk">(44%)</span></td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td class="n">قانون شركات المساهمة والتوصية بالأسهم والشركات ذات المسئولية المحدودة وشركات الشخص الواحد — القانون رقم ١٥٩ لسنة ١٩٨١</td><td>202</td><td>10</td><td>212</td><td>194 <span class="unk">(96%)</span></td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td class="n">قانون مجلس الدولة — القانون رقم ٤٧ لسنة ١٩٧٢</td><td>133</td><td>0</td><td>133</td><td>133 <span class="unk">(100%)</span></td><td>1</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td class="n">اللائحة التنفيذية لقانون الخدمة المدنية — قرار رقم ١٢١٦ لسنة ٢٠١٧</td><td>122</td><td>0</td><td>122</td><td>122 <span class="unk">(100%)</span></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="n">قانون الرسوم القضائية ورسوم التوثيق في المواد المدنية — القانون رقم ٩٠ لسنة ١٩٤٤</td><td>83</td><td>0</td><td>83</td><td>68 <span class="unk">(82%)</span></td><td>0</td><td>0</td><td>0</td><td>19</td></tr>
+<tr><td class="n">قانون تنظيم بعض أوضاع وإجراءات التقاضي في مسائل الأحوال الشخصية — رقم ١ لسنة ٢٠٠٠</td><td>80</td><td>0</td><td>80</td><td>77 <span class="unk">(96%)</span></td><td>2</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td class="n">قانون الخدمة المدنية — القانون رقم ٨١ لسنة ٢٠١٦</td><td>77</td><td>0</td><td>77</td><td>77 <span class="unk">(100%)</span></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="n">قانون المواريث — القانون رقم ٧٧ لسنة ١٩٤٣</td><td>49</td><td>0</td><td>49</td><td>0 <span class="unk">(0%)</span></td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td class="n">قانون الأحوال الشخصية — القانون رقم ٢٥ لسنة ١٩٢٩</td><td>34</td><td>0</td><td>34</td><td>29 <span class="unk">(85%)</span></td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td class="n">قانون الأحوال الشخصية — القانون رقم ٢٥ لسنة ١٩٢٠</td><td>10</td><td>3</td><td>13</td><td>8 <span class="unk">(80%)</span></td><td>1</td><td>2</td><td>1</td><td>0</td></tr>
 </tbody></table>
-<p class="note">«صيغة» و«إجراء» و«مصطلح» بتحسب المادة اللي ليها ارتباط فعلي في بيانات الصيغ والإجراءات والقاموس؛ الأرقام دي أرضية مش سقف لأن بعض الارتباطات لسه في نصوص الصفحات مش في البيانات.</p>
+<p class="note">أعمدة الشرح متحقق منها بعدّ عناصر الشرح في صفحة المستند لأربعة قوانين (العقوبات ٤٦١، الخدمة المدنية ٧٧، الرسوم ٦٨، المدني ٩٦٥) وطابقت خريطة البيانات. أعمدة «صيغة/إجراء/مصطلح» بتحسب الارتباطات المسجلة في البيانات فهي أرضية مش سقف.</p>
 <h2>٣. الفروع — المطلوب مقابل الموجود</h2>
 <table><thead><tr><th>الفرع</th><th>مطلوب (من الجرد)</th><th>موجود</th><th>الفارق</th></tr></thead><tbody>
 <tr><td class="n">مدني</td><td>39</td><td>20</td><td class="bad">ناقص 19</td></tr>
@@ -86,5 +87,4 @@ td.n{font-weight:600}.bad{color:#a3321f;font-weight:600}.ok{color:#1d6b3f;font-w
 <tr><td class="n">طعون</td><td>10</td><td>0</td><td class="bad">ناقص 10</td></tr>
 <tr><td class="n">إجراءات عامة</td><td>14</td><td>3</td><td class="bad">ناقص 11</td></tr>
 </tbody></table>
-<p class="note">المطلوب من جرد الصيغ والنماذج والإجراءات (١٤٥ بندًا في ١١ فرعًا).</p>
 </div></body></html>

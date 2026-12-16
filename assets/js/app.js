@@ -547,7 +547,6 @@
     { name: 'بوابة المحامي المبتدئ', href: 'beginner.html', icon: 'stamp' },
     { name: 'مراجع المحامين', href: 'references.html', icon: 'doc' },
     { name: 'المبادئ', href: 'principles.html', icon: 'scale' },
-    { name: 'الخدمات والمصادر', href: 'services.html', icon: 'briefcase' },
     { name: 'الصكوك الدولية', href: 'international.html', icon: 'globe' },
     { name: 'الحاسبات القانونية', href: 'calculators.html', icon: 'calc' }
   ];
@@ -787,7 +786,6 @@
       }
       rows.push(['morath.html', 'دليل المواريث', 'نصوص قانون المواريث ٧٧/١٩٤٣ مرتبة على أبوابها، للقراءة والدراسة']);
       rows.push(['courts.html', 'دليل المحاكم والجهات', 'المحاكم والنيابات والشهر العقاري والسجل التجاري، بمصادرها الرسمية']);
-      rows.push(['services.html', 'الخدمات والجهات', 'المحاكم والنيابات والجهات التي تُنجز فيها الأوراق']);
       rows.push(['books.html', 'الكتب والمراجع', cnt(S.books, 'كتاب واحد', 'كتابان', 'كتب', 'كتاباً') + ' ببياناتها وفهارسها']);
       rows.push(['memos.html', 'المذكرات والقضايا', cnt(S.memos, 'هيكل واحد', 'هيكلان', 'هياكل', 'هيكلاً') + ' تدريبية']);
       rows.push(['references.html', 'مراجع المحامين', cnt(S.references, 'مصدر واحد', 'مصدران', 'مصادر', 'مصدراً') + ' رسمية للرجوع إليها']);
@@ -2186,7 +2184,27 @@
           '</section>';
         }).join('');
 
-        html = chips + lawSel + '<p class="doc-sub" style="margin-bottom:10px">' + cntAr(shown, 'سؤال واحد معروض', 'سؤالان معروضان', 'أسئلة معروضة', 'سؤالاً معروضاً') + ' من ' + toArabicDigits(total) + '.</p>' + sections;
+        /* أسئلة مراجعة سريعة بإجابة نموذجية — من بيانات المكتبة، لا نص مكتوب هنا */
+        var quick = (L.questions || []);
+        var curated = '';
+        if (quick.length) {
+          curated = '<section class="qbank" style="margin-bottom:18px">' +
+            '<h2 class="about-h2">أسئلة مراجعة سريعة <span class="sub">' +
+              cntAr(quick.length, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالاً') + '</span></h2>' +
+            '<p class="doc-sub" style="margin:-4px 0 10px">إجابات نموذجية قصيرة للتدريب والمراجعة، وليست فتوى ولا رأيًا في نزاع قائم.</p>' +
+            quick.map(function (q) {
+              var b = branch(q.branch);
+              return '<details class="qa">' +
+                '<summary><span class="branch-tag">' + escapeHtml(b.short) + '</span> ' + escapeHtml(q.q) + '</summary>' +
+                '<p>' + escapeHtml(q.answer) + '</p>' +
+                (q.doc
+                  ? '<a class="xref" href="document.html?id=' + encodeURIComponent(q.doc) + '">افتح القانون المرتبط ←</a>'
+                  : '') +
+              '</details>';
+            }).join('') +
+          '</section>';
+        }
+        html = curated + chips + lawSel + '<p class="doc-sub" style="margin-bottom:10px">' + cntAr(shown, 'سؤال واحد معروض', 'سؤالان معروضان', 'أسئلة معروضة', 'سؤالاً معروضاً') + ' من ' + toArabicDigits(total) + '.</p>' + sections;
       }
     } else {
       var SC = window.STUDY_CASES || null;

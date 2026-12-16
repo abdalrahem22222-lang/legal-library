@@ -1326,3 +1326,21 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .law-notice--sm{margin:8px 0 0;padding:8px 11px;font-size:12px;line-height:1.75}
 
 .law-notice--ranges{border-color:#d8d2c2;border-inline-start-color:#6b6357;background:#f7f4ea;color:#4a4438;font-size:12.5px}
+
+/* صفحة خدمات الطلبة */
+.sv-list{display:grid;gap:14px}
+.sv-card{background:#fff;border:1px solid #e3dcc9;border-radius:14px;padding:16px 16px 14px}
+.sv-card__top{margin-bottom:6px}
+.sv-card__title{margin:0 0 10px;font-size:19px;line-height:1.5}
+.sv-sec{margin:0 0 12px}
+.sv-sec h3{margin:0 0 6px;font-size:13.5px;color:#6b6357;font-weight:700}
+.sv-what,.sv-prices{margin:0;padding:0 18px 0 0;line-height:1.9;font-size:14.5px}
+.sv-prices{list-style:none;padding:0}
+.sv-prices li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #e8e0cd;padding:6px 0}
+.sv-prices li:last-child{border-bottom:0}
+.sv-prices b{white-space:nowrap}
+.sv-dur{margin:0;font-size:14.5px;line-height:1.8}
+.sv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.sv-order{display:inline-block;padding:11px 18px;border-radius:10px;background:#0d4a41;color:#f6f1e3;text-decoration:none;font-weight:700;font-size:14.5px}
+.sv-pay h2,.sv-limits h2{margin:0 0 8px;font-size:16px}
+.sv-limits ul{margin:0;padding:0 18px 0 0;line-height:1.9;font-size:14px}

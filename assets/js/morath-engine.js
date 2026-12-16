@@ -45,7 +45,11 @@
     { key: 'fullNephew', label: 'ابن الأخ لأبوين', group: 'العمومة', max: 20 },
     { key: 'paternalNephew', label: 'ابن الأخ لأب', group: 'العمومة', max: 20 },
     { key: 'fullUncle', label: 'العم لأبوين', group: 'العمومة', max: 20 },
-    { key: 'paternalUncle', label: 'العم لأب', group: 'العمومة', max: 20 }
+    { key: 'paternalUncle', label: 'العم لأب', group: 'العمومة', max: 20 },
+    { key: 'fullUncleFather', label: 'عم الأب لأبوين', group: 'العمومة', max: 20 },
+    { key: 'paternalUncleFather', label: 'عم الأب لأب', group: 'العمومة', max: 20 },
+    { key: 'sonOfFullUncle', label: 'ابن العم لأبوين', group: 'العمومة', max: 20 },
+    { key: 'sonOfPaternalUncle', label: 'ابن العم لأب', group: 'العمومة', max: 20 }
   ];
   var LABEL = {};
   HEIRS.forEach(function (h) { LABEL[h.key] = h.label; });
@@ -353,24 +357,28 @@
     if (n.father) {
       block('grandfather', 'father', '١٨');
       block('grandmotherF', 'father', '٢٥');
-      ['fullBrother', 'fullSister', 'paternalBrother', 'paternalSister', 'fullNephew', 'paternalNephew', 'fullUncle', 'paternalUncle']
+      ['fullBrother', 'fullSister', 'paternalBrother', 'paternalSister', 'fullNephew', 'paternalNephew', 'fullUncle', 'paternalUncle',
+        'fullUncleFather', 'paternalUncleFather', 'sonOfFullUncle', 'sonOfPaternalUncle']
         .forEach(function (k) { block(k, 'father', '١٨'); });
     }
     /* الأم: تحجب الجدات مطلقاً (م٢٥) */
     if (n.mother) { block('grandmotherM', 'mother', '٢٥'); block('grandmotherF', 'mother', '٢٥'); }
     /* أم الأب لا تدلي بالجد فلا يحجبها؛ لا يتناول هذا المدخل جدات أبعد (م٢٥). */
     if (n.grandfather) {
-      ['fullNephew', 'paternalNephew', 'fullUncle', 'paternalUncle'].forEach(function (k) { block(k, 'grandfather', '١٧'); });
+      ['fullNephew', 'paternalNephew', 'fullUncle', 'paternalUncle', 'fullUncleFather', 'paternalUncleFather',
+        'sonOfFullUncle', 'sonOfPaternalUncle'].forEach(function (k) { block(k, 'grandfather', '١٧'); });
     }
     /* الابن: يحجب ابن الابن وبنت الابن، والإخوة والأخوات وأبناءهم والعمومة (م١٧، م٢٧، م٢٨) */
     if (hasSonLine) {
       ['grandson', 'granddaughter', 'fullBrother', 'fullSister', 'paternalBrother', 'paternalSister',
-        'fullNephew', 'paternalNephew', 'fullUncle', 'paternalUncle'].forEach(function (k) { block(k, 'son', '٢٨'); });
+        'fullNephew', 'paternalNephew', 'fullUncle', 'paternalUncle', 'fullUncleFather', 'paternalUncleFather',
+        'sonOfFullUncle', 'sonOfPaternalUncle'].forEach(function (k) { block(k, 'son', '٢٨'); });
     }
     /* ابن الابن: يحجب من دونه من الإخوة وأبناءهم والعمومة (م١٧، م٢٨) */
     if (n.grandson) {
       ['fullBrother', 'fullSister', 'paternalBrother', 'paternalSister',
-        'fullNephew', 'paternalNephew', 'fullUncle', 'paternalUncle'].forEach(function (k) { block(k, 'grandson', '٢٨'); });
+        'fullNephew', 'paternalNephew', 'fullUncle', 'paternalUncle', 'fullUncleFather', 'paternalUncleFather',
+        'sonOfFullUncle', 'sonOfPaternalUncle'].forEach(function (k) { block(k, 'grandson', '٢٨'); });
     }
     /* أولاد الأم: يحجبهم الأب والجد والفرع الوارث (م٢٦) */
     if (n.father || n.grandfather || hasChild) block('maternalSibling', n.father ? 'father' : (n.grandfather ? 'grandfather' : 'son'), '٢٦');
@@ -388,6 +396,23 @@
       block('paternalBrother', 'fullSister', '٢٠');
       block('paternalSister', 'fullSister', '٢٠');
     }
+
+    /* جهة العمومة: الأقرب درجة ثم الأقوى (م١٧ + م١٨) — الأخ وابن الأخ بيحجبوا العمومة، والعم بيحجب من دونه */
+    var UNCLE_LINE = ['fullUncle', 'paternalUncle', 'fullUncleFather', 'paternalUncleFather', 'sonOfFullUncle', 'sonOfPaternalUncle'];
+    var NEPHEW_BLOCKERS = ['fullBrother', 'paternalBrother', 'fullNephew', 'paternalNephew'];
+    NEPHEW_BLOCKERS.forEach(function (byKey) {
+      if (!n[byKey] || blocked[byKey]) return;
+      UNCLE_LINE.forEach(function (k) { block(k, byKey, '١٧'); });
+    });
+    if (n.fullBrother && !blocked.fullBrother) block('paternalNephew', 'fullBrother', '١٧');
+    if (n.fullNephew && !blocked.fullNephew) block('paternalNephew', 'fullNephew', '١٨');
+    /* ترتيب جهة العمومة (م١٧ + م١٨): عم الميت لأبوين ← عم الميت لأب ← ابن عم الميت لأبوين ← ابن عم الميت لأب
+       ← عم الأب لأبوين ← عم الأب لأب. ابن العم وعم الأب في الدرجة الثالثة، والتقديم بالقوة واتصال الفرع لابن العم. */
+    var UNCLE_ORDER = ['fullUncle', 'paternalUncle', 'sonOfFullUncle', 'sonOfPaternalUncle', 'fullUncleFather', 'paternalUncleFather'];
+    UNCLE_ORDER.forEach(function (k, i) {
+      if (!n[k] || blocked[k]) return;
+      UNCLE_ORDER.slice(i + 1).forEach(function (lower) { block(lower, k, '١٨'); });
+    });
 
     function alive(k) { return n[k] > 0 && !blocked[k]; }
 
@@ -529,6 +554,14 @@
       setAsaba([{ key: 'fullUncle', weight: n.fullUncle }], '١٧', 'الباقي للعم لأبوين');
     } else if (alive('paternalUncle')) {
       setAsaba([{ key: 'paternalUncle', weight: n.paternalUncle }], '١٧', 'الباقي للعم لأب');
+    } else if (alive('sonOfFullUncle')) {
+      setAsaba([{ key: 'sonOfFullUncle', weight: n.sonOfFullUncle }], '١٧', 'الباقي لابن العم لأبوين');
+    } else if (alive('sonOfPaternalUncle')) {
+      setAsaba([{ key: 'sonOfPaternalUncle', weight: n.sonOfPaternalUncle }], '١٧', 'الباقي لابن العم لأب');
+    } else if (alive('fullUncleFather')) {
+      setAsaba([{ key: 'fullUncleFather', weight: n.fullUncleFather }], '١٧', 'الباقي لعم الأب لأبوين');
+    } else if (alive('paternalUncleFather')) {
+      setAsaba([{ key: 'paternalUncleFather', weight: n.paternalUncleFather }], '١٧', 'الباقي لعم الأب لأب');
     }
 
     /* توزيع الباقي — لا يُوزَّع إلا إذا بقي شيء بعد الفروض */

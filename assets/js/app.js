@@ -469,7 +469,7 @@
         '<span class="chip chip--gold">' + escapeHtml(explainLabel(d)) + '</span>' +
         ((d.meta || (L.docSources || {})[d.id]) ? '' : '') +
         (L.amendments && L.amendments[d.id] ? '<span class="status-pill status-pill--' + (L.amendments[d.id].status === 'معدّل' ? 'mod' : 'ok') + '">' + escapeHtml(L.amendments[d.id].status) + '</span>' : '') +
-        (d.meta ? '<span class="chip chip--ok">' + icon('check') + ' ' + cntAr(d.meta.total, 'مادة موثّقة واحدة', 'مادتان موثّقتان', 'مواد موثّقة', 'مادة موثّقة') + '</span>' : ((L.docSources || {})[d.id] ? '<span class="chip chip--ok">' + icon('check') + ' ' + cntAr(L.docSources[d.id].verifiedCount, 'مادة موثّقة واحدة', 'مادتان موثّقتان', 'مواد موثّقة', 'مادة موثّقة') + '</span>' : '')) +
+        (d.meta ? levelChip(d) : ((L.docSources || {})[d.id] ? '<span class="chip chip--warn">نص منقول — ' + cntAr(L.docSources[d.id].verifiedCount, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</span>' : '')) +
         ((d.meta && d.meta.status) ? '<span class="chip ' + (/ملغى|مؤجل|مؤجلة/.test(d.meta.status) ? 'chip--repealed' : 'chip--ok') + '">' + escapeHtml(d.meta.status) + '</span>' : '') +
       '</div>' +
       '<h3>' + escapeHtml(d.title) + ' <span class="sub">' + escapeHtml(d.subtitle || '') + '</span></h3>' +
@@ -906,7 +906,7 @@
       '</div>' +
       '<span class="chip">' + escapeHtml(c.name) + '</span> ' +
       ((d.meta || (L.docSources || {})[d.id])
-        ? '<a class="chip chip--ok" href="#sources">' + icon('check') + ' نص موثّق — ' + cntAr(d.meta ? d.meta.total : L.docSources[d.id].verifiedCount, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</a>'
+        ? levelChip(d)
         : '<span class="chip chip--demo">نص تجريبي — نموذج</span>') +
       docNotice(d) +
       repealedRangesHtml(d) +
@@ -987,7 +987,7 @@
       html += '<div class="srcbox" id="sources">' +
         '<div class="srcbox__head">' +
           '<span class="srcbox__title">مصدر النص والنسخة — ملخص التحقق</span>' +
-          '<span class="status-pill status-pill--ok">موثّق</span>' +
+          '<span class="status-pill status-pill--ok">' + ((cnt.both || 0) ? 'مقابَل على نسخ منشورة' : 'نص منقول') + '</span>' +
         '</div>' +
         '<dl class="srcbox__meta">' +
           '<div><dt>النسخة</dt><dd>' + escapeHtml(mm.version) + '</dd></div>' +
@@ -1002,11 +1002,14 @@
           '<div class="vsum__item vsum__item--auto"><b>' + toArabicDigits(cnt.auto || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'auto')) + '</span></div>' +
           '<div class="vsum__item vsum__item--check"><b>' + toArabicDigits(cnt.check || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'check')) + '</span></div>' +
         '</div>' +
-        '<ul class="vsum__legend">' + ((mm.legend || [
-          '<b>قوبلت بنسختين:</b> نص المادة نقل من النسخة المنشورة، ثم قوبل حرفًا بحرف مع نسخة ثانية منشورة، فجاء مطابقًا.',
-          '<b>نسخة واحدة:</b> نص المادة منقول من نسخة منشورة واحدة، ولم تتوفر نسخة ثانية للمقابلة. ويظل النص منقولًا لا مكتوبًا.',
-          '<b>تحتاج مراجعة:</b> النص منقول، لكن المقابلة بين النسختين لم تأت مطابقة، أو لم تكتمل، فيُقرأ مع هذا التنبيه.'
-        ]).map(function (l) { return '<li>' + l + '</li>'; }).join('')) + '</ul>' +
+        '<ul class="vsum__legend">' + (function () {
+          var items = [];
+          if ((cnt.both || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'both')) + ':</b> نص المادة نقل من النسخة المنشورة، ثم قوبل مادة بمادة مع نسخة منشورة مستقلة، فلم يظهر فرق في المتن.');
+          if ((cnt.current || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'current')) + ':</b> نص المادة منقول من نسخة منشورة واحدة، ولم تكتمل مقابلته على نسخة ثانية. ويظل النص منقولًا لا مكتوبًا.');
+          if ((cnt.auto || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'auto')) + ':</b> النص قوبل آليًا والمقابلة لم تكتمل، فيُقرأ مع هذا التنبيه.');
+          if ((cnt.check || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'check')) + ':</b> النص منقول، لكن المقابلة لم تأت مطابقة أو لم تكتمل، فيُقرأ مع هذا التنبيه.');
+          return items.map(function (l) { return '<li>' + l + '</li>'; }).join('');
+        })() + '</ul>' +
         ((mm.repealed || []).length ? '<div class="srcbox__repealed"><b>مواد ملغاة:</b> ' + mm.repealed.map(function (r) {
           return 'المواد ' + toArabicDigits(r.from) + '–' + toArabicDigits(r.to) + ' — ' + escapeHtml(r.note.slice(0, 180)) + (r.note.length > 180 ? '…' : '');
         }).join(' | ') + '</div>' : '') +
@@ -1022,13 +1025,13 @@
       html += '<div class="srcbox" id="sources">' +
         '<div class="srcbox__head">' +
           '<span class="srcbox__title">' + escapeHtml(srcInfo.title) + '</span>' +
-          '<span class="status-pill status-pill--ok">موثّق</span>' +
+          '<span class="status-pill status-pill--ok">نص منقول</span>' +
           '<span class="chip chip--demo">المواد ' + toArabicDigits(srcInfo.verifiedCount + 1) + '–' + toArabicDigits(srcInfo.totalCount) + ' منها نماذج</span>' +
         '</div>' +
         '<dl class="srcbox__meta">' +
           '<div><dt>النسخة</dt><dd>' + escapeHtml(srcInfo.version) + '</dd></div>' +
           '<div><dt>تاريخ التحقق</dt><dd>' + escapeHtml(srcInfo.retrieved) + '</dd></div>' +
-          '<div><dt>المواد الموثّقة</dt><dd>' + toArabicDigits(srcInfo.verifiedCount) + ' من ' + toArabicDigits(srcInfo.totalCount) + '</dd></div>' +
+          '<div><dt>المواد المنقولة</dt><dd>' + toArabicDigits(srcInfo.verifiedCount) + ' من ' + toArabicDigits(srcInfo.totalCount) + '</dd></div>' +
         '</dl>' +
         '<ol class="srcbox__list">' + (srcInfo.sources || []).map(function (so) {
           return '<li><a href="' + so.url + '" target="_blank" rel="noopener">' + escapeHtml(so.label) + '</a></li>';
@@ -1067,7 +1070,7 @@
           amdChip +
           (a.verified
             ? '<a class="article__verified article__verified--' + (a.level || 'both') + '" href="#sources" title="' +
-                (a.level === 'both' ? 'النص مقابَل بنسختين منشورتين' : (a.level === 'current' ? 'النص مطابق لنسخة واحدة منشورة' : 'المادة تحتاج مراجعة بشرية')) +
+                escapeHtml('مستوى التحقق: ' + levelLabel(d, a.level)) +
               '">' + icon('check') + ' ' +
               levelLabel(d, a.level) + '</a>'
             : '<span class="article__demo">نموذج</span>') +
@@ -1083,10 +1086,17 @@
           }).join('') + '</div>' : '') +
         ((full && es.state === 'none') ? '' : '<div class="explain">' +
           '<div class="explain__head">' +
-            (es.state === 'summary' ? '' : '<span class="explain__chip">' + escapeHtml(es.state === 'flagged' ? 'محتاج مراجعة' : 'من غير شرح') + '</span>') +
+            (es.state === 'summary'
+              ? (a.level !== 'both'
+                  ? '<span class="explain__chip explain__chip--warn" title="الشرح مبني على النص المنقول، والنص نفسه لم تكتمل مقابلته">النص لسه تحت المراجعة</span>'
+                  : '')
+              : '<span class="explain__chip">' + escapeHtml(es.state === 'flagged' ? 'محتاج مراجعة' : 'من غير شرح') + '</span>') +
             '<span class="explain__for">' + escapeHtml(a.label || articleLabel(a.n) || '') + '</span>' +
           '</div>' +
           '<p class="explain__body">' + escapeHtml(es.state === 'summary' ? es.text : (es.state === 'flagged' ? (es.text || 'الشرح موقوف على هذه المادة: معناها يحتاج مراجعة بشرية قبل أي تبسيط.') : 'لا يوجد شرح لهذه المادة.')) + '</p>' +
+          ((es.state === 'summary' && a.level !== 'both')
+            ? '<p class="explain__warn">الشرح ده مبني على نص المادة زي ما هو منقول. والنص نفسه لسه ما اتقابلش على نسخة تانية، فارجع لنص المادة فوق قبل الاعتماد عليه.</p>'
+            : '') +
         '</div>') +
       '</article>';
     });
@@ -1122,7 +1132,9 @@
           '<h2>المواد الملغاة</h2>' +
           '<span class="chip chip--repealed">' + cntAr(rp.length, 'مادة ملغاة واحدة', 'مادتان ملغاتان', 'مواد ملغاة', 'مادة ملغاة') + '</span>' +
         '</div>' +
-        '<p class="rep-note">هذه المواد ليست جزءاً من القانون الساري. والنص المعروض هو النص القديم قبل الإلغاء، نقلًا عن الجريدة الرسمية، وسبب الإلغاء وسنته من نسخة مركز معلومات محكمة النقض. وتبقى ظاهرة هنا وفي البحث للتوثيق، ولا تُحسب ضمن مواد القانون النافذة.</p>' +
+        '<p class="rep-note">' + (rp.some(function (a) { return a.text && a.text.length; })
+          ? 'هذه المواد ليست جزءاً من القانون الساري. والنص المعروض هو النص القديم قبل الإلغاء، نقلًا عن الجريدة الرسمية، وسبب الإلغاء وسنته مثبت في المصدر. وتبقى ظاهرة هنا وفي البحث للتوثيق، ولا تُحسب ضمن مواد القانون النافذة.'
+          : 'هذه المواد ليست جزءاً من القانون الساري، ونصها القديم غير متاح من مصدر موثّق عندنا، فلم يُكتب. وأرقامها وسبب إلغائها مثبتة في المصدر، وتبقى ظاهرة للتوثيق، ولا تُحسب ضمن مواد القانون النافذة.') + '</p>' +
 
         rp.map(function (a) {
           return '<article class="article article--repealed" id="' + a.aid + '">' +
@@ -2043,7 +2055,7 @@
       if (!QB || !QB.index) {
         html = '<p class="doc-sub">تعذّر تحميل بنك الأسئلة.</p>';
       } else {
-        var lvName = { both: 'قوبلت بنسختين', current: 'نسخة واحدة', auto: 'مطابقة نصية — تحتاج مراجعة', check: 'تحتاج مراجعة' };
+        var lvName = { both: 'مقابَل على نسخ منشورة — لا فروق في المتن', current: 'نسخة واحدة', auto: 'مطابقة نصية — تحتاج مراجعة', check: 'تحتاج مراجعة' };
         var kindName = { direct: 'مباشر', application: 'تطبيق', breakdown: 'تفكيك' };
         var kindChip = { direct: 'chip--ok', application: 'chip--ghost', breakdown: 'chip--demo' };
         /* ربط سؤال المادة بمدخلها الصحيح حين يتشارك رقم واحد أكثر من نص */
@@ -2101,7 +2113,14 @@
                 (q.article_text
                   ? '<div class="qb-art"><div class="qb-art__head">نص المادة ' +
                       escapeHtml(String(q.article || '')) +
-                      '<span class="chip chip--ghost">' + escapeHtml(lvName[q.article_level] || q.article_level || '') + '</span></div>' +
+                      (function () {
+                        var D = (window.LAW_DATA || {})[q.doc || q.law_id || q.law];
+                        if (!D) return '';
+                        var lv = null, A = D.articles || [];
+                        for (var i = 0; i < A.length; i++) { if (String(A[i][0]) === String(q.article)) { lv = A[i][3]; break; } }
+                        if (!lv) return '';
+                        return '<span class="chip chip--ghost">' + escapeHtml(levelLabel(D, lv)) + '</span>';
+                      })() + '</div>' +
                       '<p>' + escapeHtml(q.article_text) + '</p>' +
                       (q.article_note ? '<div class="article__note">' + escapeHtml(q.article_note) + '</div>' : '') +
                     '</div>'
@@ -2176,12 +2195,26 @@
   }
 
   /* ---------------- Verified law data ---------------- */
+  /* شيب المستوى بيتولد من عدّ المواد الفعلي — مش من وجود مفتاح في meta.levels */
+  function levelChip(d) {
+    var c = (d && d.meta && d.meta.counts) || {};
+    var both = c.both || 0, cur = c.current || 0, auto = c.auto || 0, chk = c.check || 0;
+    var total = both + cur + auto + chk;
+    if (both > 0 && both === total) {
+      return '<a class="chip chip--ok" href="#sources">' + icon('check') + ' مقابَل على نسخ منشورة — ' + cntAr(both, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</a>';
+    }
+    if (both > 0) {
+      return '<a class="chip chip--warn" href="#sources" title="جزء من المواد اتقابل على نسخة منشورة مستقلة، والباقي لسه">مقابَل جزئيًا — ' + cntAr(both, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' من ' + cntAr(total, 'مادة', 'مادتين', 'مواد', 'مادة') + '</a>';
+    }
+    return '<span class="chip chip--warn" title="النص منقول من نسخة منشورة واحدة، ولم تكتمل مقابلته على نسخة ثانية">نسخة واحدة — لم تكتمل المقابلة</span>';
+  }
+
   function levelLabel(d, lv) {
     if (lv === 'auto') return 'مطابقة نصية — تحتاج مراجعة';
     var lvls = (d && d.meta && d.meta.levels) || {};
     if (lvls[lv]) return lvls[lv];
     if (lv === 'repealed') return 'ملغاة';
-    return lv === 'both' ? 'قوبلت بنسختين' : (lv === 'current' ? 'نسخة واحدة' : 'تحتاج مراجعة');
+    return lv === 'both' ? 'مقابَل على نسخ منشورة — لا فروق في المتن' : (lv === 'current' ? 'نسخة واحدة' : 'تحتاج مراجعة');
   }
 
   function applyLawData() {
@@ -2221,7 +2254,10 @@
           aid: row[5] || ('r' + row[0])
         };
       });
-      d.preamble = 'النص الكامل منشور من نسخة رقمية موثّقة، وكل مادة معلّمة بطريقة التحقق منها. تفاصيل المصادر والنسخة في صندوق «ملخص التحقق» تحت.';
+      var _cc0 = (d.meta && d.meta.counts) || {};
+      d.preamble = (_cc0.both
+        ? 'نص المواد هنا منقول من نسخ منشورة، ومقابَل منها ' + toArabicDigits(_cc0.both) + ' مادة على نسخة منشورة مستقلة. تفاصيل المصادر والنسخة في صندوق «ملخص التحقق» تحت.'
+        : 'نص المواد هنا منقول من نسخة منشورة واحدة، ولم تكتمل مقابلته على نسخة ثانية. تفاصيل المصادر والنسخة في صندوق «ملخص التحقق» تحت.');
       if (d.meta) {
         d.meta.total = d.articles.length;
         if (!d.meta.counts) {

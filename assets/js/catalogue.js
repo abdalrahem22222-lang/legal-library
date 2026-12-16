@@ -1,6 +1,7 @@
 /* سجل القوانين المصرية — يُبنى من content/catalogue.json عند البناء */
 (function () {
   'use strict';
+  function ar(v) { return String(v == null ? '' : v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -59,12 +60,12 @@
           var qy = parseInt(String(q.year).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }), 10) || 0;
           return py - qy;
         });
-      return '<section class="cat-group"><h2 class="about-h2">' + esc(a) + ' <span class="sub">' + list.length + '</span></h2>' +
+      return '<section class="cat-group"><h2 class="about-h2">' + esc(a) + ' <span class="sub">' + ar(list.length) + '</span></h2>' +
         '<div class="sum-grid">' + list.map(card).join('') + '</div></section>';
     }).join('');
 
     panel.innerHTML =
-      '<p class="doc-sub" style="margin-bottom:12px">' + items.length + ' تشريعاً في السجل، منها ' + held + ' تحتفظ المكتبة بنصها كاملاً.</p>' +
+      '<p class="doc-sub" style="margin-bottom:12px">' + ar(items.length) + ' تشريعاً في السجل، منها ' + ar(held) + ' تحتفظ المكتبة بنصها كاملاً.</p>' +
       '<div class="notice" style="margin-bottom:14px"><div>' + esc(data.note || '') + '</div></div>' +
       '<div class="sum-tools"><input id="cat-q" type="search" placeholder="ابحث باسم القانون أو رقمه أو سنته…" aria-label="ابحث في السجل"></div>' +
       '<div id="cat-body">' + byArea + '</div>';

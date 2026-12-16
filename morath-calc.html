@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حاسبة المواريث — المكتبة القانونية المصرية</title>
-<meta name="description" content="حاسبة المواريث — المكتبة القانونية المصرية: نصوص ١٨ قانوناً، و٥٢٦٠ مادة، و٤٩٦٨ شرحاً، ومصدر كل نص ومستوى تحققه.">
+<meta name="description" content="حاسبة المواريث — المكتبة القانونية المصرية: نصوص ١٩ قانوناً، و٥٣٤٢ مادة، و٥٠٩٠ شرحاً، ومصدر كل نص ومستوى تحققه.">
 <meta name="theme-color" content="#0d4a41">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=376bffc732">
+<link rel="stylesheet" href="assets/css/style.css?v=aea951709a">
 </head>
 <body data-page="morath-calc">
 
 <div class="topbar">
   <div class="wrap">
-    <span>نصوص ١٨ قانوناً وشروحها — مع بيان آخر تعديل على كل قانون</span>
+    <span>نصوص ١٩ قانوناً وشروحها — مع بيان آخر تعديل على كل قانون</span>
     <a href="about.html">عن المكتبة</a>
   </div>
 </div>
@@ -37,7 +37,7 @@
         </svg>
       </span>
       <span>المكتبة القانونية المصرية
-        <small>١٨ قانوناً · نصوص وشروح</small>
+        <small>١٩ قانوناً · نصوص وشروح</small>
       </span>
     </a>
 
@@ -93,8 +93,22 @@
       <div><b>حساب تقديري لا يُغني عن الجهة المختصة.</b> يبني هذا الحساب على نصوص قانون المواريث المنشورة في المكتبة، ويذكر مع كل نصيب المادة التي أنتجته. والنص المعمول به هو النص الرسمي المنشور في الجريدة الرسمية. وما لا يحسمه النص يعود بعلامة «محتاجة مراجعة بشرية» ولا يُحسب فيه.</div>
     </div>
     <p class="cat-note">مصادر حساب الأنصبة: <a href="https://manshurat.org/sites/default/files/docs/pdf/014199.pdf">الوقائع المصرية، العدد ٩٢ لسنة ١٩٤٣</a>، و<a href="https://manshurat.org/sites/default/files/219-2017.pdf">الجريدة الرسمية، قانون التعديل ٢١٩ لسنة ٢٠١٧</a>.</p>
+    <p class="cat-note">الوصية الواجبة ليها بابها في <a href="document.html?id=law-71-1946">قانون الوصية ٧١ لسنة ١٩٤٦</a> — <a href="document.html?id=law-71-1946#a٧٦">المادة ٧٦</a> (وجوبها بحد الثلث)، <a href="document.html?id=law-71-1946#a٧٧">٧٧</a> (الزيادة والنقص)، <a href="document.html?id=law-71-1946#a٧٨">٧٨</a> (تقديمها على غيرها)، <a href="document.html?id=law-71-1946#a٧٩">٧٩</a> (المحاصة). والحاسبة بتحسب الأنصبة الشرعية، وبتحسب الوصية الواجبة كمان في قسمها تحت (المادة ٧٦) بحد الثلث، ومش بتحسب الوصية الاختيارية.</p>
     <div id="m-form"></div>
     <div id="m-out" style="margin-top:18px"></div>
+
+    <h2 class="about-h2" style="margin-top:26px" id="wasiya">الوصية الواجبة</h2>
+    <p class="doc-sub">على المواد ٧٦–٧٩ من قانون الوصية ٧١ لسنة ١٩٤٦: نصيب الولد اللي مات قبل المورث لو كان حيًا، في حدود ثلث التركة.</p>
+    <div class="sum-law" style="margin-bottom:8px">
+      <label for="w-type" style="font-size:13px;color:var(--ink-3)">في ولد للمورث مات قبله؟</label>
+      <select id="w-type" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+        <option value="">لا — من غير وصية واجبة</option>
+        <option value="son">أيوه، ابن</option>
+        <option value="daughter">أيوه، بنت</option>
+      </select>
+      <p class="cat-note" style="margin:0">الحساب بيستخدم نفس ورثة الحاسبة فوق، فاملا الورثة الأول. ولو الفرع نفسه وارث، أو الحالة محتاجة مراجعة بشرية، الحاسبة مش بتطلع رقم.</p>
+    </div>
+    <div id="w-out"></div>
     <div id="m-notes" class="cat-note" style="margin-top:22px"></div>
   </div>
 </main>
@@ -110,7 +124,7 @@
               <path d="m5 7-3 7h6L5 7Z"/><path d="m19 7-3 7h6l-3-7Z"/>
             </svg>
           </span>
-          <span>المكتبة القانونية المصرية<small>١٨ قانوناً · نصوص وشروح</small></span>
+          <span>المكتبة القانونية المصرية<small>١٩ قانوناً · نصوص وشروح</small></span>
         </a>
         <p style="font-size:12.5px;color:var(--ink-3);margin:8px 0 0;max-width:32ch;line-height:1.8">
           مكتبة قانونية مصرية: نصوص القوانين وشروحها في مكان واحد، مع بيان آخر تعديل على كل قانون ومصدر كل نص.
@@ -140,6 +154,7 @@
       </div>
     </div>
     <div class="footer-bottom">
+      <span><a href="offline.html">النسخة الأوفلاين</a> — تعمل من غير إنترنت.</span>
       <span>© ٢٠٢٦ المكتبة القانونية المصرية — إعداد عبد الرحيم البدري.</span>
       <span>تصميم وتطوير: <a href="about.html">عبد الرحيم البدري</a> · <span dir="ltr">Abdalrhym Albadry</span></span>
       <span>مستوى التحقق ومصدر كل نص مبيّن مع المادة.</span>
@@ -147,14 +162,14 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=376bffc732"></script>
-<script src="assets/js/aids.js?v=376bffc732"></script>
-  <script src="assets/js/docs.js?v=376bffc732"></script>
-  <script src="assets/js/holidays-data.js?v=376bffc732"></script>
-  <script src="assets/js/deadlines.js?v=376bffc732"></script>
-  <script src="assets/js/nav-sections.js?v=376bffc732"></script>
-  <script src="assets/js/app.js?v=376bffc732"></script>
-<script src="assets/js/pwa.js?v=376bffc732" defer></script>
+<script src="assets/js/library.js?v=aea951709a"></script>
+<script src="assets/js/aids.js?v=aea951709a"></script>
+  <script src="assets/js/docs.js?v=aea951709a"></script>
+  <script src="assets/js/holidays-data.js?v=aea951709a"></script>
+  <script src="assets/js/deadlines.js?v=aea951709a"></script>
+  <script src="assets/js/nav-sections.js?v=aea951709a"></script>
+  <script src="assets/js/app.js?v=aea951709a"></script>
+<script src="assets/js/pwa.js?v=aea951709a" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -211,8 +226,9 @@
     if (ins) ins.addEventListener('change', eos);
   })();
   </script>
-  <script src="assets/js/morath-engine.js?v=376bffc732"></script>
-  <script src="assets/js/morath-fields.js?v=376bffc732"></script>
-  <script src="assets/js/morath-ui.js?v=376bffc732"></script>
+  <script src="assets/js/morath-engine.js?v=aea951709a"></script>
+  <script src="assets/js/morath-fields.js?v=aea951709a"></script>
+  <script src="assets/js/morath-ui.js?v=aea951709a"></script>
+  <script src="assets/js/morath-wasiya.js?v=aea951709a"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الحاسبات القانونية — المكتبة القانونية المصرية</title>
-<meta name="description" content="الحاسبات القانونية — المكتبة القانونية المصرية: نصوص ١٨ قانوناً، و٥٢٦٠ مادة، و٤٩٦٨ شرحاً، ومصدر كل نص ومستوى تحققه.">
+<meta name="description" content="الحاسبات القانونية — المكتبة القانونية المصرية: نصوص ١٩ قانوناً، و٥٣٤٢ مادة، و٥٠٩٠ شرحاً، ومصدر كل نص ومستوى تحققه.">
 <meta name="theme-color" content="#0d4a41">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=376bffc732">
+<link rel="stylesheet" href="assets/css/style.css?v=aea951709a">
 </head>
 <body data-page="calculators">
 
 <div class="topbar">
   <div class="wrap">
-    <span>نصوص ١٨ قانوناً وشروحها — مع بيان آخر تعديل على كل قانون</span>
+    <span>نصوص ١٩ قانوناً وشروحها — مع بيان آخر تعديل على كل قانون</span>
     <a href="about.html">عن المكتبة</a>
   </div>
 </div>
@@ -37,7 +37,7 @@
         </svg>
       </span>
       <span>المكتبة القانونية المصرية
-        <small>١٨ قانوناً · نصوص وشروح</small>
+        <small>١٩ قانوناً · نصوص وشروح</small>
       </span>
     </a>
 
@@ -173,6 +173,37 @@
       <a class="xref" href="document.html?id=labor-law-2025#a١٧٢-r171">المادة ١٧٢ من قانون العمل ٢٠٢٥ ←</a>
       <a class="xref" href="document.html?id=labor-law#a١٢٦-r125">المادة ١٢٦ من قانون العمل ٢٠٠٣ ←</a>
     </div>
+
+    <h2 class="about-h2" style="margin-top:26px" id="fasl-calc">حاسبة تعويض الفصل التعسفي</h2>
+    <p class="doc-sub">على المادة ١٢٢ من قانون العمل ١٢/٢٠٠٣ والمادة ١٦٥ من قانون العمل ١٤/٢٠٢٥، مع المادة ١٥٤ من قانون ٢٠٢٥ للعقد محدد المدة.</p>
+    <div class="sum-law">
+      <label for="fc-wage" style="font-size:13px;color:var(--ink-3)">الأجر الشامل الشهري (الأجر وما يضاف إليه من مزايا)</label>
+      <input id="fc-wage" type="number" min="0" step="100" inputmode="decimal" placeholder="مثال: 8000" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+      <label for="fc-years" style="font-size:13px;color:var(--ink-3)">سنوات الخدمة</label>
+      <input id="fc-years" type="number" min="0" step="0.5" inputmode="decimal" placeholder="مثال: 7" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+      <label for="fc-type" style="font-size:13px;color:var(--ink-3)">نوع العقد</label>
+      <select id="fc-type" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+        <option value="open" selected>غير محدد المدة</option>
+        <option value="fixed">محدد المدة</option>
+      </select>
+      <label for="fc-who" style="font-size:13px;color:var(--ink-3)">مين أنهى العقد ولأي سبب</label>
+      <select id="fc-who" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
+        <option value="unlawful" selected>صاحب العمل، لسبب غير مشروع</option>
+        <option value="lawful">صاحب العمل، لسبب مشروع أو لأسباب اقتصادية</option>
+        <option value="worker">العامل نفسه</option>
+        <option value="unknown">مش متأكد من السبب</option>
+      </select>
+      <div id="fc-out" class="doc-sub" style="font-size:15px;color:var(--ink)">أدخل الأجر وسنوات الخدمة لعرض الحد الأدنى للتعويض.</div>
+      <div id="fc-steps" class="cat-note" style="margin-top:10px"></div>
+      <p class="cat-note" style="margin-top:10px">المادة ١٦٥ من قانون ٢٠٢٥: «إذا أنهى صاحب العمل العقد غير محدد المدة لسبب غير مشروع، كان للعامل الحق فى تعويض عما أصابه من ضرر بسبب هذا الإنهاء بما لا يقل عن أجر شهرين عن كل سنة من سنوات الخدمة، ولا يخل ذلك بحق العامل فى المطالبة بباقى حقوقه المقررة قانونًا». والمادة ١٢٢ من قانون ٢٠٠٣: «ولا يجوز أن يقل التعويض الذي تقرره المحكمة العمالية عن أجر شهرين من الأجر الشامل عن كل سنة من سنوات الخدمة».</p>
+      <p class="cat-note">الحاسبة تعرض الحد الأدنى الذي يفرضه النص، وهو أجر شهرين عن كل سنة خدمة على الأجر الشامل. وتقدير الضرر الفعلي ورفع التعويض فوق هذا الحد إلى المحكمة العمالية، وليس للحاسبة.</p>
+      <p class="cat-note">وللعقد محدد المدة حكم آخر في المادة ١٥٤ من قانون ٢٠٢٥: إذا أنهى صاحب العمل العقد قبل مدته استحق العامل مكافأة تعادل أجر شهر عن كل سنة من سنوات الخدمة، فتعرض الحاسبة هذا القدر في هذه الحالة ولا تعرض تعويض المادتين ١٢٢ و١٦٥.</p>
+      <p class="cat-note">وإذا كان الإنهاء من العامل، أو من صاحب العمل لسبب مشروع، فلا حد أدنى للتعويض في المادتين، وإنما يبقى للعامل ما يقرره النص من باقي حقوقه. والتعويض لا يشمل بدل الإجازة ولا مكافأة نهاية الخدمة ولا أجر الإخطار، وتُطالب بها منفصلة.</p>
+      <a class="xref" href="document.html?id=labor-law-2025#a١٦٥-r164">المادة ١٦٥ من قانون العمل ٢٠٢٥ ←</a>
+      <a class="xref" href="document.html?id=labor-law#a١٢٢-r121">المادة ١٢٢ من قانون العمل ٢٠٠٣ ←</a>
+      <a class="xref" href="document.html?id=labor-law-2025#a١٥٤-r153">المادة ١٥٤ ←</a>
+      <a class="xref" href="procedures.html#p-labor-claim">خطوات دعوى العمال ←</a>
+    </div>
   </div>
 </main>
 
@@ -187,7 +218,7 @@
               <path d="m5 7-3 7h6L5 7Z"/><path d="m19 7-3 7h6l-3-7Z"/>
             </svg>
           </span>
-          <span>المكتبة القانونية المصرية<small>١٨ قانوناً · نصوص وشروح</small></span>
+          <span>المكتبة القانونية المصرية<small>١٩ قانوناً · نصوص وشروح</small></span>
         </a>
         <p style="font-size:12.5px;color:var(--ink-3);margin:8px 0 0;max-width:32ch;line-height:1.8">
           مكتبة قانونية مصرية: نصوص القوانين وشروحها في مكان واحد، مع بيان آخر تعديل على كل قانون ومصدر كل نص.
@@ -217,6 +248,7 @@
       </div>
     </div>
     <div class="footer-bottom">
+      <span><a href="offline.html">النسخة الأوفلاين</a> — تعمل من غير إنترنت.</span>
       <span>© ٢٠٢٦ المكتبة القانونية المصرية — إعداد عبد الرحيم البدري.</span>
       <span>تصميم وتطوير: <a href="about.html">عبد الرحيم البدري</a> · <span dir="ltr">Abdalrhym Albadry</span></span>
       <span>مستوى التحقق ومصدر كل نص مبيّن مع المادة.</span>
@@ -224,14 +256,14 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=376bffc732"></script>
-<script src="assets/js/aids.js?v=376bffc732"></script>
-  <script src="assets/js/docs.js?v=376bffc732"></script>
-  <script src="assets/js/holidays-data.js?v=376bffc732"></script>
-  <script src="assets/js/deadlines.js?v=376bffc732"></script>
-  <script src="assets/js/nav-sections.js?v=376bffc732"></script>
-  <script src="assets/js/app.js?v=376bffc732"></script>
-<script src="assets/js/pwa.js?v=376bffc732" defer></script>
+<script src="assets/js/library.js?v=aea951709a"></script>
+<script src="assets/js/aids.js?v=aea951709a"></script>
+  <script src="assets/js/docs.js?v=aea951709a"></script>
+  <script src="assets/js/holidays-data.js?v=aea951709a"></script>
+  <script src="assets/js/deadlines.js?v=aea951709a"></script>
+  <script src="assets/js/nav-sections.js?v=aea951709a"></script>
+  <script src="assets/js/app.js?v=aea951709a"></script>
+<script src="assets/js/pwa.js?v=aea951709a" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -262,6 +294,60 @@
     if (w) w.addEventListener('input', eos);
     if (y) y.addEventListener('input', eos);
     if (ins) ins.addEventListener('change', eos);
+  })();
+  </script>
+  <script>
+  (function () {
+    var AR = '٠١٢٣٤٥٦٧٨٩';
+    function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+    function money(n) { return ar(Math.round(n * 100) / 100); }
+    var w = document.getElementById('fc-wage');
+    var y = document.getElementById('fc-years');
+    var t = document.getElementById('fc-type');
+    var who = document.getElementById('fc-who');
+    var out = document.getElementById('fc-out');
+    var steps = document.getElementById('fc-steps');
+    if (!out) return;
+    function calc() {
+      var wage = parseFloat((w && w.value) || '0');
+      var years = parseFloat((y && y.value) || '0');
+      if (!wage || !years) { out.textContent = 'أدخل الأجر وسنوات الخدمة لعرض الحد الأدنى للتعويض.'; steps.textContent = ''; return; }
+      var type = t ? t.value : 'open';
+      var cause = who ? who.value : 'unlawful';
+      if (type === 'fixed') {
+        if (cause === 'unlawful' || cause === 'unknown') {
+          var aw = wage * years;
+          out.innerHTML = 'مكافأة العقد محدد المدة عند الإنهاء من صاحب العمل: <b>' + money(aw) + ' جنيه</b>';
+          steps.innerHTML = '<div>أجر شهر × ' + money(years) + ' سنة = ' + money(aw) + ' جنيه (المادة ١٥٤ من قانون ٢٠٢٥).</div>' +
+            '<div>وهذا غير تعويض المادتين ١٢٢ و١٦٥ الخاصين بالعقد غير محدد المدة، فالحاسبة لا تجمعهما.</div>';
+          return;
+        }
+        out.textContent = 'لا مكافأة بمقتضى المادة ١٥٤ في هذه الحالة، لأنها مقررة إذا كان الإنهاء من جانب صاحب العمل.';
+        steps.textContent = '';
+        return;
+      }
+      if (cause === 'unlawful') {
+        var min = wage * 2 * years;
+        out.innerHTML = 'الحد الأدنى للتعويض: <b>' + money(min) + ' جنيه</b>';
+        steps.innerHTML = '<div>أجر شهرين (' + money(wage * 2) + ' جنيه) × ' + money(years) + ' سنة = ' + money(min) + ' جنيه.</div>' +
+          '<div>الأساس: المادة ١٦٥ من قانون ٢٠٢٥، والمادة ١٢٢ من قانون ٢٠٠٣، وكلتاهما بحد أدنى أجر شهرين عن كل سنة.</div>';
+        return;
+      }
+      if (cause === 'lawful') {
+        out.textContent = 'لا حد أدنى للتعويض في هذه الحالة، لأن المادتين ١٢٢ و١٦٥ تفرضان الحد الأدنى إذا كان الإنهاء لسبب غير مشروع.';
+        steps.textContent = '';
+        return;
+      }
+      if (cause === 'worker') {
+        out.textContent = 'إذا أنهى العامل العقد فلا تعويض عليه للحد الأدنى في المادتين، وتبقى حقوقه المقررة قانونًا.';
+        steps.textContent = '';
+        return;
+      }
+      out.textContent = 'السبب غير محدد، فالحاسبة لا تفترضه. الحد الأدنى في المادتين ١٢٢ و١٦٥ يخص الإنهاء لسبب غير مشروع، ويحدده القاضي من وقائع الدعوى.';
+      steps.textContent = '';
+    }
+    [w, y].forEach(function (el) { if (el) el.addEventListener('input', calc); });
+    [t, who].forEach(function (el) { if (el) el.addEventListener('change', calc); });
   })();
   </script>
   <script>

@@ -1,5 +1,5 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-376bffc732';
+const CACHE = 'legal-library-aea951709a';
 const ASSETS = [
   "./manifest.webmanifest",
   "./404.html",
@@ -37,7 +37,10 @@ const ASSETS = [
   "./assets/js/morath-engine.js",
   "./assets/js/morath-fields.js",
   "./assets/js/morath-ui.js",
+  "./assets/js/morath-wasiya.js",
   "./assets/js/nav-sections.js",
+  "./assets/js/offline-manifest.js",
+  "./assets/js/offline-prep.js",
   "./assets/js/principles.js",
   "./assets/js/pwa.js",
   "./assets/js/questions-bank.js",
@@ -50,6 +53,7 @@ const ASSETS = [
   "./calculators.html",
   "./cases.html",
   "./courts.html",
+  "./depth.html",
   "./document.html",
   "./forms.html",
   "./glossary.html",
@@ -61,8 +65,10 @@ const ASSETS = [
   "./memos.html",
   "./morath-calc.html",
   "./morath.html",
+  "./offline.html",
   "./principles-archive.html",
   "./principles.html",
+  "./problem.html",
   "./procedures.html",
   "./references.html",
   "./search.html",
@@ -104,6 +110,24 @@ self.addEventListener('message', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+
+  /* ملفات الصيغ (Word/PDF): المخزّن على الجهاز الأول قبل الشبكة، عشان تشتغل أوفلاين. */
+  if (/[/]files[/][^/]+[.](docx|pdf)$/i.test(req.url)) {
+    e.respondWith(
+      caches.open('ll-forms').then((c) => c.match(req, { ignoreSearch: true })).then((hit) => {
+        if (hit) return hit;
+        return fetch(req, { cache: 'no-store' }).then((res) => {
+          const copy = res.clone();
+          caches.open('ll-forms').then((c) => c.put(req, copy)).catch(() => {});
+          return res;
+        }).catch(() => new Response('الملف ده مش متخزن على جهازك، محتاج نت مرة واحدة.', {
+          status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        }));
+      })
+    );
+    return;
+  }
+
   const fresh = { cache: req.mode === 'navigate' ? 'no-store' : 'no-cache' };
   if (req.mode === 'navigate') {
     e.respondWith(

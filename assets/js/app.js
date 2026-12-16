@@ -6,6 +6,14 @@
   'use strict';
 
   var L = window.LIBRARY || { documents: [], categories: [] };
+  if (window.PROC_EXTRA && window.PROC_EXTRA.length && L.procedures) {
+    var _haveP = {}; L.procedures.forEach(function (p) { _haveP[p.id] = 1; });
+    L.procedures = L.procedures.concat(window.PROC_EXTRA.filter(function (p) { return !_haveP[p.id]; }));
+  }
+  if (window.PROC_PAPERS_EXTRA && L.procPapers) {
+    var _haveR = {}; L.procPapers.forEach(function (r) { if (r.proc) _haveR[r.proc] = 1; });
+    L.procPapers = L.procPapers.concat(window.PROC_PAPERS_EXTRA.filter(function (r) { return !_haveR[r.proc]; }));
+  }
 
   /* ---------------- Icons ---------------- */
   var ICONS = {
@@ -1916,6 +1924,34 @@
     all.forEach(function (p) { counts[p.branch] = (counts[p.branch] || 0) + 1; });
     branchChips(document.getElementById('proc-filters'), bId, 'procedures.html', counts);
 
+    var pendBox = document.getElementById('proc-pending-notice');
+    if (pendBox) {
+      var pendLaws = {}, pendCount = 0;
+      Object.keys(window.PROC_REFS_STATUS || {}).forEach(function (pid) {
+        var st = window.PROC_REFS_STATUS[pid];
+        if (!st || !(st.pending || []).length) return;
+        var pr = all.filter(function (x) { return x.id === pid; })[0];
+        if (bId && pr && pr.branch !== bId) return;
+        pendCount++;
+        st.pending.forEach(function (x) { pendLaws[x.id] = x.status; });
+      });
+      var lines = Object.keys(pendLaws).map(function (k) { return pendLaws[k]; });
+          var inForce = {};
+          Object.keys(window.PROC_REFS_STATUS || {}).forEach(function (pid) {
+            var st2 = window.PROC_REFS_STATUS[pid];
+            if (!st2 || !(st2.pending || []).length) return;
+            var pr2 = all.filter(function (x) { return x.id === pid; })[0];
+            if (bId && pr2 && pr2.branch !== bId) return;
+            st2.pending.forEach(function (x) { if (x.inForceTitle) inForce[x.inForceId] = x.inForceTitle; });
+          });
+          var inForceLine = Object.keys(inForce).map(function (k) { return escapeHtml(inForce[k]); }).join(' · ');
+          pendBox.innerHTML = pendCount
+        ? '<div class="notice" style="margin:0 0 14px"><b>تنبيه على بعض الإجراءات.</b> ' +
+          toArabicDigits(pendCount) + ' إجراء في الدليل مبني على نص قانون حالته: ' + escapeHtml(lines.join(' · ')) +
+          '. والساري الآن: ' + inForceLine +
+          '. فالخطوات اللي تحت مبنية على القانون الجديد اللي لسه مش نافذ، والقارئ لازم يتأكد من الجهة المختصة قبل ما يعتمد عليها.</div>'
+        : '';
+    }
     var ptab = document.getElementById('proc-papers-table');
     if (ptab) {
       var FEE_NOTE = 'آخر تحديث للرسوم: قانون ١٢٦ لسنة ٢٠٠٩ — الجريدة الرسمية، ٣١ مايو ٢٠٠٩.';
@@ -1976,6 +2012,15 @@
         '</div>' +
         '<h2 class="proc-card__title">' + escapeHtml(p.title) + '</h2>' +
         '<p class="proc-card__desc">' + escapeHtml(p.desc) + '</p>' +
+        (function () {
+          var st = (window.PROC_REFS_STATUS || {})[p.id];
+          if (!st || !(st.pending || []).length) return '';
+          var sts = st.pending.map(function (x) { return escapeHtml(x.status); }).join(' · ');
+          var alt = st.pending.map(function (x) { return x.inForceTitle ? escapeHtml(x.inForceTitle) : ''; }).filter(Boolean).join(' · ');
+          return '<div class="notice proc-pending" style="margin:0 0 12px"><b>تنبيه.</b> ' + sts +
+            (alt ? '. والساري الآن: ' + alt + '. والخطوات اللي تحت مبنية على القانون الجديد اللي لسه مش نافذ' : '') +
+            '. راجع الجهة المختصة قبل الاعتماد على الخطوات دي.</div>';
+        })() +
         '<ol class="steps">' + (p.steps || []).map(function (st) {
           return '<li><b>' + escapeHtml(st.t) + '</b><span>' + escapeHtml(st.d) + '</span></li>';
         }).join('') + '</ol>' +
@@ -1986,6 +2031,16 @@
             return '<a class="xref" href="document.html?id=' + encodeURIComponent(r.doc) + artHref(r.doc, r.art) + '">' +
               escapeHtml(d.title) + ' — م ' + toArabicDigits(r.art) + '</a>';
           }).join('') + '</div>' : '') +
+        (function () {
+          var st = (window.PROC_REFS_STATUS || {})[p.id];
+          if (!st) return '';
+          if (!st.allVerified) {
+            var which = st.refs.filter(function (r) { return r.level !== 'both' && r.level !== 'current'; })
+              .map(function (r) { return 'م ' + toArabicDigits(r.art); }).join('، ');
+            return '<p class="pp-note" style="margin:6px 0 0">مراجع الإجراء: ' + toArabicDigits(st.refs.length) + ' مادة — منها ' + which + ' مستواها «مراجعة» على صفحة المادة، فراجعها قبل الاعتماد.</p>';
+          }
+          return '<p class="pp-note" style="margin:6px 0 0">مراجع الإجراء: ' + toArabicDigits(st.refs.length) + ' مادة، كلها مقابَلة.</p>';
+        })() +
         '<div class="proc-cols">' +
           '<div class="proc-box"><h4>الأوراق المطلوبة <span style="font-weight:400;font-size:12px;color:var(--ink-3)">(إرشاد عملي)</span></h4><ul>' +
             (p.docs || []).map(function (d) {
@@ -2055,7 +2110,7 @@
       if (!QB || !QB.index) {
         html = '<p class="doc-sub">تعذّر تحميل بنك الأسئلة.</p>';
       } else {
-        var lvName = { both: 'مقابَل على نسخ منشورة — لا فروق في المتن', current: 'نسخة واحدة', auto: 'مطابقة نصية — تحتاج مراجعة', check: 'تحتاج مراجعة' };
+        var lvName = window.__LEVEL_LABELS || { both: 'مقابَل على نسخ منشورة — لا فروق في المتن', current: 'نسخة واحدة', auto: 'مطابقة نصية — تحتاج مراجعة', check: 'تحتاج مراجعة' };
         var kindName = { direct: 'مباشر', application: 'تطبيق', breakdown: 'تفكيك' };
         var kindChip = { direct: 'chip--ok', application: 'chip--ghost', breakdown: 'chip--demo' };
         /* ربط سؤال المادة بمدخلها الصحيح حين يتشارك رقم واحد أكثر من نص */
@@ -2200,6 +2255,11 @@
     var c = (d && d.meta && d.meta.counts) || {};
     var both = c.both || 0, cur = c.current || 0, auto = c.auto || 0, chk = c.check || 0;
     var total = both + cur + auto + chk;
+    /* حماية: البسط مينفعش يبقى أكبر من المقام. لو حصل، بنوقّف الشيب على الحياد ونسجّل خطأ */
+    if (both > total) {
+      if (window.console) console.error('levelChip: both ' + both + ' > total ' + total + ' — ' + (d && d.id));
+      return '<span class="chip chip--warn">نسخة واحدة — لم تكتمل المقابلة</span>';
+    }
     if (both > 0 && both === total) {
       return '<a class="chip chip--ok" href="#sources">' + icon('check') + ' مقابَل على نسخ منشورة — ' + cntAr(both, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</a>';
     }

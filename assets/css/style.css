@@ -1252,6 +1252,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .gl-entry p {margin:.4rem 0 .65rem;line-height:1.75;}
 .gl-source {display:grid;gap:.15rem;overflow-wrap:anywhere;}
 .gl-source a {text-decoration:underline;text-underline-offset:.2em;}
+.gl-repealed {margin:.5rem 0 0;padding:.35rem .6rem;border-radius:.5rem;background:#fbeae6;color:#a3321f;font-size:.82rem;font-weight:600;line-height:1.6;}
 
 /* التنقل العريض يلتف داخل الشريط؛ وعلى التابلت تتحول الروابط إلى القائمة. */
 @media (min-width:1200px){

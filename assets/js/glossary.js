@@ -32,7 +32,8 @@
         var r = e.row;
         var href = offline ? '#/law/'+encodeURIComponent(r.law)+'#' : 'document.html?id='+encodeURIComponent(r.law)+'#';
         return '<article class="card gl-entry"><span class="chip chip--ghost">'+esc(r.category)+'</span><h2>'+esc(r.term)+'</h2><p>'+esc(r.definition)+'</p>'+
-          '<div class="gl-source"><span class="cat-note">'+esc(r.title)+'</span><span>'+r.articles.map(function (a) { return '<a href="'+href+encodeURIComponent(a.aid)+'">'+esc(a.label)+'</a>'; }).join('، ')+'</span></div></article>';
+          '<div class="gl-source"><span class="cat-note">'+esc(r.title)+'</span><span>'+r.articles.map(function (a) { return '<a href="'+href+encodeURIComponent(a.aid)+'">'+esc(a.label)+'</a>'; }).join('، ')+'</span></div>'+
+          (r.repealed ? '<p class="gl-repealed">قانون ملغى — '+esc(r.lawStatus.replace(/^\s*ملغى\s*[—-]?\s*/,''))+'</p>' : '')+'</article>';
       }).join('') : '<div class="notice"><div>لا توجد نتيجة. جرّب كلمة أقصر أو اختر كل الفروع.</div></div>';
     }
     if (initialCat) cat.value = initialCat;

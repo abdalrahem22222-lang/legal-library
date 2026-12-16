@@ -544,6 +544,7 @@
     { name: 'الصيغ والعقود', href: 'forms.html', icon: 'doc' },
     { name: 'الإجراءات والأوراق', href: 'procedures.html', icon: 'stamp' },
     { name: 'ركن الطلاب — ملخصات وأدوات', href: 'students.html', icon: 'users' },
+    { name: 'مواد الكليات', href: 'faculty-subjects.html', icon: 'books' },
     { name: 'القاموس القانوني', href: 'glossary.html', icon: 'book' },
     { name: 'بوابة المحامي المبتدئ', href: 'beginner.html', icon: 'stamp' },
     { name: 'مراجع المحامين', href: 'references.html', icon: 'doc' },

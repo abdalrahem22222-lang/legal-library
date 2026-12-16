@@ -1,5 +1,5 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-15f8e8b3c0';
+const CACHE = 'legal-library-ff75e9401d';
 const ASSETS = [
   "./manifest.webmanifest",
   "./404.html",
@@ -35,6 +35,7 @@ const ASSETS = [
   "./assets/js/international.js",
   "./assets/js/laws-data.js",
   "./assets/js/library.js",
+  "./assets/js/morath-articles.js",
   "./assets/js/morath-engine.js",
   "./assets/js/morath-fields.js",
   "./assets/js/morath-ui.js",
@@ -54,6 +55,7 @@ const ASSETS = [
   "./assets/js/studycases-data.js",
   "./assets/js/summaries.js",
   "./assets/js/synonyms-data.js",
+  "./assets/js/wasiya-article.js",
   "./beginner.html",
   "./books.html",
   "./calculators.html",

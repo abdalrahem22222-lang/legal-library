@@ -77,12 +77,27 @@
   window.MORATH_UI_READ = read;
 
   /* ---------- العرض ---------- */
+  /* نصوص المواد المرجعية للحالة اللي محتاجة مراجعة — من بيانات القانون، مش مكتوبة هنا */
+  function artTexts(list) {
+    var DB = (typeof window !== 'undefined' && window.MORATH_ART) || null;
+    if (!DB || !list || !list.length) return '';
+    var AR = '٠١٢٣٤٥٦٧٨٩';
+    function norm(n) { return String(n).replace(/[٠-٩]/g, function (c) { return String(AR.indexOf(c)); }); }
+    return list.map(function (n) {
+      var a = DB[norm(n)] || DB[String(n)];
+      if (!a || !a.text) return '';
+      return '<div class="sum-law" style="margin-top:8px"><p class="cat-note" style="margin:0 0 4px"><b>' + esc(a.label) + ':</b></p>' +
+        '<p style="font-size:13.5px;line-height:1.95;margin:0">' + esc(a.text) + '</p></div>';
+    }).join('');
+  }
+
   function flagsHtml(res) {
     return res.flags.map(function (f) {
       return '<div class="m-flag">' +
         '<div class="m-flag__title">' + esc(f.title) + ' <span class="chip chip--gold">محتاجة مراجعة بشرية</span></div>' +
         '<p>' + esc(f.reason) + '</p>' +
         (f.articles.length ? '<p class="cat-note">المواد: ' + f.articles.map(artLink).join('،&nbsp;') + '</p>' : '') +
+        artTexts(f.articles) +
       '</div>';
     }).join('');
   }

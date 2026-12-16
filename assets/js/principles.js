@@ -8,6 +8,14 @@
   function ar(v) { return String(v == null ? '' : v).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+
+  /* الأعداد المذكورة في النص من البيانات نفسها */
+  (function () {
+    var E2 = P.entries || [];
+    var withRefs = E2.filter(function (e) { return (e.article_refs || []).length; }).length;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pr="total"]'), function (el) { el.textContent = ar(E2.length); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pr="withrefs"]'), function (el) { el.textContent = ar(withRefs); });
+  })();
   var state = { court: '', topic: '', q: '', shown: 40 };
   var E = P.entries || [];
 

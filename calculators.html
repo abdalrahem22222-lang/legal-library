@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=15f8e8b3c0">
+<link rel="stylesheet" href="assets/css/style.css?v=ff75e9401d">
 </head>
 <body data-page="calculators">
 
@@ -44,6 +44,7 @@
     <nav class="nav" aria-label="التنقل الرئيسي">
       <a href="index.html">الرئيسية</a>
       <a href="search.html?cat=laws">التشريعات</a>
+      <a href="services.html">خدمات للطلبة</a>
       <a href="cases.html">أنواع القضايا</a>
       <a href="forms.html">الصيغ</a>
       <a href="procedures.html">الإجراءات</a>
@@ -115,7 +116,7 @@
       <div id="fee-fixed" style="margin-top:14px"></div>
       <div id="fee-routes" style="margin-top:18px"></div>
       <p class="cat-note">الحاسبة تعرض الرسم النسبي على قيمة الدعوى وما يقيده الحد الأقصى، ولا تحسب رسوم التنفيذ ولا الرسوم الجنائية ولا الرسوم أمام مجلس الدولة ولا رسم التوثيق ولا مصاريف النشر واللصق. وتقدير رسم دعاوى الإفلاس والصلح الواقي يخضع للمادتين ٧٥ و٧٦، فلا تحسبه الحاسبة.</p>
-      <p class="cat-note">والقاعدة الأخيرة في المادة ٩: إذا حكم في الدعوى بأكثر من قيمتها سُوّي الرسم على أساس ما حكم به، فإذا أدخلت مبلغاً محكوماً به أكبر من قيمة الدعوى حسبت الحاسبة الرسم عليه.</p>
+      <p class="cat-note">والقاعدة الأخيرة في المادة ٩: «وفي جميع الأحوال، يسوى الرسم على أساس ما حكم به». فإذا أدخلت المبلغ المحكوم به، حسبت الحاسبة الرسم عليه سواء كان أقل من قيمة الدعوى أو أكثر، وعرضت الفرق بينه وبين الرسم المستحق على قيمة الدعوى: إن كان الرسم المدفوع وقت رفع الدعوى أكبر من رسم المحكوم به فالفارق يُرد، وإن كان أقل يُستكمل.</p>
     </div>
 
     <h2 class="about-h2" style="margin-top:26px">حاسبة المواعيد القانونية مع العطلات</h2>
@@ -248,7 +249,13 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span><a href="offline.html">النسخة الأوفلاين</a> — تعمل من غير إنترنت.</span>
+
+
+
+
+
+
+
       <span>© ٢٠٢٦ المكتبة القانونية المصرية — إعداد عبد الرحيم البدري.</span>
       <span>تصميم وتطوير: <a href="about.html">عبد الرحيم البدري</a> · <span dir="ltr">Abdalrhym Albadry</span></span>
       <span>مستوى التحقق ومصدر كل نص مبيّن مع المادة.</span>
@@ -256,14 +263,14 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=15f8e8b3c0"></script>
-<script src="assets/js/aids.js?v=15f8e8b3c0"></script>
-  <script src="assets/js/docs.js?v=15f8e8b3c0"></script>
-  <script src="assets/js/holidays-data.js?v=15f8e8b3c0"></script>
-  <script src="assets/js/deadlines.js?v=15f8e8b3c0"></script>
-  <script src="assets/js/nav-sections.js?v=15f8e8b3c0"></script>
-  <script src="assets/js/app.js?v=15f8e8b3c0"></script>
-<script src="assets/js/pwa.js?v=15f8e8b3c0" defer></script>
+<script src="assets/js/library.js?v=ff75e9401d"></script>
+<script src="assets/js/aids.js?v=ff75e9401d"></script>
+  <script src="assets/js/docs.js?v=ff75e9401d"></script>
+  <script src="assets/js/holidays-data.js?v=ff75e9401d"></script>
+  <script src="assets/js/deadlines.js?v=ff75e9401d"></script>
+  <script src="assets/js/nav-sections.js?v=ff75e9401d"></script>
+  <script src="assets/js/app.js?v=ff75e9401d"></script>
+<script src="assets/js/pwa.js?v=ff75e9401d" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -389,15 +396,28 @@
       if (v > 1000000000) { out.textContent = 'القيمة المدخلة أكبر من أن تعرضها الحاسبة.'; st.textContent = ''; return; }
       var jraw = (jIn && jIn.value || '').trim();
       var j = jraw ? parseFloat(jraw) : 0;
-      var base = v, extra = '';
-      if (!isNaN(j) && j > v) {
-        base = j;
-        extra = '<div>المبلغ المحكوم به أكبر من قيمة الدعوى، والرسم يسوى على أساس ما حكم به (المادة ٩).</div>';
+      var base = v, extra = '', settled = false;
+      if (!isNaN(j) && j > 0) {
+        /* المادة ٩: «وفي جميع الأحوال، يسوى الرسم على أساس ما حكم به» — الأساس هو المحكوم به أخفض أو أعلى */
+        base = j; settled = true;
+        extra = '<div>المبلغ المحكوم به ' + money(j) + ' جنيه، والرسم يُسوّى على أساسه في جميع الأحوال، أخفض من قيمة الدعوى أو أعلى (المادة ٩).</div>';
       }
       var r = relFee(base);
       var c = capFor(base);
       var final = Math.min(r.fee, c.cap);
       out.innerHTML = 'الرسم النسبي التقديري: <b>' + money(final) + ' جنيه</b>';
+      if (settled) {
+        var rc = relFee(v), cc = capFor(v), feeClaim = Math.min(rc.fee, cc.cap);
+        var diff = feeClaim - final;
+        if (diff > 0) {
+          extra += '<div>الرسم المستحق على قيمة الدعوى ' + money(feeClaim) + ' جنيه، والمستحق على المحكوم به ' + money(final) + ' جنيه، فالفارق ' + money(diff) + ' جنيه يُرد.</div>';
+        } else if (diff < 0) {
+          extra += '<div>الرسم المستحق على قيمة الدعوى ' + money(feeClaim) + ' جنيه، والمستحق على المحكوم به ' + money(final) + ' جنيه، فالفارق ' + money(-diff) + ' جنيه يُستكمل.</div>';
+        } else {
+          extra += '<div>الرسم على المحكوم به مثل الرسم على قيمة الدعوى، فمفيش فرق يُرد أو يُستكمل.</div>';
+        }
+        extra += '<div class="cat-note">التسوية على أساس المحكوم به يقدرها قلم الكتاب عند إصدار الحكم، والحاسبة بتعرض الفرق تقديريًا.</div>';
+      }
       var html = '<div>قيمة يُحسب عليها الرسم: ' + money(base) + ' جنيه</div>' + r.steps.map(function (x) { return '<div>' + x + '</div>'; }).join('');
       if (r.fee > c.cap) {
         html += '<div>الحد الأقصى لهذه القيمة ' + money(c.cap) + ' جنيه (المادة ٩)، والرسم النسبي ' + money(r.fee) + ' جنيه، فأُخذ الحد الأقصى.</div>';
@@ -445,5 +465,7 @@
     }
   })();
   </script>
+<script src="assets/js/offline-manifest.js?v=ff75e9401d"></script>
+<script src="assets/js/offline-prep.js?v=ff75e9401d"></script>
 </body>
 </html>

@@ -532,6 +532,7 @@
 
   /* ---------- قائمة جانبية على كل الصفحات ---------- */
   var MENU_SECTIONS = [
+    { name: 'خدمات للطلبة', href: 'services.html', icon: 'book' },
     { name: 'كل القوانين', href: 'laws.html', icon: 'books' },
     { name: 'شروح القوانين', href: 'summaries.html', icon: 'pen' },
     { name: 'سجل القوانين', href: 'laws-index.html', icon: 'list' },
@@ -542,7 +543,7 @@
     { name: 'أنواع القضايا', href: 'cases.html', icon: 'gavel' },
     { name: 'الصيغ والعقود', href: 'forms.html', icon: 'doc' },
     { name: 'الإجراءات والأوراق', href: 'procedures.html', icon: 'stamp' },
-    { name: 'ركن الطلاب', href: 'students.html', icon: 'users' },
+    { name: 'ركن الطلاب — ملخصات وأدوات', href: 'students.html', icon: 'users' },
     { name: 'القاموس القانوني', href: 'glossary.html', icon: 'book' },
     { name: 'بوابة المحامي المبتدئ', href: 'beginner.html', icon: 'stamp' },
     { name: 'مراجع المحامين', href: 'references.html', icon: 'doc' },
@@ -896,6 +897,24 @@
     });
   }
 
+  /* فهرس التعديلات: مستخرج من ملاحظات المواد نفسها في البيانات — القانون المعدِّل وتاريخه وعدد مواده */
+  function amendIndexHtml(d) {
+    var ld = (window.LAW_DATA || {})[d.id] || {};
+    var list = (ld.meta && ld.meta.amendIndex) || [];
+    if (!list.length) return '';
+    var rows = list.map(function (a) {
+      return '<li>' + escapeHtml(a.law) +
+        (a.date ? ' — الجريدة الرسمية ' + escapeHtml(a.date) : ' — التاريخ مش منشور مع المادة') +
+        ' — ' + cntAr(a.count, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') +
+        (a.first ? '، <a href="#' + a.first.aid + '">ابدأ من المادة ' + toArabicDigits(a.first.n) + '</a>' : '') +
+        '</li>';
+    }).join('');
+    return '<details class="notice" style="margin-top:12px"><summary><b>التعديلات المنشورة في المكتبة (' +
+      toArabicDigits(list.length) + ')</b></summary>' +
+      '<p style="margin:10px 0 0;line-height:2">كل سطر قانون عدّل مواد القانون ده، وتاريخ نشره، وعدد المواد اللي اتعدلت بيه، ولينك أول مادة معدلة. والبيانات دي متجمعة من ملاحظات المواد نفسها، مش من قايمة خارجية.</p>' +
+      '<ul style="margin:8px 0 0;padding-inline-start:18px;line-height:2">' + rows + '</ul></details>';
+  }
+
   function renderDocument() {
     var params = new URLSearchParams(location.search);
     var d = doc(params.get('id')) || L.documents[0];
@@ -933,6 +952,7 @@
         return '<div><dt>الشروح</dt><dd>' + toArabicDigits((d.articles || []).length) + ' ' + escapeHtml(explainLabel(d)) + '</dd></div>';
       })() +
       '</dl>' +
+      amendIndexHtml(d) +
       '<div class="doc-actions">' +
         '<button class="btn btn--ghost btn--sm" id="btn-print">' + icon('print') + ' طباعة / PDF</button>' +
         '<button class="btn btn--ghost btn--sm" id="btn-copy-doc">' + icon('link') + ' نسخ رابط المستند</button>' +

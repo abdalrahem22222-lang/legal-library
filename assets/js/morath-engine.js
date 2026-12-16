@@ -142,6 +142,10 @@
       return { ok:true, presentable:false, rows:[], flags:flags, needsReview:true };
     }
     if (!art) return failure('اختر الحالة الخاصة أولاً.');
+    /* تضييق مقصود: الحمل موقوف على تمثيل صحيح للقرابة، فما بيتحسبش آليًا. */
+    if (opt.type === 'pregnancy') {
+      return review('الحمل حالة موقوفة تحتاج مراجعة بشرية: نصيب المولود يتوقف على اتضاح حاله (المواد ٤٢–٤٤)، وعلى تصنيف قرابته لو كان من فرع بنت (المادتان ٣١ و٣٢).');
+    }
     var clean = Object.assign({}, inp, {special:null});
     var estate = clean.estate != null && clean.estate !== '' ? Number(clean.estate) : null;
     function count(k) { return Math.max(0, Math.min(HEIRS.filter(function (h) { return h.key === k; })[0].max, parseInt(clean[k], 10) || 0)); }
@@ -193,6 +197,8 @@
           var within = elapsed(270);
           if (within == null) return failure('أدخل عدد الأيام من وفاة المورث حتى الولادة الحية.');
           if (within) return append(raw(), 'استحقاق من جهة الأم (م٤٧ وم٤٣)');
+          /* المادة ٤٧ بتحيل لمدتي المادة ٤٣ كلتيهم: ٢٧٠ يوم، و٣٦٥ يوم لو كانت الأم في عدة وفاة أو فرقة. */
+          return review('الولادة بعد ٢٧٠ يومًا: المادة ٤٧ بتحيل لمدتي المادة ٤٣ كلتيهم (٢٧٠ يومًا، و٣٦٥ يومًا لو كانت الأم في عدة وفاة أو فرقة وقت وفاة المورث). الحالة محتاجة تحديد حالة العدة ومراجعة مختص.');
         }
       } else if (opt.route !== 'father') return failure('حدد هل صلة الإرث من جهة الأم أم من جهة الأب.');
       var without = {}; without[k] = count(k) - 1;
@@ -310,6 +316,12 @@
     if (!kin) return { ok: false, message: 'تحقق من طرق القرابة وأرقام الأشخاص والدرجات.', rows: [], flags: [], needsReview: false };
     if (!present.length && !kin.length) {
       return { ok: false, message: 'لم تُحدَّد وارث.', rows: [], flags: [], needsReview: false };
+    }
+    /* تضييق مقصود: مسارات القرابة غير المباشرة (ذوو الأرحام) مش مدعومة للحساب الآلي.
+       التصنيف في الحالات دي محتاج مراجعة بشرية، وأحسن من رقم ممكن يطلع غلط. */
+    if (kin.length) {
+      flag(flags, 'قرابة غير مباشرة (ذوو الأرحام)', 'الحاسبة بتغطي الحالات المباشرة المعتادة. أي قرابة غير مباشرة — زي حفيد من بنت متوفاة، أو أولاد بنت — محتاجة تصنيف ومراجعة مع مختص، فمفيش رقم آلي هنا.', ['٣١', '٣٢', '٣٣', '٣٤', '٣٥', '٣٦', '٣٧', '٣٨']);
+      return { ok: true, presentable: false, rows: [], flags: flags, needsReview: true };
     }
 
     /* موانع الإرث — م٥، م٦ */

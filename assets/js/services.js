@@ -124,7 +124,7 @@
       var groups = [
         { track: 'sharia', label: 'كليات الشريعة والقانون (الأزهر)' },
         { track: 'law', label: 'كليات الحقوق الحكومية' },
-        { track: 'private', label: 'كليات الحقوق في الجامعات الخاصة' }
+        { track: 'private', label: 'كليات الحقوق في الجامعات الخاصة (قائمة غير كاملة)' }
       ];
       var uniTabs = '<select id="bk-uni" aria-label="اختر الجامعة والكلية" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(13,74,65,.25);background:#fff;font:inherit">' +
         groups.map(function (g) {

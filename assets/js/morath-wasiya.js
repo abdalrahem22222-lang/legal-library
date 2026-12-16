@@ -20,13 +20,35 @@
     if (!E) return { kind: 'error', message: 'تعذر تحميل محرك الحساب.' };
     var input = inp || {};
     if (input.special) return { kind: 'special' };
+    /* المادة ٧٦ بتشمل «مات معه ولو حكمًا» (الغرقى والهدمى) — الحالة دي محتاجة مراجعة، مفيش رقم آلي. */
+    if (input.simultaneous === 'yes' || input.simultaneous === 'unknown') {
+      return { kind: 'simultaneous', uncertain: input.simultaneous === 'unknown' };
+    }
     var base = E.compute(input);
     if (!base.ok) return { kind: 'error', message: base.message || 'تحقق من بيانات الورثة الأول.' };
     if (base.needsReview || base.presentable === false) return { kind: 'review', flags: base.flags || [] };
-    /* الفرع وارث بس لو حالته وارث فعلًا — الصف المحجوب مش دليل وراثة. */
-    var heirBranch = (base.rows || []).some(function (r) {
-      return (r.key === 'grandson' || r.key === 'granddaughter') && r.status !== 'محجوب' && r.share && r.share.n > 0;
+    /* الفرع وارث بس لو حالته وارث فعلًا — الصف المحجوب مش دليل وراثة.
+       الفحص على كل أصناف فرع الولد: الحفيد والحفيدة، وأي طريق قرابة من الصنف الأول
+       (فروع المتوفى من ذوي الأرحام) زي ابن البنت المتوفاة. المادة ٧٦ بتشترط الفرع «غير وارث». */
+    var branchKin = Object.create(null);
+    (Array.isArray(input.kin) ? input.kin : []).forEach(function (x, i) {
+      if (!x) return;
+      if (Number(x.class) !== 1) return;
+      branchKin[String(x.id == null || x.id === '' ? i + 1 : x.id)] = true;
     });
+    function isBranchRow(r) {
+      if (!r) return false;
+      if (r.key === 'grandson' || r.key === 'granddaughter') return true;
+      if (String(r.key).indexOf('kin-') === 0) return !!branchKin[String(r.key).slice(4)];
+      return false;
+    }
+    function rowShare(r) {
+      return (r && r.status !== 'محجوب' && r.share && r.share.n > 0) ? (r.share.n / r.share.d) : 0;
+    }
+    var branchRows = (base.rows || []).filter(isBranchRow);
+    /* مفيش فرع مستحق في المدخلات: المادة ٧٦ بتجعل الوصية لفرع الابن/البنت المتوفاة، مش لمجرد إن الولد مات. */
+    if (!branchRows.length) return { kind: 'nobranch' };
+    var heirBranch = branchRows.some(function (r) { return rowShare(r) > 0; });
     if (heirBranch) return { kind: 'branch' };
     var key = type === 'son' ? 'son' : 'daughter';
     var inp2 = {};
@@ -41,7 +63,12 @@
     var per = E.frac(row.share.n, row.share.d * row.count);
     var third = E.frac(1, 3);
     var capped = E.cmp(per, third) > 0;
-    return { kind: 'number', per: per, mand: capped ? third : per, capped: capped, third: third };
+    var mand = capped ? third : per;
+    /* حارس أخير: مفيش حساب يطلع مجموعه أكبر من التركة. لو حصل، بنرفض ونقول السبب بدل ما نعرض رقم. */
+    var branchTaken = branchRows.reduce(function (t, r) { return t + rowShare(r); }, 0);
+    if (branchTaken > 0) return { kind: 'branch' };
+    if (branchTaken + (mand.n / mand.d) > 1 + 1e-9) return { kind: 'over', mand: mand };
+    return { kind: 'number', per: per, mand: mand, capped: capped, third: third };
   }
 
   /* ---------- واجهة الصفحة ---------- */
@@ -49,6 +76,7 @@
     var E = (typeof window !== 'undefined') ? window.MORATH : null;
     var box = document.getElementById('w-out');
     var sel = document.getElementById('w-type');
+    var simSel = document.getElementById('w-simultaneous');
     var form = document.getElementById('m-form');
     if (!E || !box || !sel || !form) return;
 
@@ -89,12 +117,31 @@
       var type = sel.value;
       if (!type) { box.innerHTML = ''; return; }
       var inp = readInput();
+      inp.simultaneous = simSel ? (simSel.value || '') : '';
       var res = evaluate(E, inp, type);
       if (res.kind === 'error') { box.innerHTML = notice(esc(res.message)); return; }
       if (res.kind === 'special') { box.innerHTML = notice('فيه حالة خاصة مختارة في الحاسبة (المواد ٤٢–٤٧). الحالات دي بتتحسب لوحدها، والوصية الواجبة مش بتتحسب معاها آليًا.'); return; }
       if (res.kind === 'review') { box.innerHTML = reviewHtml(res.flags); return; }
       if (res.kind === 'branch') {
-        box.innerHTML = notice('فرع الولد اللي مات وارث في الحالة دي. الوصية الواجبة مشروطة في المادة ٧٦ بأن يكون الفرع <b>غير وارث</b>، فالحاسبة مش بتحسبها هنا — راجعها مع محامٍ.');
+        box.innerHTML = notice('فرع الولد اللي مات وارث في الحالة دي — حفيدًا كان أو حفيدة، أو قريبًا من فروع المتوفى من ذوي الأرحام زي ابن البنت. الوصية الواجبة مشروطة في المادة ٧٦ بأن يكون الفرع <b>غير وارث</b>، فالحاسبة مش بتحسبها هنا — <a href="document.html?id=law-71-1946#a٧٦">راجع المادة ٧٦</a>.');
+        return;
+      }
+      if (res.kind === 'simultaneous') {
+        var art = (typeof window !== 'undefined' && window.WASIYA_A76) || null;
+        var htmlSim = notice('المادة ٧٦ بتشمل الولد اللي مات <b>مع</b> المورث ولو حكمًا (زي الغرقى والهدمى)، والحالة دي محتاجة مراجعة بشرية، فالحاسبة مش بتطلع رقم لوحدها — راجع المادة مع مختص.');
+        if (art) {
+          htmlSim += '<div class="sum-law" style="margin-top:10px"><p class="cat-note" style="margin:0 0 6px"><b>' + esc(art.label) + ' من قانون الوصية ٧١ لسنة ١٩٤٦:</b></p>' +
+            '<p style="font-size:14px;line-height:1.95;margin:0">' + esc(art.text) + '</p></div>';
+        }
+        box.innerHTML = htmlSim;
+        return;
+      }
+      if (res.kind === 'nobranch') {
+        box.innerHTML = notice('مفيش فرع مستحق في المدخلات، فمفيش وصية واجبة. المادة ٧٦ بتجعل الوصية <b>لفرع</b> الابن أو البنت اللي مات قبل المورث، مش للابن أو البنت نفسهم — أدخل أولاد الابن في قائمة الورثة، وأولاد البنت في طرق القرابة، وبعدها احسب. <a href="document.html?id=law-71-1946#a٧٦">راجع المادة ٧٦</a>.');
+        return;
+      }
+      if (res.kind === 'over') {
+        box.innerHTML = notice('الحساب في الحالة دي بيعدي التركة، فالحاسبة مش هتعرض رقم. الوصية الواجبة بتتحدد بحدود المادة ٧٦ (الفرع غير وارث، وفي حدود ثلث التركة) — <a href="document.html?id=law-71-1946#a٧٦">راجع المادة ٧٦</a> مع محامٍ.');
         return;
       }
       if (res.kind === 'unknown') {
@@ -110,7 +157,7 @@
       if (inp.estate != null && isFinite(inp.estate)) html += ' = <b>' + money(inp.estate * E.toNum(mand)) + ' جنيه</b>';
       html += res.capped ? ' — والنصيب أكبر من الثلث، فاتحدد بالثلث.' : ' — والنصيب أقل من الثلث، فبتتحدد بنصيب الولد.';
       html += '</p>';
-      html += '<p class="cat-note" style="margin:8px 0 0">الوصية الواجبة بتخرج من التركة قبل قسمتها على الورثة، وبتتقدم على غيرها من الوصايا (المادة ٧٨). والحاسبة مش بتعيد توزيع الباقي على الورثة بعد خصمها، ومش بتحسب وصية اختيارية. ولو الميت كان أوصى للفرع بأقل من نصيبه بتكمّل له (المادة ٧٧).</p>';
+      html += '<p class="cat-note" style="margin:8px 0 0">الوصية الواجبة بتخرج من التركة قبل قسمتها على الورثة، وبتتقدم على غيرها من الوصايا (المادة ٧٨). والحاسبة مش بتعيد توزيع الباقي على الورثة بعد خصمها، ومش بتحسب وصية اختيارية. والرقم ده منفصل عن جدول الأنصبة، ومش قسمة نهائية للتركة — راجعها مع مختص. ولو الميت كان أوصى للفرع بأقل من نصيبه بتكمّل له (المادة ٧٧).</p>';
       html += '<p class="cat-note" style="margin:6px 0 0">والحساب ده على أساس إن الميت ما كانش أعطى الفرع حاجة بغير عوض؛ ولو كان أعطاه، المادة ٧٦ بتخصم اللي أخده وتكمّل الباقي.</p>';
       html += '<p class="cat-note" style="margin:6px 0 0">الأساس: <a href="document.html?id=law-71-1946#a٧٦">المادة ٧٦</a> و<a href="document.html?id=law-71-1946#a٧٧">٧٧</a> و<a href="document.html?id=law-71-1946#a٧٨">٧٨</a> و<a href="document.html?id=law-71-1946#a٧٩">٧٩</a> من قانون الوصية ٧١ لسنة ١٩٤٦.</p>';
       html += '</div>';
@@ -120,6 +167,7 @@
     form.addEventListener('input', render);
     form.addEventListener('change', render);
     sel.addEventListener('change', render);
+    if (simSel) simSel.addEventListener('change', render);
     window.setTimeout(render, 300);
     return render;
   }

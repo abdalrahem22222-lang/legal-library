@@ -1,5 +1,5 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-d12e3c500d';
+const CACHE = 'legal-library-15f8e8b3c0';
 const ASSETS = [
   "./manifest.webmanifest",
   "./404.html",
@@ -20,6 +20,7 @@ const ASSETS = [
   "./assets/js/aids.js",
   "./assets/js/app.js",
   "./assets/js/beginner.js",
+  "./assets/js/books-data.js",
   "./assets/js/catalogue-data.js",
   "./assets/js/catalogue.js",
   "./assets/js/deadlines.js",
@@ -48,6 +49,8 @@ const ASSETS = [
   "./assets/js/pwa.js",
   "./assets/js/questions-bank.js",
   "./assets/js/references.js",
+  "./assets/js/services-data.js",
+  "./assets/js/services.js",
   "./assets/js/studycases-data.js",
   "./assets/js/summaries.js",
   "./assets/js/synonyms-data.js",
@@ -69,15 +72,17 @@ const ASSETS = [
   "./morath-calc.html",
   "./morath.html",
   "./offline.html",
-  "./parked/services/services-data.js",
+  "./parked/services/assets/js/books-data.js",
+  "./parked/services/assets/js/services-data.js",
+  "./parked/services/assets/js/services.js",
   "./parked/services/services.html",
-  "./parked/services/services.js",
   "./principles-archive.html",
   "./principles.html",
   "./problem.html",
   "./procedures.html",
   "./references.html",
   "./search.html",
+  "./services.html",
   "./students.html",
   "./summaries.html"
 ];

@@ -1858,10 +1858,11 @@
           '<span class="branch-tag">' + escapeHtml(b.short) + '</span>' +
           '<span class="chip chip--ghost">' + escapeHtml(f.kind) + '</span>' +
           '<span class="chip chip--ghost">' + escapeHtml(f.level) + '</span>' +
-          '' +
+          (f.pending ? '<span class="chip chip--demo">قيد التجميع</span>' : '') +
         '</div>' +
         '<h2 class="form-card__title">' + escapeHtml(f.title) + '</h2>' +
         '<p class="form-card__desc">' + escapeHtml(f.desc) + '</p>' +
+        (f.pending ? '<p class="cat-note" style="margin:-4px 0 8px">' + escapeHtml(f.pendingReason || 'الصيغة لسه قيد التجميع') + '</p>' : '') +
         (f.use ? '<div class="form-use"><h3>متى تستخدمها</h3><p>' + escapeHtml(f.use) + '</p></div>' : '') +
         (f.wrong ? '<div class="form-use form-use--warn"><h3>متى تكون الأداة الغلط</h3><p>' + escapeHtml(f.wrong) + '</p></div>' : '') +
         '<div class="form-tools">' +

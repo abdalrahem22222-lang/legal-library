@@ -1344,3 +1344,159 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .sv-order{display:inline-block;padding:11px 18px;border-radius:10px;background:#0d4a41;color:#f6f1e3;text-decoration:none;font-weight:700;font-size:14.5px}
 .sv-pay h2,.sv-limits h2{margin:0 0 8px;font-size:16px}
 .sv-limits ul{margin:0;padding:0 18px 0 0;line-height:1.9;font-size:14px}
+
+/* ============================================================
+   هوية الواجهة — أخضر غامق + ذهبي + ورق كريمي
+   طبقة تُحمَّل بعد style.css وتعيد ضبط الألوان والخطوط والأسطح.
+   لا تغيّر أي نص أو بيانات.
+   ============================================================ */
+
+:root{
+  --paper:#F7F3EA;
+  --paper-2:#EFE7D6;
+  --card:#FFFCF4;
+  --ink:#10241D;
+  --ink-2:#3B4E46;
+  --ink-3:#7C8983;
+  --brand:#0E3A2E;
+  --brand-2:#15543F;
+  --brand-deep:#0A2A21;
+  --brand-soft:#E8EFE6;
+  --gold:#B08A45;
+  --gold-2:#D9B872;
+  --gold-soft:#F3E8CF;
+  --line:#E3DAC6;
+  --line-2:#D2C6AD;
+  --radius:16px;
+  --radius-lg:22px;
+  --shadow:0 2px 4px rgba(16,36,29,.05), 0 24px 48px -34px rgba(16,36,29,.55);
+  --font-display:'Naskh','Noto Naskh Arabic',Georgia,serif;
+  --font-ui:'SansA','Noto Sans Arabic',system-ui,sans-serif;
+  --font-body:'SansA','Noto Sans Arabic',system-ui,sans-serif;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-ui)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+::selection{background:var(--gold-soft);color:var(--ink)}
+
+/* ---------- الشريط العلوي والهيدر ---------- */
+.topbar{background:var(--brand-deep);color:#C3D4C9;font-size:12px;border-bottom:1px solid rgba(217,184,114,.16)}
+.topbar a{color:#EBD9B0;text-decoration-color:rgba(235,217,176,.45)}
+.site-header{background:var(--brand);color:#F5F0E3;border-bottom:1px solid rgba(217,184,114,.24);position:sticky;top:0;z-index:60}
+.brand{color:#FAF6EA}
+.brand small{color:#A7BFB1}
+.brand__mark{background:rgba(217,184,114,.13);border:1px solid rgba(217,184,114,.45);border-radius:12px}
+.brand__mark svg{stroke:#E7CD93}
+.nav a{color:#D3E0D6}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a[aria-current="page"]{background:rgba(217,184,114,.18);color:#F4E3BE;font-weight:600}
+.icon-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#F1EBDE;border-radius:12px}
+.icon-btn:hover{background:rgba(255,255,255,.13);border-color:rgba(217,184,114,.45)}
+.site-header .searchbox__field{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#F1EBDE}
+.site-header .searchbox__field input{color:#FFF9EC}
+.site-header .searchbox__field input::placeholder{color:#A7BFB1}
+.site-header .searchbox__field svg{color:#C8D8CD}
+
+/* ---------- أزرار وشارات ---------- */
+.btn{background:var(--gold);color:#1C1509;border:1px solid #8E6C2E;border-radius:12px;font-weight:600;
+  box-shadow:0 10px 22px -14px rgba(176,138,69,.9);transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+.btn:hover{background:#C29A52;box-shadow:0 14px 26px -14px rgba(176,138,69,.95)}
+.btn:active{transform:translateY(1px)}
+.btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2);box-shadow:none}
+.btn--ghost:hover{background:var(--paper-2)}
+.site-header .btn--ghost{color:#F1EBDE;border-color:rgba(255,255,255,.3)}
+.chip{background:var(--brand-soft);color:#14503C;border:1px solid #D5E2D8;font-weight:500}
+.chip--gold{background:var(--gold-soft);color:#6B4E1E;border-color:#E4D3AE}
+.chip--ghost{background:transparent;border:1px solid var(--line-2);color:var(--ink-2)}
+
+/* ---------- رأس الصفحة الداخلي ---------- */
+.doc-head,.search-hero{background:linear-gradient(180deg,#FBF7EE,#F7F3EA);border-bottom:1px solid var(--line)}
+.crumbs{color:var(--ink-3)}
+.crumbs a:hover{color:var(--gold)}
+.doc-title{font-family:var(--font-display);font-weight:700;font-size:31px;line-height:1.42;letter-spacing:0;margin:0 0 8px}
+.doc-sub{font-family:var(--font-ui);font-size:15px;line-height:1.9;color:var(--ink-2)}
+
+/* ---------- الرئيسية: هيرو غامق ---------- */
+.welcome{background:var(--paper);padding-bottom:8px}
+.welcome .hero{background:var(--brand);color:#F6F1E4;padding:30px 0 26px;border-bottom:1px solid rgba(217,184,114,.28)}
+.welcome h1{font-family:var(--font-display);font-weight:700;font-size:42px;line-height:1.28;margin:0 0 20px;color:#FFF9EC;letter-spacing:0}
+.hero-search{display:flex;gap:8px;margin:0 0 24px}
+.hero-search__in{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;
+  color:#FFF9EC;font-family:var(--font-ui);font-size:15px;padding:14px 16px;outline:none}
+.hero-search__in::placeholder{color:#AFC5B8}
+.hero-search__in:focus{border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(217,184,114,.16)}
+.hero-search__go{border:0;border-radius:14px;background:var(--gold);color:#1C1509;font-family:var(--font-ui);
+  font-weight:700;font-size:15px;padding:0 22px;cursor:pointer;transition:background .16s ease,transform .16s ease}
+.hero-search__go:hover{background:#C29A52}
+.hero-search__go:active{transform:translateY(1px)}
+
+/* الأرقام عناصر تصميم لا كروت */
+.welcome-stats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.welcome-stats li{padding:16px 4px 4px;border-inline-start:1px solid rgba(255,255,255,.1)}
+.welcome-stats li:first-child{border-inline-start:0;padding-inline-start:0}
+.welcome-stats b{display:block;font-family:var(--font-display);font-weight:700;font-size:40px;line-height:1.05;color:#F0DCAE;font-variant-numeric:tabular-nums}
+.welcome-stats span{display:block;margin-top:4px;font-size:11.5px;color:#AFC5B8}
+
+/* كروت المحتوى على الورق */
+.intro-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px 17px;box-shadow:var(--shadow)}
+.intro-card + .intro-card{margin-top:12px}
+.intro-card h2{font-family:var(--font-display);font-size:20px;margin:0 0 8px}
+.welcome-contents{margin-top:24px}
+.welcome-contents h2{font-family:var(--font-display);font-size:22px;margin:0 0 10px}
+.welcome-list li a{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:none;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.welcome-list li a:hover{transform:translateY(-1px);border-color:var(--line-2);box-shadow:var(--shadow)}
+.welcome-cta{background:var(--brand);color:#F7F2E6;border-radius:14px;font-weight:600;box-shadow:var(--shadow)}
+.welcome-cta:hover{background:var(--brand-2)}
+.small-note{color:var(--ink-3)}
+
+/* ---------- أسطح عامة ---------- */
+.card,.ref-card,.tool,.pr-card,.doc-row,.index-card,.notice,.summary,.vsum,.proc-card,.proc-box,.form-doc,.qb-art{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card,.ref-card,.tool,.doc-row{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.tool:hover,.ref-card:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.filter{background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--ink-2)}
+.filter:hover{border-color:var(--gold);color:var(--ink)}
+.filter.is-on{background:var(--brand);border-color:var(--brand);color:#F7F2E6;font-weight:600}
+.about-h2{font-family:var(--font-display);font-size:20px}
+.index-card h3{color:var(--brand)}
+.index-list a:hover{color:var(--gold)}
+
+/* ---------- صفحة المادة: قراءة مريحة ---------- */
+.article-body{font-size:17px;line-height:1.95}
+.article p,.article li,.pr-text{font-size:17px;line-height:1.95}
+.article{padding-block:22px;border-bottom:1px solid var(--line)}
+.doc-actions .btn{font-weight:600}
+.doc-nav a{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.doc-nav a:hover{border-color:var(--gold)}
+
+/* ---------- الفوتر ---------- */
+.site-footer{background:var(--brand-deep);border-top:1px solid rgba(217,184,114,.22);color:#CBD9CE;margin-top:26px}
+.site-footer .brand,.site-footer .brand span{color:#F7F2E6}
+.site-footer .brand small{color:#9FB6A8}
+.site-footer .brand__mark{background:rgba(217,184,114,.12);border-color:rgba(217,184,114,.4)}
+.site-footer .brand__mark svg{stroke:#E7CD93}
+.footer-grid h4{color:#EBD9B0;font-family:var(--font-display);font-size:15px;letter-spacing:.02em}
+.footer-grid a{color:#CBD9CE}
+.footer-grid a:hover{color:#F4E3BE}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);color:#9FB6A8}
+.footer-bottom a{color:#CBD9CE}
+
+/* ---------- حركة خفيفة وحالات تركيز ---------- */
+a,button{transition:color .16s ease,background-color .16s ease,border-color .16s ease}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- بحث الهيدر على الغامق ---------- */
+.site-header .header-search .searchbox__field{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);box-shadow:none;border-radius:12px}
+.site-header .header-search .searchbox__field input{flex:1;min-width:0;background:transparent;border:0;box-shadow:none;outline:none;color:#FFF9EC;font-family:var(--font-ui);font-size:13.5px;padding:9px 4px;text-align:start}
+.site-header .header-search .searchbox__field input::placeholder{color:#A7BFB1}
+.site-header .header-search .searchbox__field svg{color:#C8D8CD;margin-inline-start:6px}
+.site-header .header-search .searchbox__field:focus-within{border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(217,184,114,.16)}
+
+/* ---------- أزرار صفحة المادة ---------- */
+.doc-actions .btn{background:transparent;border:1px solid var(--line-2);color:var(--ink);box-shadow:none}
+.doc-actions .btn:hover{border-color:var(--gold);color:#6B4E1E;background:var(--gold-soft)}
+.doc-actions .btn:first-child{background:var(--gold);border-color:#8E6C2E;color:#1C1509;font-weight:600}
+.doc-actions .btn:first-child:hover{background:#C29A52}
+.article .btn{background:var(--gold-soft);border:1px solid #E4D3AE;color:#6B4E1E}
+.article .btn:hover{background:#EFDFBE}

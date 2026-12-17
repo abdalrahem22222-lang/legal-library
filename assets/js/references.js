@@ -1,4 +1,4 @@
-/* مصادر رسمية للرجوع إليها — روابط الجهات المنشورة، دون نشر نصوص محمية */
+/* مصادر للرجوع إليها — روابط الجهات والمراجع، دون نشر نصوص محمية */
 window.REF_GROUPS = [
   {
     id: 'legislation',
@@ -8,6 +8,7 @@ window.REF_GROUPS = [
       {
         title: 'البوابة القانونية للتشريعات المصرية',
         org: 'مجلس الوزراء — مركز المعلومات ودعم اتخاذ القرار',
+        sourceStatus: 'official',
         what: 'بوابة رسمية تنشر التشريعات المصرية ويمكن البحث فيها بالرقم والسنة؛ تُستخدم لمعرفة آخر نص منشور وللتحقق من رقم القانون وتاريخه.',
         link: 'https://elpai.idsc.gov.eg/',
         linkLabel: 'البوابة ←'
@@ -22,6 +23,7 @@ window.REF_GROUPS = [
       {
         title: 'محكمة النقض المصرية — المبادئ والأحكام',
         org: 'محكمة النقض',
+        sourceStatus: 'official',
         what: 'الموقع الرسمي للمحكمة، وفيه البحث في مبادئ وأحكام النقض المدنية والجنائية. الوصول إلى النصوص الكاملة يحتاج اشتراكًا سنويًا يُستعلم عن قيمته وإجراءاته من مكتب الخدمات القضائية بدار القضاء العالي.',
         link: 'https://cc.gov.eg/',
         linkLabel: 'موقع المحكمة ←'
@@ -29,6 +31,7 @@ window.REF_GROUPS = [
       {
         title: 'المحكمة الدستورية العليا — الأحكام المنشورة',
         org: 'المحكمة الدستورية العليا',
+        sourceStatus: 'official',
         what: 'الموقع الرسمي للمحكمة، ويعرض أبرز الأحكام المنشورة وتاريخ الجلسة. يُستخدم لمتابعة الأحكام المنشورة؛ ويُرجع إلى النص الرسمي للحكم قبل الاستشهاد به.',
         link: 'https://www.sccourt.gov.eg/newportal/',
         linkLabel: 'بوابة المحكمة ←'
@@ -43,6 +46,7 @@ window.REF_GROUPS = [
       {
         title: 'نقابة المحامين المصرية',
         org: 'النقابة العامة للمحامين',
+        sourceStatus: 'official',
         what: 'الموقع ينشر أخبار النقابة وصفحات خدمية عن القيد وتعديل درجاته، والعلاج والمعاشات، والتحصيل والاشتراكات. راجع الإدارة المختصة وإعلاناتها قبل الاعتماد على مستند أو رسم حديث.',
         link: 'https://egyls.com/',
         linkLabel: 'موقع النقابة ←'
@@ -50,6 +54,7 @@ window.REF_GROUPS = [
       {
         title: 'مصلحة الضرائب المصرية',
         org: 'وزارة المالية — مصلحة الضرائب المصرية',
+        sourceStatus: 'official',
         what: 'الموقع الرسمي للمصلحة، ويعرض معلومات وخدمات للممولين، منها التسجيل والإقرارات وأدلة الخدمات والمستندات. يُرجع إليه للتحقق من إجراءات المصلحة المعلنة.',
         link: 'https://www.eta.gov.eg/',
         linkLabel: 'موقع المصلحة ←'
@@ -64,6 +69,7 @@ window.REF_GROUPS = [
       {
         title: 'دار الإفتاء المصرية',
         org: 'دار الإفتاء المصرية',
+        sourceStatus: 'official',
         what: 'الموقع الرسمي للدار، وفيه الفتاوى والأبحاث الشرعية. يُستأنس به في المسائل الشرعية، ولا يُغني عن النص القانوني في المسائل التي يحكمها قانون.',
         link: 'https://www.dar-alifta.org/',
         linkLabel: 'الموقع ←'
@@ -71,6 +77,7 @@ window.REF_GROUPS = [
       {
         title: 'دار الإفتاء المصرية — فهرس الفتاوى',
         org: 'دار الإفتاء المصرية',
+        sourceStatus: 'official',
         what: 'تعرض الصفحة الفتاوى المنشورة بنصوصها وتواريخها وأرقامها وتصنيفاتها، ويمكن الرجوع إليها في المسائل الشرعية. لا تُغني عن الرجوع إلى النص التشريعي في المسائل التي يحكمها قانون.',
         link: 'https://www.dar-alifta.org/ar/fatwa',
         linkLabel: 'الفتاوى ←'
@@ -85,6 +92,7 @@ window.REF_GROUPS = [
       {
         title: 'منشورات قانونية',
         org: 'مكتبة رقمية غير رسمية',
+        sourceStatus: 'reference',
         what: 'تضم صورًا للجريدة الرسمية ونسخًا لقوانين قديمة يصعب الوصول إلى أصلها. تُستخدم للتحقق من نص أو تاريخ، ولا تُعد بديلًا عن الجريدة الرسمية.',
         link: 'https://manshurat.org/',
         linkLabel: 'المكتبة ←'
@@ -103,8 +111,11 @@ window.REF_GROUPS = [
       return '<section class="ref-group" id="' + g.id + '">' +
         '<div class="ref-group__head"><h2>' + esc(g.title) + '</h2><p>' + esc(g.sub) + '</p></div>' +
         '<div class="ref-cards">' + g.items.map(function (it) {
+          var isOfficial = it.sourceStatus === 'official';
+          var badgeLabel = isOfficial ? 'مصدر رسمي' : (it.sourceStatus === 'reference' ? 'مرجع للتحقق' : 'تحقق من صفة المصدر');
+          var badgeClass = isOfficial ? 'chip--ok' : 'chip--ghost';
           return '<article class="ref-card">' +
-            '<div class="ref-card__top"><span class="chip chip--ok">مصدر رسمي</span></div>' +
+            '<div class="ref-card__top"><span class="chip ' + badgeClass + '">' + esc(badgeLabel) + '</span></div>' +
             '<h3>' + esc(it.title) + '</h3>' +
             '<dl class="ref-card__meta"><div><dt>الجهة</dt><dd>' + esc(it.org) + '</dd></div></dl>' +
             '<p class="ref-card__use"><b>ما يتيحه:</b> ' + esc(it.what) + '</p>' +

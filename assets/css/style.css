@@ -1726,3 +1726,4 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
   font-size:13.5px;line-height:1.7}
 .status-banner .icon{flex:0 0 16px;width:16px;height:16px;margin-top:3px}
 .status-banner--repealed{background:#FBE9E4;border:1px solid #E4B6A6;color:#7A2E18}
+.status-banner--check{background:#FBF3DE;border:1px solid #DCC28A;color:#6B4E1E}

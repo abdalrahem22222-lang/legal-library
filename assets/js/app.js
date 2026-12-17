@@ -648,6 +648,63 @@
         '</ul></li>';
     }
 
+    var S = window.SITE_STATS || {};
+    var CNT = {
+      'laws.html': ['laws', 'قانون'], 'summaries.html': ['summaries', 'شرح'],
+      'students.html': ['questions', 'سؤال'], 'forms.html': ['forms', 'صيغة'],
+      'cases.html': ['caseTypes', 'نوع'], 'procedures.html': ['procedures', 'إجراء'],
+      'memos.html': ['memos', ''], 'calculators.html': ['calculators', 'حاسبة'],
+      'international.html': ['instruments', 'صك'], 'references.html': ['references', 'مرجع'],
+      'principles.html': ['principles', 'مبدأ'], 'glossary.html': ['terms', 'مصطلح'],
+      'courts.html': ['directory', 'جهة']
+    };
+    var QUICK = [
+      { name: 'القوانين', href: 'laws.html', icon: 'book' },
+      { name: 'الصيغ والعقود', href: 'forms.html', icon: 'doc' },
+      { name: 'ركن الطلاب', href: 'students.html', icon: 'cap' }
+    ];
+    function countFor(href) {
+      var c = CNT[href];
+      if (!c) return '';
+      var v = S[c[0]];
+      if (!v) return '';
+      return toArabicDigits(v) + (c[1] ? ' ' + c[1] : '');
+    }
+    function arIdx(n) {
+      var d = toArabicDigits(n);
+      return d.length < 2 ? '٠' + d : d;
+    }
+    function tile(x, i) {
+      var parts = (NAV[x.href] && NAV[x.href].items) || [];
+      var n = countFor(x.href);
+      var cls = 'dtile dtile--c' + (i % 4) + (parts.length ? ' dtile--group' : '');
+      var inner = '<span class="dtile__top">' +
+          '<span class="dtile__idx" aria-hidden="true">' + arIdx(i + 1) + '</span>' +
+          '<span class="dtile__ico">' + icon(x.icon || 'doc', 'icon--tile') + '</span>' +
+        '</span>' +
+        '<span class="dtile__name">' + x.name + '</span>' +
+        (n ? '<span class="dtile__num">' + n + '</span>' : '');
+      var sty = ' style="--i:' + i + '"';
+      if (!parts.length) return '<a class="' + cls + '" href="' + x.href + '" data-href="' + x.href + '"' + sty + '>' + inner + '</a>';
+      accSeq += 1;
+      var subId = 'drawer-sub-' + accSeq;
+      var rows = parts.map(function (p) {
+        var head = '<li class="drawer__sub-head"><a href="' + p.href + '">' + p.title + '</a></li>';
+        return head + (p.items || []).map(function (it) {
+          return '<li><a class="drawer__sub-item" href="' + it.href + '">' + it.title + '</a></li>';
+        }).join('');
+      }).join('');
+      return '<div class="' + cls + '" data-href="' + x.href + '"' + sty + '>' +
+          '<button type="button" class="dtile__btn dtile__more" aria-expanded="false" aria-controls="' + subId + '" aria-label="أقسام ' + x.name + '">' +
+            inner +
+            '<svg class="icon drawer__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="dsub" id="' + subId + '" hidden><ul>' +
+          '<li class="drawer__sub-head"><a href="' + x.href + '">أعلى الصفحة</a></li>' + rows +
+        '</ul></div>';
+    }
+
     var wrap = document.createElement('div');
     wrap.className = 'drawer';
     wrap.id = 'drawer';
@@ -667,12 +724,26 @@
             '<input id="drawer-q" name="q" type="search" placeholder="ابحث باسم قانون أو رقم مادة…" autocomplete="off">' +
             '<button type="submit" class="btn btn--sm">ابحث</button>' +
           '</form>' +
-          '<h3>أقسام المكتبة</h3><ul>' +
-            MENU_SECTIONS.map(function (x) { return (NAV[x.href] && NAV[x.href].items && NAV[x.href].items.length) ? accLi(x) : '<li><a href="' + x.href + '">' + icon(x.icon || 'doc', 'icon--menu') + '<span>' + x.name + '</span></a></li>'; }).join('') +
-          '</ul>' +
-          '<h3>القوانين</h3><ul>' +
-            MENU_LAWS.map(function (x) { return '<li><a href="' + x.href + '">' + x.name + '</a></li>'; }).join('') +
-          '</ul>' +
+          '<div class="dquick">' +
+            '<span class="dquick__label">الأكثر استخدامًا</span>' +
+            '<div class="dquick__row">' +
+              QUICK.map(function (q) { return '<a class="dquick__chip" href="' + q.href + '">' + icon(q.icon, 'icon--menu') + '<span>' + q.name + '</span></a>'; }).join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="dtiles">' +
+            MENU_SECTIONS.map(function (x, i) { return tile(x, i); }).join('') +
+          '</div>' +
+          '<div class="dacc">' +
+            '<button type="button" class="dacc__head" aria-expanded="false" aria-controls="drawer-laws">' +
+              '<span>القوانين</span>' +
+              '<span class="dacc__count">' + (S.laws ? toArabicDigits(S.laws) + ' قانون' : '') + '</span>' +
+              '<svg class="icon drawer__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+            '</button>' +
+            '<div class="dacc__body" id="drawer-laws" hidden><ul>' +
+              MENU_LAWS.map(function (x) { return '<li><a href="' + x.href + '">' + x.name + '</a></li>'; }).join('') +
+            '</ul></div>' +
+          '</div>' +
+          '<p class="dsign">المكتبة القانونية المصرية</p>' +
         '</nav>' +
       '</aside>';
     document.body.appendChild(wrap);
@@ -680,7 +751,9 @@
     var panel = wrap.querySelector('.drawer__panel');
     var lastFocus = null;
 
+    var closeTimer = null;
     function open() {
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
       lastFocus = document.activeElement;
       wrap.hidden = false;
       document.documentElement.classList.add('drawer-open');
@@ -692,12 +765,13 @@
       wrap.classList.remove('is-open');
       btn.setAttribute('aria-expanded', 'false');
       document.documentElement.classList.remove('drawer-open');
-      setTimeout(function () { wrap.hidden = true; }, 180);
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () { wrap.hidden = true; closeTimer = null; }, 180);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     function isOpen() { return !wrap.hidden && wrap.classList.contains('is-open'); }
 
-    var ACC_BTNS = Array.prototype.slice.call(wrap.querySelectorAll('.drawer__acc-btn'));
+    var ACC_BTNS = Array.prototype.slice.call(wrap.querySelectorAll('.drawer__acc-btn, .dtile__more'));
     ACC_BTNS.forEach(function (b) {
       b.addEventListener('click', function () {
         var sub = document.getElementById(b.getAttribute('aria-controls'));
@@ -707,13 +781,34 @@
           o.setAttribute('aria-expanded', 'false');
           var s2 = document.getElementById(o.getAttribute('aria-controls'));
           if (s2) s2.hidden = true;
+          var t2 = o.closest('.dtile');
+          if (t2) t2.classList.remove('is-open');
         });
         b.setAttribute('aria-expanded', openNow ? 'false' : 'true');
         if (sub) sub.hidden = openNow;
+        var tl = b.closest('.dtile');
+        if (tl && b.classList.contains('dtile__more')) tl.classList.toggle('is-open', !openNow);
       });
     });
-    Array.prototype.forEach.call(wrap.querySelectorAll('.drawer__sub a'), function (a) {
+    Array.prototype.forEach.call(wrap.querySelectorAll('.dsub a, .dacc__body a'), function (a) {
       a.addEventListener('click', function () { close(); });
+    });
+
+    var LAWS_BTN = wrap.querySelector('.dacc__head');
+    if (LAWS_BTN) {
+      LAWS_BTN.addEventListener('click', function () {
+        var body = document.getElementById(LAWS_BTN.getAttribute('aria-controls'));
+        var openNow = LAWS_BTN.getAttribute('aria-expanded') === 'true';
+        LAWS_BTN.setAttribute('aria-expanded', openNow ? 'false' : 'true');
+        if (body) body.hidden = openNow;
+      });
+    }
+    var here = location.pathname.split('/').pop() + location.search;
+    Array.prototype.forEach.call(wrap.querySelectorAll('.dtile, .dacc__body a'), function (el) {
+      var a = el.tagName === 'A' ? el : el.querySelector('a[href]');
+      var h = el.getAttribute('data-href') || (a && a.getAttribute('href'));
+      if (!h) return;
+      if (h === here || (h === location.pathname.split('/').pop() && here === h)) el.classList.add('is-active');
     });
 
     btn.addEventListener('click', function () { isOpen() ? close() : open(); });
@@ -789,7 +884,7 @@
       rows.push(['morath.html', 'دليل المواريث', 'نصوص قانون المواريث ٧٧/١٩٤٣ مرتبة على أبوابها، للقراءة والدراسة']);
       rows.push(['courts.html', 'دليل المحاكم والجهات', 'المحاكم والنيابات والشهر العقاري والسجل التجاري، بمصادرها الرسمية']);
       rows.push(['books.html', 'الكتب والمراجع', cnt(S.books, 'كتاب واحد', 'كتابان', 'كتب', 'كتاباً') + ' ببياناتها وفهارسها']);
-      rows.push(['memos.html', 'المذكرات والقضايا', n(16) + ' عنصرًا تدريبيًا بين المذكرات والقضايا الافتراضية']);
+      rows.push(['memos.html', 'المذكرات والقضايا', cnt(S.memos, 'هيكل واحد', 'هيكلان', 'هياكل', 'هيكلاً') + ' تدريبية']);
       rows.push(['references.html', 'مراجع المحامين', cnt(S.references, 'مصدر واحد', 'مصدران', 'مصادر', 'مصدراً') + ' رسمية للرجوع إليها']);
       listEl.innerHTML = rows.map(function (r) {
         return '<li><a href="' + r[0] + '">' + escapeHtml(r[1]) + ' <span>' + escapeHtml(r[2]) + '</span></a></li>';

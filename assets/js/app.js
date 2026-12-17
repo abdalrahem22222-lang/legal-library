@@ -1031,6 +1031,9 @@
         : '<span class="chip chip--demo">نص تجريبي — نموذج</span>') +
       docNotice(d) +
       repealedRangesHtml(d) +
+      ((d.meta && /ملغى/.test(d.meta.status || ''))
+        ? '<p class="status-banner status-banner--repealed">' + icon('gavel') + ' ' + escapeHtml(d.meta.status) + '</p>'
+        : '') +
       '<h1 class="doc-title">' + escapeHtml(d.title) + '</h1>' +
       '<p class="doc-sub">' + escapeHtml(d.subtitle || '') + '</p>' +
       '<dl class="doc-meta">' + (d.fields || []).map(function (f) {

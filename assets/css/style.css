@@ -1500,3 +1500,8 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 .doc-actions .btn:first-child:hover{background:#C29A52}
 .article .btn{background:var(--gold-soft);border:1px solid #E4D3AE;color:#6B4E1E}
 .article .btn:hover{background:#EFDFBE}
+
+/* ---------- عرض خانة البحث في الهيدر على الشاشات الكبيرة ---------- */
+@media (min-width:1100px){
+  .site-header .header-search{flex:0 1 230px;max-width:230px}
+}

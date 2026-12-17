@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=03e9778a3b">
+<link rel="stylesheet" href="assets/css/style.css?v=b408bb9ade">
 </head>
 <body data-page="calculators">
 
@@ -148,7 +148,7 @@
     </div>
 
     <h2 class="about-h2" style="margin-top:26px">حاسبة المواعيد القانونية مع العطلات</h2>
-    <p class="doc-sub">على المواد ١٥ و١٨ و٢١٣ و٢٢٧ من قانون المرافعات المدنية والتجارية، مع جدول العطلات الرسمية.</p>
+    <p class="doc-sub">على المواد ١٥ و١٨ و٢١٣ و٢٢٧ من قانون المرافعات المدنية والتجارية، ومادتين من قانون الإجراءات الجنائية ١٩٥٠ (٤٠٦ و٣٩٨) والمادة ٢٤ من قانون مجلس الدولة ٤٧ لسنة ١٩٧٢، مع جدول العطلات الرسمية.</p>
     <div class="sum-law">
       <label for="dl-trigger" style="font-size:13px;color:var(--ink-3)">الميعاد يبدأ من</label>
       <select id="dl-trigger" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
@@ -163,6 +163,9 @@
         <option value="40">استئناف حكم عادي — ٤٠ يوماً (المادة ٢٢٧)</option>
         <option value="15">استئناف في المواد المستعجلة — ١٥ يوماً (المادة ٢٢٧)</option>
         <option value="60">استئناف النائب العام أو من يقوم مقامه — ٦٠ يوماً (المادة ٢٢٧)</option>
+        <option value="crim-appeal">استئناف حكم جنائي — ١٠ أيام (الإجراءات الجنائية ١٩٥٠، المادة ٤٠٦)</option>
+        <option value="crim-opposition">معارضة في حكم غيابي جنائي — ١٠ أيام (الإجراءات الجنائية ١٩٥٠، المادة ٣٩٨)</option>
+        <option value="admin-annulment">دعوى إلغاء قرار إداري — ٦٠ يوماً (مجلس الدولة ٤٧ لسنة ١٩٧٢، المادة ٢٤)</option>
         <option value="custom">ميعاد آخر بالأيام</option>
       </select>
       <div id="dl-custom-wrap" hidden>
@@ -277,6 +280,10 @@
       </div>
     </div>
     <div class="footer-bottom">
+      
+      
+      
+      
 
 
 
@@ -313,14 +320,14 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=03e9778a3b"></script>
-<script src="assets/js/aids.js?v=03e9778a3b"></script>
-  <script src="assets/js/docs.js?v=h228-interest-20261217-1"></script>
-  <script src="assets/js/holidays-data.js?v=03e9778a3b"></script>
-  <script src="assets/js/deadlines.js?v=03e9778a3b"></script>
-  <script src="assets/js/nav-sections.js?v=03e9778a3b"></script>
-  <script src="assets/js/app.js?v=03e9778a3b"></script>
-<script src="assets/js/pwa.js?v=03e9778a3b" defer></script>
+<script src="assets/js/library.js?v=b408bb9ade"></script>
+<script src="assets/js/aids.js?v=b408bb9ade"></script>
+  <script src="assets/js/docs.js?v=b408bb9ade-interest-20261217-1"></script>
+  <script src="assets/js/holidays-data.js?v=b408bb9ade"></script>
+  <script src="assets/js/deadlines.js?v=b408bb9ade"></script>
+  <script src="assets/js/nav-sections.js?v=b408bb9ade"></script>
+  <script src="assets/js/app.js?v=b408bb9ade"></script>
+<script src="assets/js/pwa.js?v=b408bb9ade" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -515,8 +522,8 @@
     }
   })();
   </script>
-<script src="assets/js/offline-manifest.js?v=03e9778a3b"></script>
-<script src="assets/js/offline-prep.js?v=03e9778a3b"></script>
+<script src="assets/js/offline-manifest.js?v=b408bb9ade"></script>
+<script src="assets/js/offline-prep.js?v=b408bb9ade"></script>
 <script>
 (function () {
   var RATES = { civil: 4, commercial: 5, max: 7 }; // المادتان ٢٢٦ و٢٢٧ من القانون المدني

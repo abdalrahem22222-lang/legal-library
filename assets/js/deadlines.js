@@ -5,6 +5,17 @@
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var WEEK = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
+  /* مدد إجرائية مسندة لنصوص المواد المنشورة في المكتبة — كل مدة لها مادتها */
+  var RULES = {
+    'crim-appeal': { days: 10, law: 'قانون الإجراءات الجنائية ١٥٠ لسنة ١٩٥٠', art: '٤٠٦', href: 'document.html?id=crim-procedure#a٤٠٦-r367',
+      start: 'من تاريخ النطق بالحكم الحضوري، أو إعلان الحكم الغيابي، أو الحكم الصادر في المعارضة (المادة ٤٠٦).' },
+    'crim-opposition': { days: 10, law: 'قانون الإجراءات الجنائية ١٥٠ لسنة ١٩٥٠', art: '٣٩٨', href: 'document.html?id=crim-procedure#a٣٩٨-r359',
+      start: 'من إعلان الحكم الغيابي، في الجنح المعاقب عليها بعقوبة مقيدة للحرية (المادة ٣٩٨).' },
+    'admin-annulment': { days: 60, law: 'قانون مجلس الدولة ٤٧ لسنة ١٩٧٢', art: '٢٤', href: 'document.html?id=state-council#a24',
+      start: 'من نشر القرار الإداري في الجريدة الرسمية أو في النشرات التي تصدرها المصالح العامة، أو إعلان صاحب الشأن به (المادة ٢٤).' }
+  };
+
+
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -58,7 +69,8 @@
       var parts = dateEl.value.split('-').map(Number);
       var base = new Date(parts[0], parts[1] - 1, parts[2]);
       var kind = kindEl.value;
-      var days = kind === 'custom' ? parseInt(daysEl.value, 10) : parseInt(kind, 10);
+      var rule = RULES[kind] || null;
+      var days = rule ? rule.days : (kind === 'custom' ? parseInt(daysEl.value, 10) : parseInt(kind, 10));
       if (!days || days < 1) { out.textContent = 'أدخل عدد أيام صحيحًا.'; steps.innerHTML = ''; return; }
 
       var start = addDays(base, 1);
@@ -82,6 +94,11 @@
       }
       lines.push('يبدأ الميعاد من: <b>' + fmt(start) + '</b>.');
       lines.push('عدد أيام الميعاد: <b>' + ar(days) + '</b> يوماً، فينقضي بانقضاء اليوم الأخير منه (المادة ١٥).');
+      if (rule) {
+        lines.push('المدة مسندة إلى المادة ' + rule.art + ' من ' + esc(rule.law) + ' — ' +
+          '<a href="' + esc(rule.href) + '">نص المادة ←</a>');
+        lines.push('أصل الميعاد: ' + esc(rule.start));
+      }
       lines.push('آخر يوم قبل النظر في العطلات: ' + fmt(addDays(start, days - 1)) + '.');
       if (moved.length) {
         moved.forEach(function (m) {

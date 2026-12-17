@@ -1719,3 +1719,6 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 .drawer__panel .dsub li + li{border-top:1px solid rgba(176,138,69,.14)}
 .drawer__panel .dsub .drawer__sub-item{padding-inline-start:18px;position:relative;color:#5A5348}
 .drawer__panel .dsub .drawer__sub-item::before{content:'—';position:absolute;inset-inline-start:2px;color:#C0A16A}
+.drawer__panel .dsub{background:#FFFDF7;border-top:0;margin-top:0;padding-top:2px;
+  box-shadow:inset 0 1px 0 rgba(176,138,69,.22)}
+.dtile.is-open{border-bottom-left-radius:0;border-bottom-right-radius:0}

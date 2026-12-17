@@ -1,6 +1,6 @@
 window.INTL = {
  "note": "مصر ليس عندها قانون واحد مدوّن للقانون الدولي؛ فالقانون الدولي عندها معاهدات ومبادئ، والقواعد التي تنظم علاقة القضاء المصري بالقوانين الأجنبية موضوعة داخل تشريعاتها. هذه الصفحة تفصل بين الاثنين: صكوك دولية انضمت إليها مصر، وقواعد قانون دولي خاص داخل نصوص مصرية.",
- "verified_on": "١٤ ديسمبر ٢٠٢٦",
+ "verified_on": "١٧ ديسمبر ٢٠٢٦",
  "instruments": [
   {
    "id": "un-charter",
@@ -11,7 +11,10 @@ window.INTL = {
    "egypt_status": "عضو أصلي",
    "egypt_date": "٢٤ أكتوبر ١٩٤٥",
    "what": "الميثاق الذي أنشئت به الأمم المتحدة. يحدد مقاصدها ومبادئها، وعضوية الجمعية العامة ومجلس الأمن، وحل المنازعات بالطرق السلمية، وحظر استعمال القوة إلا في حالتي الدفاع عن النفس وتنفيذ قرارات مجلس الأمن. وهو الأساس الذي تستند إليه قرارات مجلس الأمن الملزمة، ومنها ما يتصل بمصر مباشرة.",
-   "source": {"label": "الأمم المتحدة — قائمة الدول الأعضاء: مصر", "url": "https://www.un.org/en/about-us/member-states/egypt"}
+   "source": {
+    "label": "الأمم المتحدة — قائمة الدول الأعضاء: مصر",
+    "url": "https://www.un.org/en/about-us/member-states/egypt"
+   }
   },
   {
    "id": "geneva-1949",
@@ -22,7 +25,10 @@ window.INTL = {
    "egypt_status": "طرف",
    "egypt_date": "توقيع ٨ ديسمبر ١٩٤٩ — تصديق ١٠ نوفمبر ١٩٥٢",
    "what": "أربع اتفاقيات تحمي من لا يشارك في القتال: الجرحى والمرضى في القوات المسلحة في الميدان، والجرحى والمرضى والغرقى في البحار، وأسرى الحرب، والمدنيون في زمن الحرب. وهي أساس القانون الدولي الإنساني، وتلزم الدول بمعاملة محمية بحد أدنى من الضمانات، وبمحاكمة من يرتكب مخالفات جسيمة ضدهم.",
-   "source": {"label": "اللجنة الدولية للصليب الأحمر — قائمة الأطراف: الاتفاقية الرابعة", "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/state-parties"}
+   "source": {
+    "label": "اللجنة الدولية للصليب الأحمر — قائمة الأطراف: الاتفاقية الرابعة",
+    "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/state-parties"
+   }
   },
   {
    "id": "geneva-protocol-1",
@@ -33,7 +39,10 @@ window.INTL = {
    "egypt_status": "طرف",
    "egypt_date": "توقيع ١٢ ديسمبر ١٩٧٧ — انضمام ٩ أكتوبر ١٩٩٢",
    "what": "يوسّع الحماية في النزاعات المسلحة الدولية: يحمي المدنيين من آثار العمليات العسكرية، ويقيد أساليب ووسائل القتال، ويعطي ضمانات إضافية للنساء والأطفال والصحفيين، وينظم مسؤولية القادة عن مخالفات مرءوسيهم.",
-   "source": {"label": "اللجنة الدولية للصليب الأحمر — قائمة الأطراف: البروتوكول الأول", "url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977/state-parties"}
+   "source": {
+    "label": "اللجنة الدولية للصليب الأحمر — قائمة الأطراف: البروتوكول الأول",
+    "url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977/state-parties"
+   }
   },
   {
    "id": "vcdr-1961",
@@ -44,7 +53,10 @@ window.INTL = {
    "egypt_status": "طرف",
    "egypt_date": "انضمام ٩ يونيو ١٩٦٤",
    "what": "تنظم العلاقات الدبلوماسية بين الدول: اعتماد السفراء والمبعوثين، وحصانات البعثة الدبلوماسية وأفرادها، وحرمة مقر البعثة والمراسلات، وواجبات الدولة المستضيفة، وانتهاء المهمة الدبلوماسية. وهي المرجع في أي مسألة تتعلق بسفارة أو دبلوماسي في مصر أو لمصر في الخارج.",
-   "source": {"label": "الأمم المتحدة — مجموعة المعاهدات، الفصل الثالث رقم ٣", "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=III-3&chapter=3&clang=_en"}
+   "source": {
+    "label": "الأمم المتحدة — مجموعة المعاهدات، الفصل الثالث رقم ٣",
+    "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=III-3&chapter=3&clang=_en"
+   }
   },
   {
    "id": "vclt-1969",
@@ -55,7 +67,10 @@ window.INTL = {
    "egypt_status": "طرف",
    "egypt_date": "انضمام ١١ فبراير ١٩٨٢",
    "what": "قانون المعاهدات نفسه: كيف تُبرم المعاهدة وتُصدق، وقواعد التحفظ عليها، وتفسير نصوصها، وأثر بطلانها أو انسحاب الدولة منها، وعلاقتها بالقانون الداخلي. وبها تحفظ لمصر على أحكام الجزء الخامس المتعلقة بالتسوية القضائية والتحكيم في مواجهة الدول التي تبدي تحفظات على المادتين ٦٦ والملحق.",
-   "source": {"label": "الأمم المتحدة — مجموعة المعاهدات، الفصل الثالث والعشرون رقم ١", "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXIII-1&chapter=23&clang=_en"}
+   "source": {
+    "label": "الأمم المتحدة — مجموعة المعاهدات، الفصل الثالث والعشرون رقم ١",
+    "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXIII-1&chapter=23&clang=_en"
+   }
   },
   {
    "id": "rome-1998",
@@ -66,7 +81,171 @@ window.INTL = {
    "egypt_status": "موقعة ولم تصادق — مصر ليست طرفًا",
    "egypt_date": "توقيع ٢٦ ديسمبر ٢٠٠٠، دون تصديق",
    "what": "ينشئ المحكمة الجنائية الدولية الدائمة، ويحدد جرائمها: الإبادة الجماعية، والجرائم ضد الإنسانية، وجرائم الحرب، وجريمة العدوان، وقواعد الاختصاص وقبول الدعوى والتعاون مع المحكمة. ومصر وقّعت عليه ولم تصادق، فلا تلزمها أحكامه ولا تخضع مواطنوها لاختصاص المحكمة إلا بقرار من مجلس الأمن.",
-   "source": {"label": "الأمم المتحدة — مجموعة المعاهدات، الفصل الثامن عشر رقم ١٠", "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XVIII-10&chapter=18&clang=_en"}
+   "source": {
+    "label": "الأمم المتحدة — مجموعة المعاهدات، الفصل الثامن عشر رقم ١٠",
+    "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XVIII-10&chapter=18&clang=_en"
+   }
+  },
+  {
+   "id": "iccpr-1966",
+   "name": "العهد الدولي الخاص بالحقوق المدنية والسياسية",
+   "name_en": "International Covenant on Civil and Political Rights",
+   "kind": "عهد دولي",
+   "adopted": "نيويورك، ١٦ ديسمبر ١٩٦٦",
+   "egypt_status": "طرف",
+   "what": "العهد الأساسي للحقوق المدنية والسياسية: الحق في الحياة والحرية والأمن، وحظر التعذيب والرق، وضمانات المحاكمة العادلة، وحرية التعبير والدين وتكوين الجمعيات، والمشاركة في الشؤون العامة. أنشأ لجنة حقوق الإنسان التي تراجع تقارير الدول.",
+   "source": {
+    "label": "الأمم المتحدة — مجموعة المعاهدات: العهد الدولي للحقوق المدنية والسياسية (حالة مصر)",
+    "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-4&chapter=4&clang=_en"
+   },
+   "egypt_action": "تصديق",
+   "egypt_signature_date": "٤ أغسطس ١٩٦٧",
+   "egypt_deposit_date": "١٤ يناير ١٩٨٢",
+   "egypt_effective_date": "١٤ أبريل ١٩٨٢",
+   "egypt_statements": [
+    {
+     "type": "إعلان",
+     "date": "",
+     "articles": "",
+     "details": "إعلان مصري مسجل لدى الوديع."
+    }
+   ]
+  },
+  {
+   "id": "icescr-1966",
+   "name": "العهد الدولي الخاص بالحقوق الاقتصادية والاجتماعية والثقافية",
+   "name_en": "International Covenant on Economic, Social and Cultural Rights",
+   "kind": "عهد دولي",
+   "adopted": "نيويورك، ١٦ ديسمبر ١٩٦٦",
+   "egypt_status": "طرف",
+   "what": "العهد الخاص بالحقوق الاقتصادية والاجتماعية والثقافية: العمل وظروفه العادلة، والحماية الاجتماعية، ومستوى معيشة كاف، والصحة، والتعليم، والمشاركة في الحياة الثقافية. تنفذ الدول الالتزامات تدريجيًا بحسب الموارد، وتراجع لجنة مختصة تقارير الدول.",
+   "source": {
+    "label": "الأمم المتحدة — مجموعة المعاهدات: العهد الدولي للحقوق الاقتصادية والاجتماعية والثقافية (حالة مصر)",
+    "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-3&chapter=4&clang=_en"
+   },
+   "egypt_action": "تصديق",
+   "egypt_signature_date": "٤ أغسطس ١٩٦٧",
+   "egypt_deposit_date": "١٤ يناير ١٩٨٢",
+   "egypt_effective_date": "١٤ أبريل ١٩٨٢",
+   "egypt_statements": [
+    {
+     "type": "إعلان",
+     "date": "",
+     "articles": "",
+     "details": "إعلان مصري مسجل لدى الوديع."
+    }
+   ]
+  },
+  {
+   "id": "cedaw-1979",
+   "name": "اتفاقية القضاء على جميع أشكال التمييز ضد المرأة",
+   "name_en": "Convention on the Elimination of All Forms of Discrimination against Women",
+   "kind": "اتفاقية",
+   "adopted": "نيويورك، ١٨ ديسمبر ١٩٧٩",
+   "egypt_status": "طرف",
+   "what": "تعرف التمييز ضد المرأة وتلزم الدول بالقضاء عليه في القانون والممارسة، في الحقوق السياسية والتعليم والعمل والصحة والزواج والأسرة والمساواة أمام القانون.",
+   "source": {
+    "label": "الأمم المتحدة — مجموعة المعاهدات: اتفاقية القضاء على التمييز ضد المرأة (حالة مصر)",
+    "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-8&chapter=4&clang=_en"
+   },
+   "egypt_action": "تصديق",
+   "egypt_signature_date": "١٦ يوليو ١٩٨٠",
+   "egypt_deposit_date": "١٨ سبتمبر ١٩٨١",
+   "egypt_effective_date": "١٨ أكتوبر ١٩٨١",
+   "egypt_statements": [
+    {
+     "type": "تحفظات أخرى",
+     "date": "",
+     "articles": "المادتان ٢ و١٦، وتسوية النزاع في المادة ٢٩",
+     "details": "يسجل الوديع تحفظًا عامًا على المادة ٢، وتحفظًا على المادة ١٦، وتحفظًا متعلقًا ببند تسوية المنازعات في المادة ٢٩."
+    },
+    {
+     "type": "إخطار سحب تحفظ",
+     "date": "٤ يناير ٢٠٠٨",
+     "articles": "المادة ٩(٢)",
+     "details": "يتعلق بتساوي حقوق المرأة والرجل في جنسية الأبناء."
+    }
+   ]
+  },
+  {
+   "id": "crc-1989",
+   "name": "اتفاقية حقوق الطفل",
+   "name_en": "Convention on the Rights of the Child",
+   "kind": "اتفاقية",
+   "adopted": "نيويورك، ٢٠ نوفمبر ١٩٨٩",
+   "egypt_status": "طرف",
+   "what": "تحدد حقوق الطفل ومبدأ مصلحته الفضلى، والحق في الاسم والجنسية والحماية من العنف والاستغلال، والتعليم والصحة، وتتابعها لجنة أممية.",
+   "source": {
+    "label": "الأمم المتحدة — مجموعة المعاهدات: اتفاقية حقوق الطفل (حالة مصر)",
+    "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-11&chapter=4&clang=_en"
+   },
+   "egypt_action": "تصديق",
+   "egypt_signature_date": "٥ فبراير ١٩٩٠",
+   "egypt_deposit_date": "٦ يوليو ١٩٩٠",
+   "egypt_effective_date": "٢ سبتمبر ١٩٩٠",
+   "egypt_statements": [
+    {
+     "type": "إخطار سحب تحفظ",
+     "date": "٣١ يوليو ٢٠٠٣",
+     "articles": "المادتان ٢٠ و٢١",
+     "details": "سحبت مصر تحفظ التبني الذي أودع عند التوقيع وأُكد عند التصديق."
+    }
+   ]
+  },
+  {
+   "id": "cat-1984",
+   "name": "اتفاقية مناهضة التعذيب وغيره من ضروب المعاملة أو العقوبة القاسية أو اللاإنسانية أو المهينة",
+   "name_en": "Convention against Torture and Other Cruel, Inhuman or Degrading Treatment or Punishment",
+   "kind": "اتفاقية",
+   "adopted": "نيويورك، ١٠ ديسمبر ١٩٨٤",
+   "egypt_status": "طرف",
+   "what": "تعرف التعذيب وتلزم الدول بتجريمه ومنعه ضمن ولايتها، وعدم إعادة أي شخص إلى دولة يُرجح تعرضه فيها للتعذيب، وتضمن حق الشكوى والتعويض. أنشأت لجنة مناهضة التعذيب التي تراجع تقارير الدول.",
+   "source": {
+    "label": "الأمم المتحدة — مجموعة المعاهدات: اتفاقية مناهضة التعذيب (حالة مصر)",
+    "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-9&chapter=4&clang=_en"
+   },
+   "egypt_action": "انضمام",
+   "egypt_signature_date": "",
+   "egypt_deposit_date": "٢٥ يونيو ١٩٨٦",
+   "egypt_effective_date": "٢٦ يونيو ١٩٨٧",
+   "egypt_statements": []
+  },
+  {
+   "id": "newyork-1958",
+   "name": "اتفاقية نيويورك للاعتراف وتنفيذ أحكام التحكيم الأجنبية",
+   "name_en": "Convention on the Recognition and Enforcement of Foreign Arbitral Awards (New York, 1958)",
+   "kind": "اتفاقية",
+   "adopted": "نيويورك، ١٠ يونيو ١٩٥٨",
+   "egypt_status": "طرف",
+   "what": "تضع الاتفاقية إطار الاعتراف بأحكام التحكيم الأجنبية وتنفيذها وفق الإجراءات المحلية، وتحدد أسبابًا محدودة لرفض التنفيذ، مثل بطلان اتفاق التحكيم أو تجاوز الحكم نطاقه.",
+   "source": {
+    "label": "الأمم المتحدة — مجموعة المعاهدات: اتفاقية الاعتراف وتنفيذ أحكام التحكيم الأجنبية (حالة مصر)",
+    "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXII-1&chapter=22&clang=_en"
+   },
+   "egypt_action": "انضمام",
+   "egypt_signature_date": "",
+   "egypt_deposit_date": "٩ مارس ١٩٥٩",
+   "egypt_effective_date": "٧ يونيو ١٩٥٩",
+   "egypt_statements": [],
+   "egypt_note": "تاريخ الإيداع التاريخي مدرج باسم الجمهورية العربية المتحدة؛ وتعرض قائمة الأطراف الحالية مصر كطرف."
+  },
+  {
+   "id": "genocide-1948",
+   "name": "اتفاقية منع جريمة الإبادة الجماعية والمعاقبة عليها",
+   "name_en": "Convention on the Prevention and Punishment of the Crime of Genocide",
+   "kind": "اتفاقية",
+   "adopted": "نيويورك، ٩ ديسمبر ١٩٤٨",
+   "egypt_status": "طرف",
+   "what": "تعرّف جريمة الإبادة الجماعية بأفعال ترتكب بقصد إهلاك جماعة قومية أو إثنية أو عنصرية أو دينية، وتلزم الدول بمنعها والمعاقبة عليها والتعاون بشأنها.",
+   "source": {
+    "label": "الأمم المتحدة — مجموعة المعاهدات: اتفاقية منع جريمة الإبادة الجماعية (حالة مصر)",
+    "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-1&chapter=4&clang=_en"
+   },
+   "egypt_action": "تصديق",
+   "egypt_signature_date": "١٢ ديسمبر ١٩٤٨",
+   "egypt_deposit_date": "٨ فبراير ١٩٥٢",
+   "egypt_effective_date": "٨ مايو ١٩٥٢",
+   "egypt_statements": []
   }
  ],
  "egyptian_rules": [
@@ -85,7 +264,10 @@ window.INTL = {
    "law_title": "قانون المرافعات المدنية والتجارية ١٣/١٩٦٨",
    "from": 29,
    "to": 30,
-   "extra": [298, 300],
+   "extra": [
+    298,
+    300
+   ],
    "holds": true,
    "what": "المادتان ٢٩ و٣٠ تحددان متى تختص المحاكم المصرية بالدعوى على الأجنبي، والمادتان ٢٩٨ و٣٠٠ تنظمان الأمر بتنفيذ الأحكام والأوراق الرسمية الأجنبية في مصر وشروطه."
   },
@@ -95,7 +277,10 @@ window.INTL = {
    "law_title": "قانون الجنسية ٢٦/١٩٧٥",
    "holds": false,
    "what": "قانون الجنسية هو المدخل لمسائل القانون الدولي الخاص: الجنسية الأصلية والمكتسبة، وفقدانها وردها، وأثرها على الأهلية والزواج والميراث. ولا تحتفظ المكتبة بنصه بعد.",
-   "source": {"label": "بوابة مصر للقانون والقضاء — قانون الجنسية ٢٦/١٩٧٥", "url": "https://www.laweg.net/Default.aspx?ItemID=34106&Type=6&action=ViewActivePages"}
+   "source": {
+    "label": "بوابة مصر للقانون والقضاء — قانون الجنسية ٢٦/١٩٧٥",
+    "url": "https://www.laweg.net/Default.aspx?ItemID=34106&Type=6&action=ViewActivePages"
+   }
   }
  ]
 };

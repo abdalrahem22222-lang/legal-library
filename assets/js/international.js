@@ -22,16 +22,24 @@ function aidOf(law, n) {
     var rules = document.getElementById('intl-rules');
     if (!d || !box) return;
 
-    box.innerHTML = '<h2 class="about-h2">صكوك دولية انضمت إليها مصر</h2>' +
-      '<p class="doc-sub" style="margin-bottom:12px">' + d.instruments.length + ' صكوك، حالة كل صك عند مصر مثبتة من مصدره الرسمي في ' + esc(d.verified_on) + '.</p>' +
+    box.innerHTML = '<h2 class="about-h2">صكوك دولية وحالة مصر</h2>' +
+      '<p class="doc-sub" style="margin-bottom:12px">' + d.instruments.length + ' صكًا. توضح البطاقات إجراء مصر، وتاريخ الإيداع وتاريخ سريان الصك عليها، من سجل الوديع حين تتوفر هذه البيانات. آخر مراجعة: ' + esc(d.verified_on) + '.</p>' +
       '<div class="sum-grid">' + d.instruments.map(function (x) {
         return '<div class="sum-law">' +
           '<div class="sum-law__top">' + statusChip(x.egypt_status) +
+            (x.egypt_action ? '<span class="chip chip--gold">' + esc(x.egypt_action) + '</span>' : '') +
             '<span class="chip chip--ghost">' + esc(x.kind) + '</span></div>' +
           '<h3>' + esc(x.name) + '</h3>' +
           '<p class="cat-meta">' + esc(x.adopted) + '</p>' +
           '<p>' + esc(x.what) + '</p>' +
-          '<p class="cat-note"><b>عند مصر:</b> ' + esc(x.egypt_date) + '</p>' +
+          (x.egypt_action && x.egypt_deposit_date && x.egypt_effective_date ?
+            (x.egypt_signature_date ? '<p class="cat-note"><b>تاريخ التوقيع:</b> ' + esc(x.egypt_signature_date) + '</p>' : '') +
+            '<p class="cat-note"><b>تاريخ الإيداع لدى الوديع:</b> ' + esc(x.egypt_deposit_date) + '</p>' +
+            '<p class="cat-note"><b>تاريخ سريان الصك على مصر:</b> ' + esc(x.egypt_effective_date) + '</p>' +
+            (x.egypt_note ? '<p class="cat-note">' + esc(x.egypt_note) + '</p>' : '') +
+            (x.egypt_statements || []).map(function (s) {
+              return '<p class="cat-note"><b>' + esc(s.type) + (s.date ? ' — ' + esc(s.date) : '') + (s.articles ? '، ' + esc(s.articles) : '') + ':</b> ' + esc(s.details) + '</p>';
+            }).join('') : '<p class="cat-note"><b>عند مصر:</b> ' + esc(x.egypt_date) + '</p>') +
           (x.source && x.source.url ? '<a class="cat-src" href="' + esc(x.source.url) + '" target="_blank" rel="noopener">' + esc(x.source.label) + '</a>' : '') +
         '</div>';
       }).join('') + '</div>';

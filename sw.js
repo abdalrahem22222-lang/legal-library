@@ -1,5 +1,5 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-h226-svu-law-20261217-1';
+const CACHE = 'legal-library-h226-svu-law-20261217-2';
 const ASSETS = [
   "./manifest.webmanifest",
   "./404.html",

@@ -1502,6 +1502,6 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 .article .btn:hover{background:#EFDFBE}
 
 /* ---------- عرض خانة البحث في الهيدر على الشاشات الكبيرة ---------- */
-@media (min-width:1100px){
-  .site-header .header-search{flex:0 1 230px;max-width:230px}
+@media (min-width:1200px){
+  .site-header .header-search{flex:0 0 210px;width:210px;max-width:210px}
 }

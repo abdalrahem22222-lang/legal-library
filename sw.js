@@ -1,5 +1,5 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-h227-damietta-law-20261217-1';
+const CACHE = 'legal-library-h228-interest-20261217-1';
 const ASSETS = [
   "./manifest.webmanifest",
   "./404.html",

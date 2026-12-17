@@ -82,7 +82,7 @@
   <section class="doc-head"><div class="wrap">
     <div class="crumbs"><a href="index.html">الرئيسية</a> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg> <a href="students.html">ركن الطلاب</a> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg> <span>مواد كل كلية وفرقة</span></div>
     <h1 class="doc-title">مواد كل كلية وفرقة</h1>
-    <p class="doc-sub">اختار كليتك وفرقتك، تظهر مواد الفرقة بكودها وساعاتها. المواد مصدرها لائحة الكلية، وكتاب المادة هيظهر لما يكون فيه رابط رسمي شغال. والمواد بتتعرض بس لما تكون الكلية ناشرة جدولها رسميًا.</p>
+    <p class="doc-sub">اختار كليتك وفرقتك، وهتظهر المواد المنشورة رسميًا في اللوائح والأدلة والجداول. بنوضح سنة ونطاق كل مصدر، بما في ذلك البيانات التاريخية أو الجزئية، ولا نعرض رقمًا على أنه ساعات إلا إذا حدده المصدر كذلك.</p>
   </div></section>
   <div class="wrap" style="padding-block:18px 42px">
     <div class="notice" style="margin-bottom:16px"><div><b>مفيش مادة مخترعة.</b> اللي مش منشور رسميًا بنكتبه «مش منشور رسميًا» وجنبه لينك صفحة الكلية، ومش بناخد مواد كلية ونحطها لكلية تانية.</div></div>
@@ -96,7 +96,7 @@
       <p class="cat-note" id="fs-count" role="status" aria-live="polite"></p>
     </div>
     <div id="fs-out"></div>
-    <p class="cat-note" style="margin-top:18px">البيانات متجمعة من صفحات الكليات الرسمية ومن ملفات مصادر المقررات. واللي مكتوب جنبه «مش منشور رسميًا» معناه إن الكلية مش ناشرة جدول موادها للعامة، مش إن مفيش مواد.</p>
+    <p class="cat-note" style="margin-top:18px">المواد متجمعة من مصادر الكليات الرسمية، مع إظهار سنة المصدر ونطاقه ورابطه. القوائم التاريخية لا تعني أنها أحدث خطة دراسية، ولا ننسب للمصدر ما لم يذكره.</p>
   </div>
 </main>
 
@@ -181,7 +181,7 @@
   </div>
 </footer>
 
-<script src="assets/js/faculty-data.js?v=03e9778a3b"></script>
+<script src="assets/js/faculty-data.js?v=20261217-review1"></script>
 <script src="assets/js/laws-data.js?v=03e9778a3b"></script>
 <script src="assets/js/library.js?v=03e9778a3b"></script>
 <script src="assets/js/questions-bank.js?v=03e9778a3b"></script>
@@ -216,33 +216,34 @@
   function srcLine(v) {
     if (!v) return '';
     var bits = [];
-    if (v.sourceUrl) bits.push('المصدر: <a class="xref" href="' + esc(v.sourceUrl) + '" target="_blank" rel="noopener">صفحة الكلية</a>');
+    if (v.sourceUrl) bits.push('المصدر الرسمي: <a class="xref" href="' + esc(v.sourceUrl) + '" target="_blank" rel="noopener">فتح المصدر</a>');
     else bits.push('مصدر رسمي غير متاح');
     if (v.sourceNote) bits.push(esc(v.sourceNote));
-    if (v.sourceDate && v.sourceDate !== '—') bits.push('تاريخ المصدر: ' + esc(v.sourceDate));
+    if (v.sourceDate && v.sourceDate !== '—') bits.push('السنة/نطاق المصدر: ' + esc(v.sourceDate));
     return bits.join(' · ');
   }
-  function table(list) {
+  function table(list, v) {
+    var hourLabel = (v && v.hoursLabel) || 'الساعات';
     var rows = list.map(function (s, i) {
       return '<tr><td>' + ar(i + 1) + '</td><td>' + esc(s.subject) + (s.code && s.code !== '—' ? ' <span class="cat-note">(كود ' + esc(ar(s.code)) + ')</span>' : '') +
         (s.note ? '<div class="cat-note">' + esc(s.note) + '</div>' : '') +
-        '</td><td>' + ((s.hours && s.hours !== '—') ? '<span class="cat-note h-lbl">الساعات: </span>' + esc(ar(s.hours)) : '<span class="cat-note">الساعات: غير مذكورة في المصدر</span>') + '</td></tr>';
+        '</td><td>' + ((s.hours && s.hours !== '—') ? '<span class="cat-note h-lbl">' + esc(hourLabel) + ': </span>' + esc(ar(s.hours)) : '<span class="cat-note">' + esc(hourLabel) + ': غير مذكورة في المصدر</span>') + '</td></tr>';
     }).join('');
-    return '<table class="m-table" style="width:100%"><thead><tr><th>#</th><th>المادة</th><th>الساعات</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    return '<table class="m-table" style="width:100%"><thead><tr><th>#</th><th>المادة</th><th>' + esc(hourLabel) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
   function block(v, showLabel) {
     var html = '<div class="card"' + (showLabel ? ' style="margin-bottom:12px"' : '') + '>';
     if (showLabel) html += '<h3 style="font-size:15px;margin:0 0 8px">' + esc(v.label) + '</h3>';
     if (v.partial) {
       var why = v.note ? esc(v.note) : 'عدد مواد الفرقة دي أقل من غيرها في نفس الكلية، فالقايمة ناقصة.';
-      html += '<div class="notice" style="margin-bottom:10px"><div><b>قائمة جزئية.</b> ' + why + '</div></div>';
+      html += '<div class="notice" style="margin-bottom:10px"><div><b>عرض جزئي.</b> ' + why + '</div></div>';
     }
     if (v.terms && v.terms.length) {
       v.terms.forEach(function (t) {
-        html += '<h3 style="font-size:15px;margin:12px 0 6px">' + esc(t.label || ('الترم ' + ar(t.term))) + '</h3>' + table(t.subjects || []);
+        html += '<h3 style="font-size:15px;margin:12px 0 6px">' + esc(t.label || ('الترم ' + ar(t.term))) + '</h3>' + table(t.subjects || [], v);
       });
     } else {
-      html += table(v.subjects || []);
+      html += table(v.subjects || [], v);
     }
     html += '<p class="cat-note" style="margin-top:10px">' + srcLine(v) + '</p></div>';
     return html;
@@ -272,7 +273,7 @@
       out.innerHTML = legacy.map(function (v) {
         var n = (v.subjects || []).length;
         return '<div class="notice" style="margin-bottom:10px"><div><b>النظام القديم.</b> الفرقة ' + ar(yr) + ' من نظام الخمس سنين اللي اتلغى بقرار المجلس الأعلى للأزهر سنة ٢٠١٧، ومش فرقة حالية. (' + ar(n) + ' مادة مسجلة من الصفحة الرسمية)</div></div>' +
-          '<div class="card"><h3 style="font-size:15px;margin:0 0 8px">' + esc(v.label) + '</h3>' + table(v.subjects || []) + '</div>';
+          '<div class="card"><h3 style="font-size:15px;margin:0 0 8px">' + esc(v.label) + '</h3>' + table(v.subjects || [], v) + '</div>';
       }).join('') + '<p class="cat-note">' + srcLine({sourceUrl: (fac.years[0] || {}).sourceUrl, sourceNote: 'جداول ٢٠٢٤/٢٠٢٥ المنشورة على صفحة القسم الرسمية.', sourceDate: ''}) + '</p>' +
         (fac.durationNote ? '<p class="cat-note">' + esc(fac.durationNote) + '</p>' : '');
       return;

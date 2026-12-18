@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="المكتبة القانونية">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="assets/css/style.css?v=0549a6fbb7">
+<link rel="stylesheet" href="assets/css/style.css?v=8d309b18cd">
 </head>
 <body data-page="calculators">
 
@@ -117,15 +117,16 @@
       <input id="int-to" type="date" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
       <label for="int-custom" style="font-size:13px;color:var(--ink-3)">سعر متفق عليه — اختياري، بحد أقصى ٧٪ (المادة ٢٢٧)</label>
       <input id="int-custom" type="number" min="0.01" max="7" step="any" inputmode="decimal" placeholder="اتركه فاضي لو مفيش اتفاق" style="width:100%;padding:10px;margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;font-size:16px">
-      <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-3);margin:2px 0 10px">
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-3);margin:2px 0 4px">
         <input id="int-disputed" type="checkbox" style="margin-top:3px">
-        <span>المبلغ نفسه محل نزاع أو لم يُحدَّد بعد قضائيًا</span>
+        <span>المبلغ مش معلوم على أسس ثابتة وقت الطلب — تقديره متروك لتقدير المحكمة (زي التعويض)</span>
       </label>
+      <p class="cat-note" style="margin:0 0 10px">مجرد إن المبلغ محل نزاع مش سبب لوقف الحساب. المعيار في المادة ٢٢٦ إن مقدار المبلغ يكون معلومًا وقت الطلب على أسس ثابتة من غير سلطة تقدير للقضاء، ففاتورة أو سند بأساس ثابت بيتحسب فايدته ولو كان محل نزاع.</p>
       <div id="int-out" class="doc-sub" style="font-size:15px;color:var(--ink)">أدخل المبلغ والتاريخين لعرض الفائدة.</div>
       <div id="int-steps" class="cat-note" style="margin-top:10px"></div>
       <a class="xref" href="document.html?id=civil-code#a٢٢٦-r198">المادة ٢٢٦ ←</a>
       <a class="xref" href="document.html?id=civil-code#a٢٢٧-r199">المادة ٢٢٧ ←</a>
-      <p class="cat-note">الحساب فائدة بسيطة على أساس سنة ٣٦٥ يوم من التاريخ اللي تدخله. الحاسبة تقديرية: مش بتثبت استحقاق الفائدة ولا تاريخ بدايتها، ومش بتغني عن تقدير المحكمة أو الخبير. ولو المبلغ نفسه غير محدد، حدّد الخانة أعلاه حتى لا يُعرض رقم نهائي.</p>
+      <p class="cat-note">الحساب فائدة بسيطة على أساس سنة ٣٦٥ يوم من التاريخ اللي تدخله. الحاسبة تقديرية: مش بتثبت استحقاق الفائدة ولا تاريخ بدايتها، ومش بتغني عن تقدير المحكمة أو الخبير. ولو المبلغ مقداره متروك لتقدير المحكمة، حدّد الخانة أعلاه حتى لا يُعرض رقم نهائي — أما النزاع في المبلغ المعلوم بأساس ثابت فمش مانع من الحساب.</p>
     </div>
 
     <h2 class="about-h2" id="court-fees">رسوم الدعاوى</h2>
@@ -314,6 +315,7 @@
       
       
       
+      
 
 
 
@@ -350,14 +352,14 @@
   </div>
 </footer>
 
-<script src="assets/js/library.js?v=0549a6fbb7"></script>
-<script src="assets/js/aids.js?v=0549a6fbb7"></script>
-  <script src="assets/js/docs.js?v=0549a6fbb7-interest-20261217-1"></script>
-  <script src="assets/js/holidays-data.js?v=0549a6fbb7"></script>
-  <script src="assets/js/deadlines.js?v=0549a6fbb7"></script>
-  <script src="assets/js/nav-sections.js?v=0549a6fbb7"></script>
-  <script src="assets/js/app.js?v=0549a6fbb7"></script>
-<script src="assets/js/pwa.js?v=0549a6fbb7" defer></script>
+<script src="assets/js/library.js?v=8d309b18cd"></script>
+<script src="assets/js/aids.js?v=8d309b18cd"></script>
+  <script src="assets/js/docs.js?v=8d309b18cd-interest-20261217-1"></script>
+  <script src="assets/js/holidays-data.js?v=8d309b18cd"></script>
+  <script src="assets/js/deadlines.js?v=8d309b18cd"></script>
+  <script src="assets/js/nav-sections.js?v=8d309b18cd"></script>
+  <script src="assets/js/app.js?v=8d309b18cd"></script>
+<script src="assets/js/pwa.js?v=8d309b18cd" defer></script>
   <script>
   (function () {
     var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -552,8 +554,8 @@
     }
   })();
   </script>
-<script src="assets/js/offline-manifest.js?v=0549a6fbb7"></script>
-<script src="assets/js/offline-prep.js?v=0549a6fbb7"></script>
+<script src="assets/js/offline-manifest.js?v=8d309b18cd"></script>
+<script src="assets/js/offline-prep.js?v=8d309b18cd"></script>
 <script>
 (function () {
   var RATES = { civil: 4, commercial: 5, max: 7 }; // المادتان ٢٢٦ و٢٢٧ من القانون المدني
@@ -573,7 +575,7 @@
   }
   function calc() {
     if (disputed && disputed.checked) {
-      out.textContent = 'المبلغ مش محدد قضائيًا، فمفيش رقم فائدة يتعرض. الحاسبة بتحسب على مبلغ معلوم المقدار، وتقدير المبلغ نفسه للمحكمة.';
+      out.textContent = 'المبلغ مش معلوم على أسس ثابتة وقت الطلب، فمفيش رقم فائدة يتعرض. المادة ٢٢٦ بتربط الفائدة من تاريخ المطالبة بالمبالغ المعلومة المقدار اللي تحديدها قائم على أسس ثابتة من غير سلطة تقدير للقضاء.';
       steps.textContent = '';
       return;
     }

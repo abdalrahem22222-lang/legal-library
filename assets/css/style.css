@@ -269,7 +269,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* Layout: article + sidebar */
 .doc-body .wrap{padding-block:20px 40px}
-.doc-layout{display:grid;gap:20px}
+.doc-layout{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 
 .article-body{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);

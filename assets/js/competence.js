@@ -1,0 +1,94 @@
+(function () {
+  'use strict';
+  var D = window.COMPETENCE;
+  var root = document.getElementById('cmp-root');
+  if (!D || !root) return;
+  var path = [];
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function lawLink(b) {
+    var name = (D.laws && D.laws[b.law]) || b.law;
+    return '<a class="xref" href="document.html?id=' + encodeURIComponent(b.law) + '#' + encodeURIComponent(b.aid) + '">' +
+      esc(name) + ' — المادة ' + esc(b.n) + '</a>';
+  }
+  function renderPath() {
+    if (!path.length) return '';
+    var parts = path.map(function (p) { return '<span>' + esc(p.label) + '</span>'; });
+    return '<div class="doc-sub" style="margin:0 0 12px">' + parts.join(' ← ') + '</div>';
+  }
+  function renderResult(res, id) {
+    var wrap = el('div', 'sum-law');
+    wrap.innerHTML =
+      '<p style="margin:0 0 6px"><b>المحكمة المختصة نوعيًا:</b> ' + esc(res.court) + '</p>' +
+      (res.kind ? '<p style="margin:0 0 6px"><b>نوع الحكم:</b> ' + esc(res.kind) + '</p>' : '') +
+      '<p style="margin:0 0 6px"><b>الاختصاص المكاني:</b> ' + esc(res.place) + '</p>' +
+      (res.note ? '<p style="margin:0 0 10px">' + esc(res.note) + '</p>' : '') +
+      '<p style="margin:0 0 6px"><b>الأساس من النصوص:</b></p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' + res.basis.map(lawLink).join('') + '</div>';
+    return wrap;
+  }
+  function render() {
+    root.innerHTML = '';
+    var node = D.nodes[D.start];
+    var i = 0;
+    while (node && path[i]) {
+      var opt = null;
+      for (var k = 0; k < node.options.length; k++) {
+        if (node.options[k].t === path[i].label) { opt = node.options[k]; break; }
+      }
+      if (!opt) break;
+      if (D.results[opt.to]) {
+        var head = el('div');
+        head.innerHTML = renderPath();
+        root.appendChild(head);
+        root.appendChild(renderResult(D.results[opt.to], opt.to));
+        var again = el('button', 'btn', 'ابدأ من جديد');
+        again.type = 'button';
+        again.style.marginTop = '14px';
+        again.addEventListener('click', function () { path = []; render(); });
+        root.appendChild(again);
+        return;
+      }
+      node = D.nodes[opt.to];
+      i++;
+    }
+    if (!node) return;
+    root.appendChild(el('div', null, renderPath()));
+    var box = el('div', 'sum-law');
+    box.appendChild(el('p', null, '<b>' + esc(node.q) + '</b>'));
+    var list = el('div', null, '');
+    list.style.display = 'flex';
+    list.style.flexDirection = 'column';
+    list.style.gap = '8px';
+    node.options.forEach(function (o) {
+      var b = el('button', 'btn', esc(o.t));
+      b.type = 'button';
+      b.style.textAlign = 'start';
+      b.addEventListener('click', function () {
+        path.push({ label: o.t });
+        render();
+      });
+      list.appendChild(b);
+    });
+    box.appendChild(list);
+    root.appendChild(box);
+    if (path.length) {
+      var back = el('button', 'btn', 'رجوع');
+      back.type = 'button';
+      back.style.marginTop = '12px';
+      back.addEventListener('click', function () { path.pop(); render(); });
+      root.appendChild(back);
+    }
+  }
+  render();
+})();

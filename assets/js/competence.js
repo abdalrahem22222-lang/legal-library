@@ -33,6 +33,9 @@
       (res.kind ? '<p style="margin:0 0 6px"><b>نوع الحكم:</b> ' + esc(res.kind) + '</p>' : '') +
       '<p style="margin:0 0 6px"><b>الاختصاص المكاني:</b> ' + esc(res.place) + '</p>' +
       (res.note ? '<p style="margin:0 0 10px">' + esc(res.note) + '</p>' : '') +
+      (res.places && res.places.length ? '<p style="margin:0 0 6px"><b>الاختصاص المكاني بالتفصيل:</b></p><ul style="margin:0 0 10px;padding-inline-start:18px">' + res.places.map(function (x) {
+        return '<li style="margin-bottom:6px"><b>' + esc(x.t) + ':</b> ' + esc(x.p) + ' <span style="white-space:nowrap">(' + x.a.map(function (b) { return '<a class="xref" href="document.html?id=' + encodeURIComponent(b.law) + '#' + encodeURIComponent(b.aid) + '">م ' + esc(b.n) + '</a>'; }).join('، ') + ')</span></li>';
+      }).join('') + '</ul>' : '') +
       '<p style="margin:0 0 6px"><b>الأساس من النصوص:</b></p>' +
       '<div style="display:flex;flex-wrap:wrap;gap:8px">' + res.basis.map(lawLink).join('') + '</div>';
     return wrap;

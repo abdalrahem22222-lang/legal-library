@@ -1,9 +1,10 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-cc209bb988';
+const CACHE = 'legal-library-9c355e9e40';
 const ASSETS = [
   "./manifest.webmanifest",
   "./404.html",
   "./about.html",
+  "./amendments.html",
   "./assets/css/style.css",
   "./assets/fonts/NotoKufiArabic-Bold.woff",
   "./assets/fonts/NotoKufiArabic-SemiBold.woff",
@@ -18,6 +19,8 @@ const ASSETS = [
   "./assets/icons/icon-512.png",
   "./assets/icons/icon-maskable-512.png",
   "./assets/js/aids.js",
+  "./assets/js/amendments-data.js",
+  "./assets/js/amendments.js",
   "./assets/js/app.js",
   "./assets/js/beginner.js",
   "./assets/js/books-data.js",

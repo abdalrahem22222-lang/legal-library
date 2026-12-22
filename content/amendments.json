@@ -557,6 +557,11 @@
  ],
  "skipped": [
   {
+   "law": "arbitration-1994",
+   "n": 14,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
    "law": "civil-procedure",
    "n": 86,
    "why": "note names other articles"
@@ -587,9 +592,24 @@
    "why": "no amending law number"
   },
   {
+   "law": "crim-procedure",
+   "n": 342,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "crim-procedure",
+   "n": 490,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
    "law": "income-tax-2005",
    "n": 8,
    "why": "note names other articles"
+  },
+  {
+   "law": "income-tax-2005",
+   "n": 87,
+   "why": "footnote wording does not attach the amendment to this article"
   },
   {
    "law": "income-tax-2005",
@@ -597,9 +617,1474 @@
    "why": "note names other articles"
   },
   {
+   "law": "judicial-fees-1944",
+   "n": 4,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 2,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 10,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 11,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 12,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 14,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 15,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 17,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 18,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 20,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 22,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 23,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 25,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 28,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 34,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 35,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 36,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 44,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 46,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 50,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 51,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 52,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 53,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 56,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 75,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 77,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 77,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 77,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 77,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 78,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 78,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 78,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 78,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 79,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 80,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 80,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 80,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 81,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 82,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 82,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 82,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 82,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 83,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 84,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 85,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 86,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 86,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 86,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 86,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 86,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 86,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 87,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 88,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 88,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 88,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 88,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 89,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 89,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 90,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 90,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 92,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 93,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 94,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 95,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 96,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 97,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 99,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 103,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 104,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 105,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 106,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 106,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 106,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 107,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 107,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 108,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 108,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 110,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 111,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 112,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 113,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 113,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 114,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 115,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 116,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 116,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 116,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 116,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 116,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 117,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 117,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 118,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 119,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 120,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 121,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 122,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 123,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 124,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 124,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 124,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 124,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 126,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 127,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 128,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 129,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 132,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 133,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 135,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 136,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 137,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 137,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 137,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 138,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 139,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 140,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 142,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 143,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 144,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 145,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 146,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 147,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 148,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 150,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 151,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 152,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 153,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 154,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 155,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 156,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 157,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 158,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 160,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 161,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 162,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 162,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 162,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 163,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 164,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 165,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 166,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 167,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 168,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 169,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 170,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 170,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 171,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 172,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 174,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 176,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 177,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 178,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 178,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 179,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 181,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 182,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 184,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 185,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 186,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 186,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 187,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 189,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 190,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 192,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 193,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 194,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 198,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 201,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 202,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 202,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 203,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 203,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 204,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 204,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 204,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 205,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 206,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 206,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 211,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 212,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 213,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 214,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 214,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 216,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 217,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 218,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 219,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 220,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 222,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 226,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 227,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 228,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 229,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 229,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 234,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 235,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 236,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 239,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 240,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 241,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 242,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 243,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 243,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 244,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 246,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 251,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 252,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 252,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 253,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 254,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 255,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 260,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 263,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 278,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 280,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 282,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 284,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 287,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 292,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 295,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 296,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 297,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 298,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 302,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 303,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 306,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 307,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 308,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 308,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 309,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 309,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 309,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 310,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 312,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 313,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 314,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 315,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 316,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 316,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 316,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 316,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 317,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 321,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 321,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 323,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 323,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 324,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 325,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 327,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 335,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 336,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 339,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 343,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 344,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 345,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 352,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 354,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 355,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 356,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 357,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 358,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 359,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 360,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 361,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 361,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 361,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 362,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 364,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 365,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 366,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 368,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 373,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 374,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 374,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 375,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 376,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 377,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 378,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 379,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "penal-code",
+   "n": 380,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
    "law": "real-estate-registration-1946",
    "n": 61,
    "why": "note names other articles"
+  },
+  {
+   "law": "rent-1977",
+   "n": 88,
+   "why": "footnote wording does not attach the amendment to this article"
   }
  ],
  "laws": {

@@ -37,6 +37,7 @@
     return '<article class="pr-card">' +
       '<div class="pr-top">' +
         '<span class="chip chip--ok">' + esc(e.court) + '</span>' +
+        (e.court_code === 'constitutional' ? '<span class="chip chip--ghost" title="مبدأ منقول من ناشر واحد، لم يُقابل بمصدر ثانٍ مستقل">مصدر واحد</span>' : '') +
         '<span class="chip chip--ghost">' + esc(e.topic) + '</span>' +
         '<span class="chip">' + esc(e.published_subject) + '</span>' +
       '</div>' +

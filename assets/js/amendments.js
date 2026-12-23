@@ -63,7 +63,7 @@
 
   // ---------- جدول ربط المواد بتعديلاتها ----------
   out.push('<h2 class="doc-title" style="font-size:20px;margin:22px 0 10px">ربط المواد بتعديلاتها</h2>');
-  out.push('<p class="doc-sub">كل صف معناه إن حاشية المصدر في نص القانون بتقول إن المادة دي اتعدلت بالقانون ده. الرقم والتاريخ منقولين من الحاشية زي ما هي، من غير استنتاج.</p>');
+  out.push('<p class="doc-sub">كل صف معناه إن حاشية المصدر في نص القانون بتقول إن المادة دي مسّها تعديل بالقانون ده (أو بالدستور، لو ده اللي مكتوب). الرقم والتاريخ منقولين من الحاشية زي ما هي، من غير استنتاج.</p>');
   out.push('<div style="margin:0 0 12px"><input id="amd-q" type="search" placeholder="دوّر برقم المادة أو القانون" style="width:100%;padding:10px 12px;border:1px solid var(--line,#d8d8d8);border-radius:10px;font:inherit"></div>');
   out.push('<div id="amd-rows"></div>');
   root.innerHTML = out.join('');
@@ -88,7 +88,7 @@
         html += '<div style="border-top:1px solid var(--line,#eee);padding:8px 0">' +
           '<p style="margin:0 0 4px"><a class="xref" href="' + articleHref(r) + '">' + esc(r.label || ('المادة ' + r.n)) + '</a>' +
           (r.pair ? ' <span style="font-size:12px;background:#0d4a41;color:#fff;border-radius:6px;padding:1px 6px">النصين متوفرين</span>' : '') + '</p>' +
-          '<p class="doc-sub" style="margin:0">معدَّلة بالقانون: <b>' + esc(r.laws) + '</b>' +
+          '<p class="doc-sub" style="margin:0">التعديل: <b>' + esc(r.laws) + '</b>' +
           (r.gazette ? ' · الجريدة: العدد ' + esc(r.gazette) : '') +
           (r.date ? ' · ' + fmtDate(r.date) : '') +
           (r.effect ? ' · سريان من ' + fmtDate(r.effect) : '') + '</p>' +

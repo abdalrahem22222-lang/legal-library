@@ -1034,6 +1034,9 @@
       ((d.meta && /ملغى/.test(d.meta.status || ''))
         ? '<p class="status-banner status-banner--repealed">' + icon('gavel') + ' ' + escapeHtml(d.meta.status) + '</p>'
         : '') +
+      ((d.meta && /يحتاج مراجعة سريان/.test(d.meta.status || ''))
+        ? '<p class="status-banner status-banner--check">' + icon('gavel') + ' لم نتحقق من سريان هذا النص — راجعه قبل الاعتماد عليه.</p>'
+        : '') +
       '<h1 class="doc-title">' + escapeHtml(d.title) + '</h1>' +
       '<p class="doc-sub">' + escapeHtml(d.subtitle || '') + '</p>' +
       '<dl class="doc-meta">' + (d.fields || []).map(function (f) {

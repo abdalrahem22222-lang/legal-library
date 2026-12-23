@@ -86,7 +86,7 @@
       html += '<div class="sum-law" style="margin-bottom:14px"><p style="margin:0 0 8px"><b>' + esc(groups[law][0].lawTitle) + '</b></p>';
       groups[law].forEach(function (r) {
         html += '<div style="border-top:1px solid var(--line,#eee);padding:8px 0">' +
-          '<p style="margin:0 0 4px"><a class="xref" href="' + articleHref(r) + '">المادة ' + esc(r.n) + '</a>' +
+          '<p style="margin:0 0 4px"><a class="xref" href="' + articleHref(r) + '">' + esc(r.label || ('المادة ' + r.n)) + '</a>' +
           (r.pair ? ' <span style="font-size:12px;background:#0d4a41;color:#fff;border-radius:6px;padding:1px 6px">النصين متوفرين</span>' : '') + '</p>' +
           '<p class="doc-sub" style="margin:0">معدَّلة بالقانون: <b>' + esc(r.laws) + '</b>' +
           (r.gazette ? ' · الجريدة: العدد ' + esc(r.gazette) : '') +

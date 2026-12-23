@@ -5,6 +5,7 @@
    "law": "consumer-2018",
    "n": 71,
    "aid": "a٧١",
+   "label": "",
    "amendingLaws": [
     {
      "number": "20",
@@ -24,6 +25,7 @@
    "law": "income-tax-2005",
    "n": 42,
    "aid": "it42",
+   "label": "",
    "amendingLaws": [
     {
      "number": "5",
@@ -60,6 +62,7 @@
    "law": "judicial-fees-1944",
    "n": 1,
    "aid": "a١",
+   "label": "",
    "amendingLaws": [
     {
      "number": "126",
@@ -79,6 +82,7 @@
    "law": "judicial-fees-1944",
    "n": 3,
    "aid": "a٣",
+   "label": "",
    "amendingLaws": [
     {
      "number": "126",
@@ -98,6 +102,7 @@
    "law": "judicial-fees-1944",
    "n": 9,
    "aid": "a٩",
+   "label": "",
    "amendingLaws": [
     {
      "number": "126",
@@ -117,6 +122,7 @@
    "law": "judicial-fees-1944",
    "n": 30,
    "aid": "a٣٠",
+   "label": "",
    "amendingLaws": [
     {
      "number": "126",
@@ -136,6 +142,7 @@
    "law": "penal-code",
    "n": 2,
    "aid": "a٢-r1",
+   "label": "",
    "amendingLaws": [
     {
      "number": "68",
@@ -155,6 +162,7 @@
    "law": "penal-code",
    "n": 10,
    "aid": "a١٠-r9",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -174,6 +182,7 @@
    "law": "penal-code",
    "n": 11,
    "aid": "a١١-r10",
+   "label": "",
    "amendingLaws": [
     {
      "number": "169",
@@ -193,6 +202,7 @@
    "law": "penal-code",
    "n": 12,
    "aid": "a١٢-r11",
+   "label": "",
    "amendingLaws": [
     {
      "number": "169",
@@ -212,6 +222,7 @@
    "law": "penal-code",
    "n": 14,
    "aid": "a١٤-r13",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -231,6 +242,7 @@
    "law": "penal-code",
    "n": 15,
    "aid": "a١٥-r14",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -250,6 +262,7 @@
    "law": "penal-code",
    "n": 17,
    "aid": "a١٧-r16",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -269,6 +282,7 @@
    "law": "penal-code",
    "n": 18,
    "aid": "a١٨-r17",
+   "label": "",
    "amendingLaws": [
     {
      "number": "49",
@@ -288,6 +302,7 @@
    "law": "penal-code",
    "n": 20,
    "aid": "a20",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -307,6 +322,7 @@
    "law": "penal-code",
    "n": 22,
    "aid": "a٢٢-r21",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -326,6 +342,7 @@
    "law": "penal-code",
    "n": 23,
    "aid": "a٢٣-r22",
+   "label": "",
    "amendingLaws": [
     {
      "number": "174",
@@ -345,6 +362,7 @@
    "law": "penal-code",
    "n": 25,
    "aid": "a٢٥-r24",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -364,6 +382,7 @@
    "law": "penal-code",
    "n": 28,
    "aid": "a٢٨-r27",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -383,6 +402,7 @@
    "law": "penal-code",
    "n": 34,
    "aid": "a٣٤-r33",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -402,6 +422,7 @@
    "law": "penal-code",
    "n": 35,
    "aid": "a٣٥-r34",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -421,6 +442,7 @@
    "law": "penal-code",
    "n": 36,
    "aid": "a٣٦-r35",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -440,6 +462,7 @@
    "law": "penal-code",
    "n": 44,
    "aid": "a44-r",
+   "label": "المادة ٤٤ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "63",
@@ -459,6 +482,7 @@
    "law": "penal-code",
    "n": 46,
    "aid": "a٤٦-r46",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -478,6 +502,7 @@
    "law": "penal-code",
    "n": 50,
    "aid": "a٥٠-r49",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -497,6 +522,7 @@
    "law": "penal-code",
    "n": 51,
    "aid": "a٥١-r50",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -516,6 +542,7 @@
    "law": "penal-code",
    "n": 52,
    "aid": "a٥٢-r51",
+   "label": "",
    "amendingLaws": [
     {
      "number": "59",
@@ -535,6 +562,7 @@
    "law": "penal-code",
    "n": 53,
    "aid": "a٥٣-r52",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -554,6 +582,7 @@
    "law": "penal-code",
    "n": 56,
    "aid": "a٥٦-r55",
+   "label": "",
    "amendingLaws": [
     {
      "number": "435",
@@ -573,6 +602,7 @@
    "law": "penal-code",
    "n": 75,
    "aid": "a٧٥-r64",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -592,14 +622,11 @@
    "law": "penal-code",
    "n": 77,
    "aid": "a77",
+   "label": "",
    "amendingLaws": [
     {
      "number": "112",
      "year": "1957"
-    },
-    {
-     "number": "95",
-     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -613,16 +640,73 @@
   },
   {
    "law": "penal-code",
+   "n": 77,
+   "aid": "a77-r4",
+   "label": "المادة ٧٧ — نص ٥ من ٧",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 77,
+   "aid": "a77-r5",
+   "label": "المادة ٧٧ — نص ٦ من ٧",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 77,
+   "aid": "a77-r6",
+   "label": "المادة ٧٧ — نص ٧ من ٧",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
    "n": 78,
    "aid": "a78",
+   "label": "",
    "amendingLaws": [
     {
      "number": "128",
      "year": "2014"
-    },
-    {
-     "number": "95",
-     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -636,8 +720,69 @@
   },
   {
    "law": "penal-code",
+   "n": 78,
+   "aid": "a78-r4",
+   "label": "المادة ٧٨ — نص ٥ من ٧",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 78,
+   "aid": "a78-r5",
+   "label": "المادة ٧٨ — نص ٦ من ٧",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 78,
+   "aid": "a78-r6",
+   "label": "المادة ٧٨ — نص ٧ من ٧",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
    "n": 79,
    "aid": "a79",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -657,18 +802,11 @@
    "law": "penal-code",
    "n": 80,
    "aid": "a80",
+   "label": "",
    "amendingLaws": [
     {
      "number": "112",
      "year": "1957"
-    },
-    {
-     "number": "95",
-     "year": "2003"
-    },
-    {
-     "number": "147",
-     "year": "2006"
     }
    ],
    "gazetteIssue": "",
@@ -682,8 +820,49 @@
   },
   {
    "law": "penal-code",
+   "n": 80,
+   "aid": "a80-r3",
+   "label": "المادة ٨٠ — نص ٤ من ٧",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 80,
+   "aid": "a80-r4",
+   "label": "المادة ٨٠ — نص ٥ من ٧",
+   "amendingLaws": [
+    {
+     "number": "147",
+     "year": "2006"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2006-07-15",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ١٤٧ لسنة ٢٠٠٦ المنشور بالجريدة الرسمية بتاريخ ١٥ / ٠٧ / ٢٠٠٦"
+  },
+  {
+   "law": "penal-code",
    "n": 81,
    "aid": "a81",
+   "label": "",
    "amendingLaws": [
     {
      "number": "59",
@@ -703,18 +882,11 @@
    "law": "penal-code",
    "n": 82,
    "aid": "a82",
+   "label": "",
    "amendingLaws": [
     {
      "number": "112",
      "year": "1957"
-    },
-    {
-     "number": "21",
-     "year": "2015"
-    },
-    {
-     "number": "95",
-     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -728,8 +900,69 @@
   },
   {
    "law": "penal-code",
+   "n": 82,
+   "aid": "a82-r",
+   "label": "المادة ٨٢ — نص ٢ من ٥",
+   "amendingLaws": [
+    {
+     "number": "21",
+     "year": "2015"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2015-04-08",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٢١ لسنة ٢٠١٥ المنشور بالجريدة الرسمية بتاريخ ٠٨ / ٠٤ / ٢٠١٥"
+  },
+  {
+   "law": "penal-code",
+   "n": 82,
+   "aid": "a82-r2",
+   "label": "المادة ٨٢ — نص ٣ من ٥",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 82,
+   "aid": "a82-r3",
+   "label": "المادة ٨٢ — نص ٤ من ٥",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
    "n": 83,
    "aid": "a83",
+   "label": "",
    "amendingLaws": [
     {
      "number": "112",
@@ -749,6 +982,7 @@
    "law": "penal-code",
    "n": 84,
    "aid": "a84",
+   "label": "",
    "amendingLaws": [
     {
      "number": "112",
@@ -768,6 +1002,7 @@
    "law": "penal-code",
    "n": 85,
    "aid": "a85",
+   "label": "",
    "amendingLaws": [
     {
      "number": "112",
@@ -787,18 +1022,11 @@
    "law": "penal-code",
    "n": 86,
    "aid": "a86",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
      "year": "1992"
-    },
-    {
-     "number": "147",
-     "year": "2006"
-    },
-    {
-     "number": "95",
-     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -812,8 +1040,109 @@
   },
   {
    "law": "penal-code",
+   "n": 86,
+   "aid": "a86-r",
+   "label": "المادة ٨٦ — نص ٢ من ٦",
+   "amendingLaws": [
+    {
+     "number": "147",
+     "year": "2006"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2006-07-15",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ١٤٧ لسنة ٢٠٠٦ المنشور بالجريدة الرسمية بتاريخ ١٥ / ٠٧ / ٢٠٠٦"
+  },
+  {
+   "law": "penal-code",
+   "n": 86,
+   "aid": "a86-r2",
+   "label": "المادة ٨٦ — نص ٣ من ٦",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 86,
+   "aid": "a86-r3",
+   "label": "المادة ٨٦ — نص ٤ من ٦",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 86,
+   "aid": "a86-r4",
+   "label": "المادة ٨٦ — نص ٥ من ٦",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 86,
+   "aid": "a86-r5",
+   "label": "المادة ٨٦ — نص ٦ من ٦",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
    "n": 87,
    "aid": "a٨٧-r108",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -833,6 +1162,67 @@
    "law": "penal-code",
    "n": 88,
    "aid": "a88",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 88,
+   "aid": "a88-r",
+   "label": "المادة ٨٨ — نص ٢ من ٧",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 88,
+   "aid": "a88-r2",
+   "label": "المادة ٨٨ — نص ٣ من ٧",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 88,
+   "aid": "a88-r4",
+   "label": "المادة ٨٨ — نص ٥ من ٧",
    "amendingLaws": [
     {
      "number": "95",
@@ -852,6 +1242,27 @@
    "law": "penal-code",
    "n": 89,
    "aid": "a89",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 89,
+   "aid": "a89-r",
+   "label": "المادة ٨٩ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "95",
@@ -871,6 +1282,27 @@
    "law": "penal-code",
    "n": 90,
    "aid": "a90",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 90,
+   "aid": "a90-r",
+   "label": "المادة ٩٠ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "95",
@@ -890,6 +1322,7 @@
    "law": "penal-code",
    "n": 92,
    "aid": "a٩٢-r121",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -909,6 +1342,7 @@
    "law": "penal-code",
    "n": 93,
    "aid": "a٩٣-r122",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -928,6 +1362,7 @@
    "law": "penal-code",
    "n": 94,
    "aid": "a٩٤-r123",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -947,6 +1382,7 @@
    "law": "penal-code",
    "n": 95,
    "aid": "a٩٥-r124",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -966,6 +1402,7 @@
    "law": "penal-code",
    "n": 96,
    "aid": "a٩٦-r125",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -985,6 +1422,7 @@
    "law": "penal-code",
    "n": 97,
    "aid": "a٩٧-r126",
+   "label": "",
    "amendingLaws": [
     {
      "number": "112",
@@ -1004,26 +1442,11 @@
    "law": "penal-code",
    "n": 98,
    "aid": "a98",
+   "label": "",
    "amendingLaws": [
     {
      "number": "112",
      "year": "1957"
-    },
-    {
-     "number": "95",
-     "year": "2003"
-    },
-    {
-     "number": "147",
-     "year": "2006"
-    },
-    {
-     "number": "29",
-     "year": "1982"
-    },
-    {
-     "number": "34",
-     "year": "1970"
     }
    ],
    "gazetteIssue": "",
@@ -1037,8 +1460,170 @@
   },
   {
    "law": "penal-code",
+   "n": 98,
+   "aid": "a98-r",
+   "label": "المادة ٩٨ — نص ٢ من ٩",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "aid": "a98-r2",
+   "label": "المادة ٩٨ — نص ٣ من ٩",
+   "amendingLaws": [
+    {
+     "number": "147",
+     "year": "2006"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2006-07-15",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ١٤٧ لسنة ٢٠٠٦ المنشور بالجريدة الرسمية بتاريخ ١٥ / ٠٧ / ٢٠٠٦"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "aid": "a98-r3",
+   "label": "المادة ٩٨ — نص ٤ من ٩",
+   "amendingLaws": [
+    {
+     "number": "",
+     "year": "1971",
+     "kind": "دستور"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1971-09-12",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بدستور سنة ١٩٧١ المنشور بالجريدة الرسمية بتاريخ ١٢ / ٠٩ / ١٩٧١"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "aid": "a98-r4",
+   "label": "المادة ٩٨ — نص ٥ من ٩",
+   "amendingLaws": [
+    {
+     "number": "147",
+     "year": "2006"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2006-07-15",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ١٤٧ لسنة ٢٠٠٦ المنشور بالجريدة الرسمية بتاريخ ١٥ / ٠٧ / ٢٠٠٦"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "aid": "a98-r5",
+   "label": "المادة ٩٨ — نص ٦ من ٩",
+   "amendingLaws": [
+    {
+     "number": "29",
+     "year": "1982"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1982-04-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "aid": "a98-r6",
+   "label": "المادة ٩٨ — نص ٧ من ٩",
+   "amendingLaws": [
+    {
+     "number": "34",
+     "year": "1970"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1970-05-28",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ٣٤ لسنة ١٩٧٠ المنشور بالجريدة الرسمية بتاريخ ٢٨ / ٠٥ / ١٩٧٠"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "aid": "a98-r7",
+   "label": "المادة ٩٨ — نص ٨ من ٩",
+   "amendingLaws": [
+    {
+     "number": "34",
+     "year": "1970"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1970-05-28",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ٣٤ لسنة ١٩٧٠ المنشور بالجريدة الرسمية بتاريخ ٢٨ / ٠٥ / ١٩٧٠"
+  },
+  {
+   "law": "penal-code",
+   "n": 98,
+   "aid": "a98-r8",
+   "label": "المادة ٩٨ — نص ٩ من ٩",
+   "amendingLaws": [
+    {
+     "number": "147",
+     "year": "2006"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2006-07-15",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ١٤٧ لسنة ٢٠٠٦ المنشور بالجريدة الرسمية بتاريخ ١٥ / ٠٧ / ٢٠٠٦"
+  },
+  {
+   "law": "penal-code",
    "n": 99,
    "aid": "a٩٩-r136",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -1058,30 +1643,11 @@
    "law": "penal-code",
    "n": 102,
    "aid": "a102",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
      "year": "1982"
-    },
-    {
-     "number": "147",
-     "year": "2006"
-    },
-    {
-     "number": "21",
-     "year": "2018"
-    },
-    {
-     "number": "50",
-     "year": "1949"
-    },
-    {
-     "number": "95",
-     "year": "2003"
-    },
-    {
-     "number": "7",
-     "year": "1952"
     }
    ],
    "gazetteIssue": "",
@@ -1095,16 +1661,193 @@
   },
   {
    "law": "penal-code",
-   "n": 103,
-   "aid": "a103",
+   "n": 102,
+   "aid": "a102-r",
+   "label": "المادة ١٠٢ — نص ٢ من ٨",
+   "amendingLaws": [
+    {
+     "number": "147",
+     "year": "2006"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2006-07-15",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ١٤٧ لسنة ٢٠٠٦ المنشور بالجريدة الرسمية بتاريخ ١٥ / ٠٧ / ٢٠٠٦"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "aid": "a102-r2",
+   "label": "المادة ١٠٢ — نص ٣ من ٨",
+   "amendingLaws": [
+    {
+     "number": "21",
+     "year": "2018"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2018-04-02",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ٢١ لسنة ٢٠١٨ المنشور بالجريدة الرسمية بتاريخ ٢ / ٠٤ / ٢٠١٨"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "aid": "a102-r3",
+   "label": "المادة ١٠٢ — نص ٤ من ٨",
+   "amendingLaws": [
+    {
+     "number": "50",
+     "year": "1949"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1949-04-26",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٥٠ لسنة ١٩٤٩ المنشور بالجريدة الرسمية بتاريخ ٢٦ / ٠٤ / ١٩٤٩"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "aid": "a102-r4",
+   "label": "المادة ١٠٢ — نص ٥ من ٨",
    "amendingLaws": [
     {
      "number": "95",
      "year": "2003"
-    },
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "aid": "a102-r5",
+   "label": "المادة ١٠٢ — نص ٦ من ٨",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "aid": "a102-r6",
+   "label": "المادة ١٠٢ — نص ٧ من ٨",
+   "amendingLaws": [
+    {
+     "number": "50",
+     "year": "1949"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1949-04-26",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٥٠ لسنة ١٩٤٩ المنشور بالجريدة الرسمية بتاريخ ٢٦ / ٠٤ / ١٩٤٩"
+  },
+  {
+   "law": "penal-code",
+   "n": 102,
+   "aid": "a102-r7",
+   "label": "المادة ١٠٢ — نص ٨ من ٨",
+   "amendingLaws": [
+    {
+     "number": "7",
+     "year": "1952"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1952-01-28",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٧ لسنة ١٩٥٢ المنشور بالجريدة الرسمية بتاريخ ٢٨ / ٠١ / ١٩٥٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 103,
+   "aid": "a103",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 103,
+   "aid": "a103-r",
+   "label": "المادة ١٠٣ — نص ٢ من ٢",
+   "amendingLaws": [
     {
      "number": "120",
      "year": "1962"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1962-07-25",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ١٢٠ لسنة ١٩٦٢ المنشور بالجريدة الرسمية بتاريخ ٢٥ / ٠٧ / ١٩٦٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 104,
+   "aid": "a104",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -1119,38 +1862,12 @@
   {
    "law": "penal-code",
    "n": 104,
-   "aid": "a104",
-   "amendingLaws": [
-    {
-     "number": "95",
-     "year": "2003"
-    },
-    {
-     "number": "120",
-     "year": "1962"
-    }
-   ],
-   "gazetteIssue": "",
-   "gazetteDate": "2003-06-19",
-   "effectFrom": "",
-   "previousText": "",
-   "previousFrom": "",
-   "previousTo": "",
-   "basis": "حاشية المصدر في نص القانون المنقول",
-   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
-  },
-  {
-   "law": "penal-code",
-   "n": 105,
-   "aid": "a105",
+   "aid": "a104-r",
+   "label": "المادة ١٠٤ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "120",
      "year": "1962"
-    },
-    {
-     "number": "69",
-     "year": "1953"
     }
    ],
    "gazetteIssue": "",
@@ -1164,16 +1881,113 @@
   },
   {
    "law": "penal-code",
-   "n": 106,
-   "aid": "a106",
+   "n": 105,
+   "aid": "a105",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "120",
+     "year": "1962"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1962-07-25",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ١٢٠ لسنة ١٩٦٢ المنشور بالجريدة الرسمية بتاريخ ٢٥ / ٠٧ / ١٩٦٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 105,
+   "aid": "a105-r",
+   "label": "المادة ١٠٥ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "69",
      "year": "1953"
-    },
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1953-02-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٦٩ لسنة ١٩٥٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٢ / ١٩٥٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 106,
+   "aid": "a106",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "69",
+     "year": "1953"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1953-02-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٦٩ لسنة ١٩٥٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٢ / ١٩٥٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 106,
+   "aid": "a106-r",
+   "label": "المادة ١٠٦ — نص ٢ من ٤",
+   "amendingLaws": [
+    {
+     "number": "69",
+     "year": "1953"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1953-02-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٦٩ لسنة ١٩٥٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٢ / ١٩٥٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 106,
+   "aid": "a106-r2",
+   "label": "المادة ١٠٦ — نص ٣ من ٤",
+   "amendingLaws": [
     {
      "number": "120",
      "year": "1962"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1962-07-25",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ١٢٠ لسنة ١٩٦٢ المنشور بالجريدة الرسمية بتاريخ ٢٥ / ٠٧ / ١٩٦٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 107,
+   "aid": "a107",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "69",
+     "year": "1953"
     }
    ],
    "gazetteIssue": "",
@@ -1188,7 +2002,8 @@
   {
    "law": "penal-code",
    "n": 107,
-   "aid": "a107",
+   "aid": "a107-r",
+   "label": "المادة ١٠٧ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "69",
@@ -1208,6 +2023,27 @@
    "law": "penal-code",
    "n": 108,
    "aid": "a108",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "69",
+     "year": "1953"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1953-02-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٦٩ لسنة ١٩٥٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٢ / ١٩٥٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 108,
+   "aid": "a108-r",
+   "label": "المادة ١٠٨ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "69",
@@ -1227,6 +2063,27 @@
    "law": "penal-code",
    "n": 109,
    "aid": "a109",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "120",
+     "year": "1962"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1962-07-25",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ١٢٠ لسنة ١٩٦٢ المنشور بالجريدة الرسمية بتاريخ ٢٥ / ٠٧ / ١٩٦٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 109,
+   "aid": "a109-r",
+   "label": "المادة ١٠٩ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "120",
@@ -1246,6 +2103,7 @@
    "law": "penal-code",
    "n": 110,
    "aid": "a١١٠-r164",
+   "label": "",
    "amendingLaws": [
     {
      "number": "69",
@@ -1265,6 +2123,7 @@
    "law": "penal-code",
    "n": 111,
    "aid": "a١١١-r165",
+   "label": "",
    "amendingLaws": [
     {
      "number": "5",
@@ -1284,6 +2143,7 @@
    "law": "penal-code",
    "n": 112,
    "aid": "a١١٢-r166",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -1303,14 +2163,11 @@
    "law": "penal-code",
    "n": 113,
    "aid": "a113",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
      "year": "2003"
-    },
-    {
-     "number": "120",
-     "year": "1962"
     }
    ],
    "gazetteIssue": "",
@@ -1324,8 +2181,29 @@
   },
   {
    "law": "penal-code",
+   "n": 113,
+   "aid": "a113-r",
+   "label": "المادة ١١٣ — نص ٢ من ٢",
+   "amendingLaws": [
+    {
+     "number": "120",
+     "year": "1962"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1962-07-25",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ١٢٠ لسنة ١٩٦٢ المنشور بالجريدة الرسمية بتاريخ ٢٥ / ٠٧ / ١٩٦٢"
+  },
+  {
+   "law": "penal-code",
    "n": 114,
    "aid": "a١١٤-r169",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -1345,14 +2223,71 @@
    "law": "penal-code",
    "n": 115,
    "aid": "a115",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
      "year": "2003"
-    },
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 115,
+   "aid": "a115-r",
+   "label": "المادة ١١٥ — نص ٢ من ٢",
+   "amendingLaws": [
     {
      "number": "164",
      "year": "2019"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2019-12-12",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ١٦٤ لسنة ٢٠١٩ المنشور بالجريدة الرسمية بتاريخ ١٢ / ١٢ / ٢٠١٩"
+  },
+  {
+   "law": "penal-code",
+   "n": 116,
+   "aid": "a116",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "63",
+     "year": "1975"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1975-07-31",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٦٣ لسنة ١٩٧٥ المنشور بالجريدة الرسمية بتاريخ ٣١ / ٠٧ / ١٩٧٥"
+  },
+  {
+   "law": "penal-code",
+   "n": 116,
+   "aid": "a116-r",
+   "label": "المادة ١١٦ — نص ٢ من ٥",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -1367,19 +2302,12 @@
   {
    "law": "penal-code",
    "n": 116,
-   "aid": "a116",
+   "aid": "a116-r2",
+   "label": "المادة ١١٦ — نص ٣ من ٥",
    "amendingLaws": [
     {
      "number": "63",
      "year": "1975"
-    },
-    {
-     "number": "95",
-     "year": "2003"
-    },
-    {
-     "number": "29",
-     "year": "1982"
     }
    ],
    "gazetteIssue": "",
@@ -1393,8 +2321,69 @@
   },
   {
    "law": "penal-code",
+   "n": 116,
+   "aid": "a116-r3",
+   "label": "المادة ١١٦ — نص ٤ من ٥",
+   "amendingLaws": [
+    {
+     "number": "29",
+     "year": "1982"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1982-04-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 116,
+   "aid": "a116-r4",
+   "label": "المادة ١١٦ — نص ٥ من ٥",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
    "n": 117,
    "aid": "a117",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 117,
+   "aid": "a117-r",
+   "label": "المادة ١١٧ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "95",
@@ -1414,6 +2403,7 @@
    "law": "penal-code",
    "n": 118,
    "aid": "a118",
+   "label": "",
    "amendingLaws": [
     {
      "number": "63",
@@ -1432,7 +2422,29 @@
   {
    "law": "penal-code",
    "n": 119,
+   "aid": "a119",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "",
+     "year": "1980",
+     "kind": "دستور"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1980-06-26",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بدستور سنة ١٩٨٠ المنشور بالجريدة الرسمية بتاريخ ٢٦ / ٠٦ / ١٩٨٠"
+  },
+  {
+   "law": "penal-code",
+   "n": 119,
    "aid": "a119-r",
+   "label": "المادة ١١٩ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "63",
@@ -1452,6 +2464,7 @@
    "law": "penal-code",
    "n": 120,
    "aid": "a١٢٠-r185",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1471,6 +2484,7 @@
    "law": "penal-code",
    "n": 121,
    "aid": "a١٢١-r186",
+   "label": "",
    "amendingLaws": [
     {
      "number": "112",
@@ -1490,6 +2504,7 @@
    "law": "penal-code",
    "n": 122,
    "aid": "a١٢٢-r187",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1509,6 +2524,7 @@
    "law": "penal-code",
    "n": 123,
    "aid": "a١٢٣-r188",
+   "label": "",
    "amendingLaws": [
     {
      "number": "123",
@@ -1528,18 +2544,11 @@
    "law": "penal-code",
    "n": 124,
    "aid": "a124",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
      "year": "1982"
-    },
-    {
-     "number": "147",
-     "year": "2006"
-    },
-    {
-     "number": "24",
-     "year": "1951"
     }
    ],
    "gazetteIssue": "",
@@ -1553,8 +2562,69 @@
   },
   {
    "law": "penal-code",
+   "n": 124,
+   "aid": "a124-r",
+   "label": "المادة ١٢٤ — نص ٢ من ٤",
+   "amendingLaws": [
+    {
+     "number": "147",
+     "year": "2006"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2006-07-15",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ١٤٧ لسنة ٢٠٠٦ المنشور بالجريدة الرسمية بتاريخ ١٥ / ٠٧ / ٢٠٠٦"
+  },
+  {
+   "law": "penal-code",
+   "n": 124,
+   "aid": "a124-r2",
+   "label": "المادة ١٢٤ — نص ٣ من ٤",
+   "amendingLaws": [
+    {
+     "number": "24",
+     "year": "1951"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1951-02-08",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٢٤ لسنة ١٩٥١ المنشور بالجريدة الرسمية بتاريخ ٠٨ / ٠٢ / ١٩٥١"
+  },
+  {
+   "law": "penal-code",
+   "n": 124,
+   "aid": "a124-r3",
+   "label": "المادة ١٢٤ — نص ٤ من ٤",
+   "amendingLaws": [
+    {
+     "number": "24",
+     "year": "1951"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1951-02-08",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٢٤ لسنة ١٩٥١ المنشور بالجريدة الرسمية بتاريخ ٠٨ / ٠٢ / ١٩٥١"
+  },
+  {
+   "law": "penal-code",
    "n": 126,
    "aid": "a١٢٦-r194",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -1574,6 +2644,7 @@
    "law": "penal-code",
    "n": 127,
    "aid": "a١٢٧-r195",
+   "label": "",
    "amendingLaws": [
     {
      "number": "37",
@@ -1593,6 +2664,7 @@
    "law": "penal-code",
    "n": 128,
    "aid": "a١٢٨-r196",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1612,6 +2684,7 @@
    "law": "penal-code",
    "n": 129,
    "aid": "a١٢٩-r197",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1631,6 +2704,7 @@
    "law": "penal-code",
    "n": 132,
    "aid": "a١٣٢-r200",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1650,6 +2724,7 @@
    "law": "penal-code",
    "n": 133,
    "aid": "a١٣٣-r201",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1669,6 +2744,7 @@
    "law": "penal-code",
    "n": 135,
    "aid": "a١٣٥-r203",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1688,6 +2764,7 @@
    "law": "penal-code",
    "n": 136,
    "aid": "a١٣٦-r204",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1707,18 +2784,11 @@
    "law": "penal-code",
    "n": 137,
    "aid": "a137",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
      "year": "1982"
-    },
-    {
-     "number": "97",
-     "year": "1955"
-    },
-    {
-     "number": "95",
-     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -1732,8 +2802,49 @@
   },
   {
    "law": "penal-code",
+   "n": 137,
+   "aid": "a137-r",
+   "label": "المادة ١٣٧ — نص ٢ من ٣",
+   "amendingLaws": [
+    {
+     "number": "97",
+     "year": "1955"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1955-03-03",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٩٧ لسنة ١٩٥٥ المنشور بالجريدة الرسمية بتاريخ ٠٣ / ٠٣ / ١٩٥٥"
+  },
+  {
+   "law": "penal-code",
+   "n": 137,
+   "aid": "a137-r2",
+   "label": "المادة ١٣٧ — نص ٣ من ٣",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
    "n": 138,
    "aid": "a١٣٨-r208",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1753,6 +2864,7 @@
    "law": "penal-code",
    "n": 139,
    "aid": "a١٣٩-r209",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1772,6 +2884,7 @@
    "law": "penal-code",
    "n": 140,
    "aid": "a١٤٠-r210",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -1791,6 +2904,7 @@
    "law": "penal-code",
    "n": 142,
    "aid": "a١٤٢-r212",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -1810,6 +2924,7 @@
    "law": "penal-code",
    "n": 143,
    "aid": "a١٤٣-r213",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -1829,6 +2944,7 @@
    "law": "penal-code",
    "n": 144,
    "aid": "a١٤٤-r214",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -1848,6 +2964,7 @@
    "law": "penal-code",
    "n": 145,
    "aid": "a١٤٥-r215",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -1867,6 +2984,7 @@
    "law": "penal-code",
    "n": 146,
    "aid": "a١٤٦-r216",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1886,6 +3004,7 @@
    "law": "penal-code",
    "n": 147,
    "aid": "a١٤٧-r217",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1905,6 +3024,7 @@
    "law": "penal-code",
    "n": 148,
    "aid": "a١٤٨-r218",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1924,6 +3044,7 @@
    "law": "penal-code",
    "n": 150,
    "aid": "a١٥٠-r220",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1943,6 +3064,7 @@
    "law": "penal-code",
    "n": 151,
    "aid": "a١٥١-r221",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -1962,6 +3084,7 @@
    "law": "penal-code",
    "n": 152,
    "aid": "a١٥٢-r222",
+   "label": "",
    "amendingLaws": [
     {
      "number": "63",
@@ -1981,6 +3104,7 @@
    "law": "penal-code",
    "n": 153,
    "aid": "a١٥٣-r223",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2000,6 +3124,7 @@
    "law": "penal-code",
    "n": 154,
    "aid": "a١٥٤-r224",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -2019,6 +3144,7 @@
    "law": "penal-code",
    "n": 155,
    "aid": "a١٥٥-r225",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -2038,6 +3164,7 @@
    "law": "penal-code",
    "n": 156,
    "aid": "a١٥٦-r226",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -2057,6 +3184,7 @@
    "law": "penal-code",
    "n": 157,
    "aid": "a١٥٧-r227",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -2076,6 +3204,7 @@
    "law": "penal-code",
    "n": 158,
    "aid": "a١٥٨-r228",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -2095,6 +3224,7 @@
    "law": "penal-code",
    "n": 160,
    "aid": "a١٦٠-r230",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
@@ -2114,6 +3244,7 @@
    "law": "penal-code",
    "n": 161,
    "aid": "a161-r",
+   "label": "المادة ١٦١ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "126",
@@ -2133,18 +3264,11 @@
    "law": "penal-code",
    "n": 162,
    "aid": "a162",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
      "year": "1992"
-    },
-    {
-     "number": "29",
-     "year": "1982"
-    },
-    {
-     "number": "95",
-     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -2158,8 +3282,49 @@
   },
   {
    "law": "penal-code",
+   "n": 162,
+   "aid": "a162-r",
+   "label": "المادة ١٦٢ — نص ٢ من ٣",
+   "amendingLaws": [
+    {
+     "number": "29",
+     "year": "1982"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1982-04-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 162,
+   "aid": "a162-r2",
+   "label": "المادة ١٦٢ — نص ٣ من ٣",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
    "n": 163,
    "aid": "a١٦٣-r236",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -2179,6 +3344,7 @@
    "law": "penal-code",
    "n": 164,
    "aid": "a١٦٤-r237",
+   "label": "",
    "amendingLaws": [
     {
      "number": "295",
@@ -2198,6 +3364,7 @@
    "law": "penal-code",
    "n": 165,
    "aid": "a١٦٥-r238",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2217,6 +3384,7 @@
    "law": "penal-code",
    "n": 166,
    "aid": "a166-r",
+   "label": "المادة ١٦٦ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "97",
@@ -2236,6 +3404,7 @@
    "law": "penal-code",
    "n": 167,
    "aid": "a١٦٧-r241",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2255,6 +3424,7 @@
    "law": "penal-code",
    "n": 168,
    "aid": "a١٦٨-r242",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2274,6 +3444,7 @@
    "law": "penal-code",
    "n": 169,
    "aid": "a١٦٩-r243",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -2293,6 +3464,27 @@
    "law": "penal-code",
    "n": 170,
    "aid": "a170",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "29",
+     "year": "1982"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1982-04-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 170,
+   "aid": "a170-r",
+   "label": "المادة ١٧٠ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "29",
@@ -2312,6 +3504,7 @@
    "law": "penal-code",
    "n": 171,
    "aid": "a١٧١-r246",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -2331,6 +3524,7 @@
    "law": "penal-code",
    "n": 172,
    "aid": "a١٧٢-r247",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -2350,6 +3544,7 @@
    "law": "penal-code",
    "n": 174,
    "aid": "a١٧٤-r248",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -2369,6 +3564,7 @@
    "law": "penal-code",
    "n": 176,
    "aid": "a١٧٦-r250",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -2388,6 +3584,7 @@
    "law": "penal-code",
    "n": 177,
    "aid": "a١٧٧-r251",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -2407,6 +3604,27 @@
    "law": "penal-code",
    "n": 178,
    "aid": "a178",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "147",
+     "year": "2006"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2006-07-15",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ١٤٧ لسنة ٢٠٠٦ المنشور بالجريدة الرسمية بتاريخ ١٥ / ٠٧ / ٢٠٠٦"
+  },
+  {
+   "law": "penal-code",
+   "n": 178,
+   "aid": "a178-r",
+   "label": "المادة ١٧٨ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "147",
@@ -2426,6 +3644,7 @@
    "law": "penal-code",
    "n": 179,
    "aid": "a١٧٩-r254",
+   "label": "",
    "amendingLaws": [
     {
      "number": "77",
@@ -2445,6 +3664,7 @@
    "law": "penal-code",
    "n": 181,
    "aid": "a١٨١-r255",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -2464,6 +3684,7 @@
    "law": "penal-code",
    "n": 182,
    "aid": "a١٨٢-r256",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -2483,6 +3704,7 @@
    "law": "penal-code",
    "n": 184,
    "aid": "a١٨٤-r257",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2502,6 +3724,7 @@
    "law": "penal-code",
    "n": 185,
    "aid": "a١٨٥-r258",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -2521,14 +3744,11 @@
    "law": "penal-code",
    "n": 186,
    "aid": "a186",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
      "year": "1996"
-    },
-    {
-     "number": "71",
-     "year": "2021"
     }
    ],
    "gazetteIssue": "",
@@ -2542,8 +3762,29 @@
   },
   {
    "law": "penal-code",
+   "n": 186,
+   "aid": "a186-r",
+   "label": "المادة ١٨٦ — نص ٢ من ٢",
+   "amendingLaws": [
+    {
+     "number": "71",
+     "year": "2021"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2021-06-13",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٧١ لسنة ٢٠٢١ المنشور بتاريخ ١٣ / ٦ / ٢٠٢١"
+  },
+  {
+   "law": "penal-code",
    "n": 187,
    "aid": "a١٨٧-r261",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2563,6 +3804,7 @@
    "law": "penal-code",
    "n": 189,
    "aid": "a١٨٩-r263",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -2582,6 +3824,7 @@
    "law": "penal-code",
    "n": 190,
    "aid": "a١٩٠-r264",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2601,6 +3844,7 @@
    "law": "penal-code",
    "n": 192,
    "aid": "a١٩٢-r266",
+   "label": "",
    "amendingLaws": [
     {
      "number": "106",
@@ -2620,6 +3864,7 @@
    "law": "penal-code",
    "n": 193,
    "aid": "a١٩٣-r267",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2639,6 +3884,7 @@
    "law": "penal-code",
    "n": 194,
    "aid": "a١٩٤-r268",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2658,6 +3904,7 @@
    "law": "penal-code",
    "n": 198,
    "aid": "a١٩٨-r271",
+   "label": "",
    "amendingLaws": [
     {
      "number": "65",
@@ -2677,6 +3924,7 @@
    "law": "penal-code",
    "n": 201,
    "aid": "a٢٠١-r274",
+   "label": "",
    "amendingLaws": [
     {
      "number": "93",
@@ -2696,14 +3944,11 @@
    "law": "penal-code",
    "n": 202,
    "aid": "a202",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
      "year": "2003"
-    },
-    {
-     "number": "29",
-     "year": "1982"
     }
    ],
    "gazetteIssue": "",
@@ -2717,16 +3962,33 @@
   },
   {
    "law": "penal-code",
+   "n": 202,
+   "aid": "a202-r",
+   "label": "المادة ٢٠٢ — نص ٢ من ٢",
+   "amendingLaws": [
+    {
+     "number": "29",
+     "year": "1982"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1982-04-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
+  },
+  {
+   "law": "penal-code",
    "n": 203,
    "aid": "a203",
+   "label": "",
    "amendingLaws": [
     {
      "number": "68",
      "year": "1956"
-    },
-    {
-     "number": "95",
-     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -2740,8 +4002,29 @@
   },
   {
    "law": "penal-code",
+   "n": 203,
+   "aid": "a203-r",
+   "label": "المادة ٢٠٣ — نص ٢ من ٢",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
    "n": 204,
    "aid": "a204",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -2759,8 +4042,49 @@
   },
   {
    "law": "penal-code",
+   "n": 204,
+   "aid": "a204-r",
+   "label": "المادة ٢٠٤ — نص ٢ من ٤",
+   "amendingLaws": [
+    {
+     "number": "29",
+     "year": "1982"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1982-04-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 204,
+   "aid": "a204-r3",
+   "label": "المادة ٢٠٤ — نص ٤ من ٤",
+   "amendingLaws": [
+    {
+     "number": "29",
+     "year": "1982"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1982-04-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
+  },
+  {
+   "law": "penal-code",
    "n": 205,
    "aid": "a٢٠٥-r283",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -2780,14 +4104,11 @@
    "law": "penal-code",
    "n": 206,
    "aid": "a206",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
      "year": "2003"
-    },
-    {
-     "number": "120",
-     "year": "1962"
     }
    ],
    "gazetteIssue": "",
@@ -2801,8 +4122,29 @@
   },
   {
    "law": "penal-code",
+   "n": 206,
+   "aid": "a206-r",
+   "label": "المادة ٢٠٦ — نص ٢ من ٢",
+   "amendingLaws": [
+    {
+     "number": "120",
+     "year": "1962"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1962-07-25",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ١٢٠ لسنة ١٩٦٢ المنشور بالجريدة الرسمية بتاريخ ٢٥ / ٠٧ / ١٩٦٢"
+  },
+  {
+   "law": "penal-code",
    "n": 207,
    "aid": "a٢٠٧-r286",
+   "label": "",
    "amendingLaws": [
     {
      "number": "120",
@@ -2822,6 +4164,7 @@
    "law": "penal-code",
    "n": 211,
    "aid": "a٢١١-r290",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2841,6 +4184,7 @@
    "law": "penal-code",
    "n": 212,
    "aid": "a٢١٢-r291",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2860,6 +4204,7 @@
    "law": "penal-code",
    "n": 213,
    "aid": "a٢١٣-r292",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -2879,14 +4224,11 @@
    "law": "penal-code",
    "n": 214,
    "aid": "a214",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
      "year": "2003"
-    },
-    {
-     "number": "120",
-     "year": "1962"
     }
    ],
    "gazetteIssue": "",
@@ -2900,8 +4242,29 @@
   },
   {
    "law": "penal-code",
+   "n": 214,
+   "aid": "a214-r",
+   "label": "المادة ٢١٤ — نص ٢ من ٢",
+   "amendingLaws": [
+    {
+     "number": "120",
+     "year": "1962"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1962-07-25",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ١٢٠ لسنة ١٩٦٢ المنشور بالجريدة الرسمية بتاريخ ٢٥ / ٠٧ / ١٩٦٢"
+  },
+  {
+   "law": "penal-code",
    "n": 216,
    "aid": "a٢١٦-r296",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
@@ -2921,6 +4284,7 @@
    "law": "penal-code",
    "n": 217,
    "aid": "a٢١٧-r297",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
@@ -2940,6 +4304,7 @@
    "law": "penal-code",
    "n": 218,
    "aid": "a٢١٨-r298",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
@@ -2959,6 +4324,7 @@
    "law": "penal-code",
    "n": 219,
    "aid": "a٢١٩-r299",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
@@ -2978,6 +4344,7 @@
    "law": "penal-code",
    "n": 220,
    "aid": "a٢٢٠-r300",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
@@ -2997,6 +4364,7 @@
    "law": "penal-code",
    "n": 222,
    "aid": "a٢٢٢-r302",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3016,6 +4384,7 @@
    "law": "penal-code",
    "n": 226,
    "aid": "a٢٢٦-r306",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3035,6 +4404,7 @@
    "law": "penal-code",
    "n": 227,
    "aid": "a٢٢٧-r307",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3054,6 +4424,7 @@
    "law": "penal-code",
    "n": 228,
    "aid": "a٢٢٨-r308",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3073,14 +4444,11 @@
    "law": "penal-code",
    "n": 229,
    "aid": "a229",
+   "label": "",
    "amendingLaws": [
     {
      "number": "152",
      "year": "1956"
-    },
-    {
-     "number": "29",
-     "year": "1982"
     }
    ],
    "gazetteIssue": "",
@@ -3094,8 +4462,29 @@
   },
   {
    "law": "penal-code",
+   "n": 229,
+   "aid": "a229-r",
+   "label": "المادة ٢٢٩ — نص ٢ من ٢",
+   "amendingLaws": [
+    {
+     "number": "29",
+     "year": "1982"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1982-04-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
+  },
+  {
+   "law": "penal-code",
    "n": 234,
    "aid": "a٢٣٤-r315",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3115,6 +4504,7 @@
    "law": "penal-code",
    "n": 235,
    "aid": "a٢٣٥-r316",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3134,6 +4524,7 @@
    "law": "penal-code",
    "n": 236,
    "aid": "a٢٣٦-r317",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3153,6 +4544,7 @@
    "law": "penal-code",
    "n": 238,
    "aid": "a٢٣٨-r319",
+   "label": "",
    "amendingLaws": [
     {
      "number": "120",
@@ -3172,6 +4564,7 @@
    "law": "penal-code",
    "n": 239,
    "aid": "a٢٣٩-r320",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3191,6 +4584,7 @@
    "law": "penal-code",
    "n": 240,
    "aid": "a٢٤٠-r321",
+   "label": "",
    "amendingLaws": [
     {
      "number": "5",
@@ -3210,6 +4604,7 @@
    "law": "penal-code",
    "n": 241,
    "aid": "a٢٤١-r322",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
@@ -3229,14 +4624,71 @@
    "law": "penal-code",
    "n": 242,
    "aid": "a242",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
      "year": "1992"
-    },
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1992-07-18",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٧ لسنة ١٩٩٢ المنشور بالجريدة الرسمية بتاريخ ١٨ / ٠٧ / ١٩٩٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 242,
+   "aid": "a242-r",
+   "label": "المادة ٢٤٢ — نص ٢ من ٣",
+   "amendingLaws": [
     {
      "number": "10",
      "year": "2021"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2021-04-28",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ١٠ لسنة ٢٠٢١ المنشور بالجريدة الرسمية بتاريخ ٢٨ / ٤ / ٢٠٢١"
+  },
+  {
+   "law": "penal-code",
+   "n": 242,
+   "aid": "a242-r2",
+   "label": "المادة ٢٤٢ — نص ٣ من ٣",
+   "amendingLaws": [
+    {
+     "number": "10",
+     "year": "2021"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2021-04-28",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ١٠ لسنة ٢٠٢١ المنشور بالجريدة الرسمية بتاريخ ٢٨ / ٤ / ٢٠٢١"
+  },
+  {
+   "law": "penal-code",
+   "n": 243,
+   "aid": "a243",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "97",
+     "year": "1992"
     }
    ],
    "gazetteIssue": "",
@@ -3251,30 +4703,28 @@
   {
    "law": "penal-code",
    "n": 243,
-   "aid": "a243",
+   "aid": "a243-r",
+   "label": "المادة ٢٤٣ — نص ٢ من ٢",
    "amendingLaws": [
-    {
-     "number": "97",
-     "year": "1992"
-    },
     {
      "number": "97",
      "year": "1955"
     }
    ],
    "gazetteIssue": "",
-   "gazetteDate": "1992-07-18",
+   "gazetteDate": "1955-03-03",
    "effectFrom": "",
    "previousText": "",
    "previousFrom": "",
    "previousTo": "",
    "basis": "حاشية المصدر في نص القانون المنقول",
-   "note": "معدلة بالقانون رقم ٩٧ لسنة ١٩٩٢ المنشور بالجريدة الرسمية بتاريخ ١٨ / ٠٧ / ١٩٩٢"
+   "note": "مضافة بالقانون رقم ٩٧ لسنة ١٩٥٥ المنشور بالجريدة الرسمية بتاريخ ٠٣ / ٠٣ / ١٩٥٥"
   },
   {
    "law": "penal-code",
    "n": 244,
    "aid": "a٢٤٤-r328",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3294,6 +4744,7 @@
    "law": "penal-code",
    "n": 246,
    "aid": "a٢٤٦-r330",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3313,6 +4764,7 @@
    "law": "penal-code",
    "n": 251,
    "aid": "a251-r",
+   "label": "المادة ٢٥١ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "13",
@@ -3332,6 +4784,27 @@
    "law": "penal-code",
    "n": 252,
    "aid": "a252",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 252,
+   "aid": "a252-r",
+   "label": "المادة ٢٥٢ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "95",
@@ -3351,6 +4824,7 @@
    "law": "penal-code",
    "n": 253,
    "aid": "a٢٥٣-r339",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3370,6 +4844,7 @@
    "law": "penal-code",
    "n": 254,
    "aid": "a٢٥٤-r340",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3389,6 +4864,7 @@
    "law": "penal-code",
    "n": 255,
    "aid": "a٢٥٥-r341",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3408,6 +4884,7 @@
    "law": "penal-code",
    "n": 260,
    "aid": "a٢٦٠-r345",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3427,6 +4904,7 @@
    "law": "penal-code",
    "n": 263,
    "aid": "a٢٦٣-r348",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3446,6 +4924,7 @@
    "law": "penal-code",
    "n": 267,
    "aid": "a٢٦٧-r351",
+   "label": "",
    "amendingLaws": [
     {
      "number": "11",
@@ -3465,6 +4944,7 @@
    "law": "penal-code",
    "n": 268,
    "aid": "a٢٦٨-r352",
+   "label": "",
    "amendingLaws": [
     {
      "number": "11",
@@ -3484,6 +4964,27 @@
    "law": "penal-code",
    "n": 269,
    "aid": "a269",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "11",
+     "year": "2011"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2011-03-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ١١ لسنة ٢٠١١ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٣ / ٢٠١١"
+  },
+  {
+   "law": "penal-code",
+   "n": 269,
+   "aid": "a269-r",
+   "label": "المادة ٢٦٩ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "11",
@@ -3503,6 +5004,7 @@
    "law": "penal-code",
    "n": 278,
    "aid": "a٢٧٨-r360",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3522,6 +5024,7 @@
    "law": "penal-code",
    "n": 280,
    "aid": "a٢٨٠-r362",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3541,6 +5044,7 @@
    "law": "penal-code",
    "n": 282,
    "aid": "a٢٨٢-r364",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3560,6 +5064,7 @@
    "law": "penal-code",
    "n": 283,
    "aid": "a٢٨٣-r365",
+   "label": "",
    "amendingLaws": [
     {
      "number": "5",
@@ -3579,6 +5084,7 @@
    "law": "penal-code",
    "n": 284,
    "aid": "a٢٨٤-r366",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3598,6 +5104,7 @@
    "law": "penal-code",
    "n": 287,
    "aid": "a٢٨٧-r369",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3617,6 +5124,7 @@
    "law": "penal-code",
    "n": 289,
    "aid": "a٢٨٩-r371",
+   "label": "",
    "amendingLaws": [
     {
      "number": "5",
@@ -3636,6 +5144,7 @@
    "law": "penal-code",
    "n": 290,
    "aid": "a٢٩٠-r372",
+   "label": "",
    "amendingLaws": [
     {
      "number": "5",
@@ -3655,6 +5164,7 @@
    "law": "penal-code",
    "n": 292,
    "aid": "a٢٩٢-r374",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3674,6 +5184,7 @@
    "law": "penal-code",
    "n": 293,
    "aid": "a٢٩٣-r375",
+   "label": "",
    "amendingLaws": [
     {
      "number": "6",
@@ -3693,6 +5204,7 @@
    "law": "penal-code",
    "n": 295,
    "aid": "a٢٩٥-r377",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3712,6 +5224,7 @@
    "law": "penal-code",
    "n": 296,
    "aid": "a٢٩٦-r378",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3731,6 +5244,7 @@
    "law": "penal-code",
    "n": 297,
    "aid": "a٢٩٧-r379",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3750,6 +5264,7 @@
    "law": "penal-code",
    "n": 298,
    "aid": "a٢٩٨-r380",
+   "label": "",
    "amendingLaws": [
     {
      "number": "112",
@@ -3769,6 +5284,7 @@
    "law": "penal-code",
    "n": 302,
    "aid": "a٣٠٢-r384",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -3788,6 +5304,7 @@
    "law": "penal-code",
    "n": 303,
    "aid": "a٣٠٣-r385",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
@@ -3807,21 +5324,14 @@
    "law": "penal-code",
    "n": 306,
    "aid": "a306",
+   "label": "",
    "amendingLaws": [
     {
      "number": "147",
      "year": "2006"
-    },
-    {
-     "number": "141",
-     "year": "2021"
-    },
-    {
-     "number": "185",
-     "year": "2023"
     }
    ],
-   "gazetteIssue": "48 مكرر (ب)",
+   "gazetteIssue": "",
    "gazetteDate": "2006-07-15",
    "effectFrom": "",
    "previousText": "",
@@ -3832,8 +5342,57 @@
   },
   {
    "law": "penal-code",
+   "n": 306,
+   "aid": "a306-r",
+   "label": "المادة ٣٠٦ — نص ٢ من ٣",
+   "amendingLaws": [
+    {
+     "number": "141",
+     "year": "2021"
+    },
+    {
+     "number": "185",
+     "year": "2023"
+    }
+   ],
+   "gazetteIssue": "48 مكرر (ب)",
+   "gazetteDate": "2021-08-15",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ١٤١ لسنة ٢٠٢١ المنشور بالجريدة الرسمية بتاريخ ١٥/ ٠٨/ ٢٠٢١ ثم استبدلت بالقانون رقم ١٨٥ لسنة ٢٠٢٣ المنشور بالجريدة الرسمية العدد ٤٨ مكرر (ب) في ٤ ديسمبر ٢٠٢٣."
+  },
+  {
+   "law": "penal-code",
+   "n": 306,
+   "aid": "a306-r2",
+   "label": "المادة ٣٠٦ — نص ٣ من ٣",
+   "amendingLaws": [
+    {
+     "number": "141",
+     "year": "2021"
+    },
+    {
+     "number": "185",
+     "year": "2023"
+    }
+   ],
+   "gazetteIssue": "48 مكرر (ب)",
+   "gazetteDate": "2021-08-15",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ١٤١ لسنة ٢٠٢١ المنشور بالجريدة الرسمية بتاريخ ١٥/ ٠٨/ ٢٠٢١ ثم استبدلت الفقرة الثانية بالقانون رقم ١٨٥ لسنة ٢٠٢٣ المنشور بالجريدة الرسمية العدد ٤٨ مكرر (ب) في ٤ ديسمبر ٢٠٢٣."
+  },
+  {
+   "law": "penal-code",
    "n": 307,
    "aid": "a٣٠٧-r391",
+   "label": "",
    "amendingLaws": [
     {
      "number": "93",
@@ -3853,14 +5412,51 @@
    "law": "penal-code",
    "n": 308,
    "aid": "a308",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
      "year": "1996"
-    },
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1996-06-30",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ١٩٩٦ المنشور بالجريدة الرسمية بتاريخ ٣٠ / ٠٦ / ١٩٩٦"
+  },
+  {
+   "law": "penal-code",
+   "n": 308,
+   "aid": "a308-r",
+   "label": "المادة ٣٠٨ — نص ٢ من ٢",
+   "amendingLaws": [
     {
      "number": "97",
      "year": "1955"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1955-03-03",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٩٧ لسنة ١٩٥٥ المنشور بالجريدة الرسمية بتاريخ ٠٣ / ٠٣ / ١٩٥٥"
+  },
+  {
+   "law": "penal-code",
+   "n": 309,
+   "aid": "a309-r",
+   "label": "المادة ٣٠٩ — نص ٢ من ٤",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "1996"
     }
    ],
    "gazetteIssue": "",
@@ -3875,22 +5471,15 @@
   {
    "law": "penal-code",
    "n": 309,
-   "aid": "a309-r",
+   "aid": "a309-r2",
+   "label": "المادة ٣٠٩ — نص ٣ من ٤",
    "amendingLaws": [
     {
      "number": "95",
      "year": "1996"
-    },
-    {
-     "number": "189",
-     "year": "2020"
-    },
-    {
-     "number": "185",
-     "year": "2023"
     }
    ],
-   "gazetteIssue": "48 مكرر (ب)",
+   "gazetteIssue": "",
    "gazetteDate": "1996-06-30",
    "effectFrom": "",
    "previousText": "",
@@ -3901,8 +5490,33 @@
   },
   {
    "law": "penal-code",
+   "n": 309,
+   "aid": "a309-r3",
+   "label": "المادة ٣٠٩ — نص ٤ من ٤",
+   "amendingLaws": [
+    {
+     "number": "189",
+     "year": "2020"
+    },
+    {
+     "number": "185",
+     "year": "2023"
+    }
+   ],
+   "gazetteIssue": "48 مكرر (ب)",
+   "gazetteDate": "2023-12-04",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ١٨٩ لسنة ٢٠٢٠ المنشور بتاريخ ٥ سبتمبر سنة ٢٠٢٠ ثم استبدلت بالقانون رقم ١٨٥ لسنة ٢٠٢٣ المنشور بالجريدة الرسمية العدد ٤٨ مكرر (ب) في ٤ ديسمبر ٢٠٢٣."
+  },
+  {
+   "law": "penal-code",
    "n": 310,
    "aid": "a٣١٠-r398",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -3922,6 +5536,7 @@
    "law": "penal-code",
    "n": 312,
    "aid": "a٣١٢-r400",
+   "label": "",
    "amendingLaws": [
     {
      "number": "64",
@@ -3941,6 +5556,7 @@
    "law": "penal-code",
    "n": 313,
    "aid": "a٣١٣-r401",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3960,6 +5576,7 @@
    "law": "penal-code",
    "n": 314,
    "aid": "a٣١٤-r402",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3979,6 +5596,7 @@
    "law": "penal-code",
    "n": 315,
    "aid": "a٣١٥-r403",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -3998,14 +5616,71 @@
    "law": "penal-code",
    "n": 316,
    "aid": "a316",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
      "year": "2003"
-    },
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 316,
+   "aid": "a316-r",
+   "label": "المادة ٣١٦ — نص ٢ من ٦",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
+   "n": 316,
+   "aid": "a316-r4",
+   "label": "المادة ٣١٦ — نص ٥ من ٦",
+   "amendingLaws": [
     {
      "number": "59",
      "year": "1970"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1970-08-13",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٥٩ لسنة ١٩٧٠ المنشور بالجريدة الرسمية بتاريخ ١٣ / ٠٨ / ١٩٧٠"
+  },
+  {
+   "law": "penal-code",
+   "n": 316,
+   "aid": "a316-r5",
+   "label": "المادة ٣١٦ — نص ٦ من ٦",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -4021,6 +5696,7 @@
    "law": "penal-code",
    "n": 317,
    "aid": "a٣١٧-r410",
+   "label": "",
    "amendingLaws": [
     {
      "number": "59",
@@ -4040,6 +5716,7 @@
    "law": "penal-code",
    "n": 321,
    "aid": "a321",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4057,16 +5734,33 @@
   },
   {
    "law": "penal-code",
+   "n": 321,
+   "aid": "a321-r",
+   "label": "المادة ٣٢١ — نص ٢ من ٢",
+   "amendingLaws": [
+    {
+     "number": "29",
+     "year": "1982"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1982-04-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
+  },
+  {
+   "law": "penal-code",
    "n": 323,
    "aid": "a323-r",
+   "label": "المادة ٣٢٣ — نص ٢ من ٣",
    "amendingLaws": [
     {
      "number": "39",
      "year": "1939"
-    },
-    {
-     "number": "90",
-     "year": "1980"
     }
    ],
    "gazetteIssue": "",
@@ -4080,8 +5774,29 @@
   },
   {
    "law": "penal-code",
+   "n": 323,
+   "aid": "a323-r2",
+   "label": "المادة ٣٢٣ — نص ٣ من ٣",
+   "amendingLaws": [
+    {
+     "number": "90",
+     "year": "1980"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1980-04-24",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مضافة بالقانون رقم ٩٠ لسنة ١٩٨٠ المنشور بالجريدة الرسمية بتاريخ ٢٤ / ٠٤ / ١٩٨٠"
+  },
+  {
+   "law": "penal-code",
    "n": 324,
    "aid": "a324-r",
+   "label": "المادة ٣٢٤ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "29",
@@ -4101,6 +5816,7 @@
    "law": "penal-code",
    "n": 325,
    "aid": "a٣٢٥-r420",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -4120,6 +5836,7 @@
    "law": "penal-code",
    "n": 327,
    "aid": "a٣٢٧-r422",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -4139,6 +5856,7 @@
    "law": "penal-code",
    "n": 335,
    "aid": "a٣٣٥-r430",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4158,6 +5876,7 @@
    "law": "penal-code",
    "n": 336,
    "aid": "a٣٣٦-r431",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4177,6 +5896,7 @@
    "law": "penal-code",
    "n": 339,
    "aid": "a٣٣٩-r433",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4196,6 +5916,7 @@
    "law": "penal-code",
    "n": 343,
    "aid": "a٣٤٣-r437",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4215,6 +5936,7 @@
    "law": "penal-code",
    "n": 344,
    "aid": "a٣٤٤-r438",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4234,6 +5956,7 @@
    "law": "penal-code",
    "n": 345,
    "aid": "a٣٤٥-r439",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4253,6 +5976,7 @@
    "law": "penal-code",
    "n": 352,
    "aid": "a٣٥٢-r441",
+   "label": "",
    "amendingLaws": [
     {
      "number": "17",
@@ -4272,6 +5996,7 @@
    "law": "penal-code",
    "n": 354,
    "aid": "a٣٥٤-r443",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4291,6 +6016,7 @@
    "law": "penal-code",
    "n": 355,
    "aid": "a٣٥٥-r444",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4310,6 +6036,7 @@
    "law": "penal-code",
    "n": 356,
    "aid": "a٣٥٦-r445",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -4329,6 +6056,7 @@
    "law": "penal-code",
    "n": 357,
    "aid": "a٣٥٧-r446",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4348,6 +6076,7 @@
    "law": "penal-code",
    "n": 358,
    "aid": "a٣٥٨-r447",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4367,6 +6096,7 @@
    "law": "penal-code",
    "n": 359,
    "aid": "a٣٥٩-r448",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -4386,6 +6116,7 @@
    "law": "penal-code",
    "n": 360,
    "aid": "a٣٦٠-r449",
+   "label": "",
    "amendingLaws": [
     {
      "number": "9",
@@ -4405,18 +6136,11 @@
    "law": "penal-code",
    "n": 361,
    "aid": "a361",
+   "label": "",
    "amendingLaws": [
     {
      "number": "97",
      "year": "1992"
-    },
-    {
-     "number": "29",
-     "year": "1982"
-    },
-    {
-     "number": "95",
-     "year": "2003"
     }
    ],
    "gazetteIssue": "",
@@ -4430,8 +6154,49 @@
   },
   {
    "law": "penal-code",
+   "n": 361,
+   "aid": "a361-r",
+   "label": "المادة ٣٦١ — نص ٢ من ٣",
+   "amendingLaws": [
+    {
+     "number": "29",
+     "year": "1982"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1982-04-22",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
+  },
+  {
+   "law": "penal-code",
+   "n": 361,
+   "aid": "a361-r2",
+   "label": "المادة ٣٦١ — نص ٣ من ٣",
+   "amendingLaws": [
+    {
+     "number": "95",
+     "year": "2003"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2003-06-19",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٩٥ لسنة ٢٠٠٣ المنشور بالجريدة الرسمية بتاريخ ١٩ / ٠٦ / ٢٠٠٣"
+  },
+  {
+   "law": "penal-code",
    "n": 362,
    "aid": "a٣٦٢-r453",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4451,6 +6216,7 @@
    "law": "penal-code",
    "n": 364,
    "aid": "a٣٦٤-r454",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4470,6 +6236,7 @@
    "law": "penal-code",
    "n": 365,
    "aid": "a٣٦٥-r455",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4489,6 +6256,7 @@
    "law": "penal-code",
    "n": 366,
    "aid": "a٣٦٦-r456",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -4508,6 +6276,7 @@
    "law": "penal-code",
    "n": 368,
    "aid": "a٣٦٨-r458",
+   "label": "",
    "amendingLaws": [
     {
      "number": "95",
@@ -4527,6 +6296,7 @@
    "law": "penal-code",
    "n": 369,
    "aid": "a٣٦٩-r459",
+   "label": "",
    "amendingLaws": [
     {
      "number": "164",
@@ -4546,6 +6316,7 @@
    "law": "penal-code",
    "n": 370,
    "aid": "a٣٧٠-r460",
+   "label": "",
    "amendingLaws": [
     {
      "number": "164",
@@ -4565,6 +6336,7 @@
    "law": "penal-code",
    "n": 371,
    "aid": "a٣٧١-r461",
+   "label": "",
    "amendingLaws": [
     {
      "number": "164",
@@ -4584,6 +6356,7 @@
    "law": "penal-code",
    "n": 372,
    "aid": "a372",
+   "label": "",
    "amendingLaws": [
     {
      "number": "164",
@@ -4601,8 +6374,29 @@
   },
   {
    "law": "penal-code",
+   "n": 372,
+   "aid": "a372-r",
+   "label": "المادة ٣٧٢ — نص ٢ من ٢",
+   "amendingLaws": [
+    {
+     "number": "164",
+     "year": "2019"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "2019-12-12",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "مستبدلة بالقانون رقم ١٦٤ لسنة ٢٠١٩ المنشور بالجريدة الرسمية بتاريخ ١٢ / ١٢ / ٢٠١٩"
+  },
+  {
+   "law": "penal-code",
    "n": 373,
    "aid": "a٣٧٣-r464",
+   "label": "",
    "amendingLaws": [
     {
      "number": "29",
@@ -4622,6 +6416,27 @@
    "law": "penal-code",
    "n": 374,
    "aid": "a374",
+   "label": "",
+   "amendingLaws": [
+    {
+     "number": "24",
+     "year": "1951"
+    }
+   ],
+   "gazetteIssue": "",
+   "gazetteDate": "1951-02-08",
+   "effectFrom": "",
+   "previousText": "",
+   "previousFrom": "",
+   "previousTo": "",
+   "basis": "حاشية المصدر في نص القانون المنقول",
+   "note": "معدلة بالقانون رقم ٢٤ لسنة ١٩٥١ المنشور بالجريدة الرسمية بتاريخ ٠٨ / ٠٢ / ١٩٥١"
+  },
+  {
+   "law": "penal-code",
+   "n": 374,
+   "aid": "a374-r",
+   "label": "المادة ٣٧٤ — نص ٢ من ٢",
    "amendingLaws": [
     {
      "number": "24",
@@ -4641,6 +6456,7 @@
    "law": "penal-code",
    "n": 375,
    "aid": "a375",
+   "label": "",
    "amendingLaws": [
     {
      "number": "24",
@@ -4660,6 +6476,7 @@
    "law": "penal-code",
    "n": 376,
    "aid": "a٣٧٦-r470",
+   "label": "",
    "amendingLaws": [
     {
      "number": "169",
@@ -4679,6 +6496,7 @@
    "law": "penal-code",
    "n": 377,
    "aid": "a٣٧٧-r471",
+   "label": "",
    "amendingLaws": [
     {
      "number": "169",
@@ -4698,6 +6516,7 @@
    "law": "penal-code",
    "n": 378,
    "aid": "a٣٧٨-r472",
+   "label": "",
    "amendingLaws": [
     {
      "number": "169",
@@ -4717,6 +6536,7 @@
    "law": "penal-code",
    "n": 379,
    "aid": "a٣٧٩-r473",
+   "label": "",
    "amendingLaws": [
     {
      "number": "169",
@@ -4736,6 +6556,7 @@
    "law": "penal-code",
    "n": 380,
    "aid": "a٣٨٠-r474",
+   "label": "",
    "amendingLaws": [
     {
      "number": "169",

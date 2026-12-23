@@ -20,6 +20,14 @@
     if (/^\s*ملغى/.test(st) || /ملغى/.test(st)) return { key: 'repealed', label: 'تاريخي — ملغى', note: st };
     return { key: 'review', label: 'محتاج مراجعة سريان', note: st };
   }
+  /* عدّ عربي سليم: ١ قانون واحد، ٢ قانونين، ٣–١٠ قوانين، ١١+ قانوناً */
+  function lawsAr(n) {
+    if (n === 1) return 'قانون واحد';
+    if (n === 2) return 'قانونين';
+    if (n >= 3 && n <= 10) return ad(n) + ' قوانين';
+    return ad(n) + ' قانوناً';
+  }
+
   var GROUPS = [
     { key: 'deferred', title: 'قوانين مؤجل العمل بها', why: 'صادرة ومنشورة، بس العمل بها مؤجل، فشروحها مش داخلة في أرقام المكتبة السارية.' },
     { key: 'repealed', title: 'قوانين تاريخية (ملغاة)', why: 'نصوصها وشروحها محفوظة للدراسة والتاريخ، ومش داخلة في أرقام المكتبة السارية.' },
@@ -70,7 +78,7 @@
         html += '<section class="section" style="margin-top:26px">' +
           '<h2 class="doc-title" style="font-size:19px;margin:0 0 6px">' + esc(g.title) + '</h2>' +
           '<p class="doc-sub" style="margin:0 0 12px">' + esc(g.why) +
-            ' العدد عندهم: ' + ad(sumOf(list)) + ' شرحاً في ' + ad(list.length) + ' قانوناً — مش محسوب فوق.</p>' +
+            ' العدد عندهم: ' + ad(sumOf(list)) + ' شرحاً في ' + lawsAr(list.length) + ' — مش محسوب فوق.</p>' +
           '<div class="sum-grid">' + list.map(card).join('') + '</div></section>';
       });
 

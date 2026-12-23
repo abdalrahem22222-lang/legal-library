@@ -11,6 +11,21 @@
     });
   }
 
+  /* تصنيف حالة القانون: الأرقام بتتحسب من نفس الفلتر اللي المقدمة بتستخدمه (ساري بس)،
+     والقوانين المؤجلة والتاريخية واللي محتاجة مراجعة بتتعرض في قسم منفصل موسوم. */
+  function stateOf(meta) {
+    var st = String((meta && meta.status) || '');
+    if (/^\s*ساري/.test(st)) return { key: 'active', label: 'ساري', note: '' };
+    if (/مؤجل/.test(st)) return { key: 'deferred', label: 'مؤجل العمل به', note: st };
+    if (/^\s*ملغى/.test(st) || /ملغى/.test(st)) return { key: 'repealed', label: 'تاريخي — ملغى', note: st };
+    return { key: 'review', label: 'محتاج مراجعة سريان', note: st };
+  }
+  var GROUPS = [
+    { key: 'deferred', title: 'قوانين مؤجل العمل بها', why: 'صادرة ومنشورة، بس العمل بها مؤجل، فشروحها مش داخلة في أرقام المكتبة السارية.' },
+    { key: 'repealed', title: 'قوانين تاريخية (ملغاة)', why: 'نصوصها وشروحها محفوظة للدراسة والتاريخ، ومش داخلة في أرقام المكتبة السارية.' },
+    { key: 'review', title: 'قوانين محتاجة مراجعة سريان', why: 'لم تُراجع حالة سريانها بعد، فمش داخلة في أرقام المكتبة السارية لحد ما تتراجع.' }
+  ];
+
   function boot() {
     var D = window.LAW_DATA || {};
     var panel = document.getElementById('sum-panel');
@@ -24,19 +39,42 @@
     }
 
     if (!law || !D[law]) {
-      var rows = ids.map(function (id) {
+      var card = function (id) {
         var p = D[id], m = p.meta || {}, ex = p.explain || {};
         var n = Object.keys(ex).length, arts = (p.articles || []).length;
+        var st = stateOf(m);
         return '<a class="sum-law" href="summaries.html?law=' + encodeURIComponent(id) + '">' +
-          '<div class="sum-law__top"><span class="chip chip--ok">' + (n ? ad(n) + ' شرح' : 'لا شروح') + '</span>' +
-          '<span class="chip chip--ghost">' + ad(arts) + ' مادة</span></div>' +
+          '<div class="sum-law__top">' +
+            (st.key === 'active' ? '' : '<span class="chip chip--warn">' + esc(st.label) + '</span>') +
+            '<span class="chip chip--ok">' + (n ? ad(n) + ' شرح' : 'لا شروح') + '</span>' +
+            '<span class="chip chip--ghost">' + ad(arts) + ' مادة</span></div>' +
           '<h3>' + esc(m.title || id) + '</h3>' +
           '<p>' + esc(m.status || '') + '</p></a>';
-      }).join('');
-      var total = ids.reduce(function (a, id) { return a + Object.keys(D[id].explain || {}).length; }, 0);
-      panel.innerHTML = '<p class="doc-sub" style="margin-bottom:14px">' + ad(total) +
-        ' شرحاً في ' + ad(ids.length) + ' قانوناً. اختر قانوناً لعرض شروحه مرتبة على أرقام المواد.</p>' +
-        '<div class="sum-grid">' + rows + '</div>';
+      };
+      var by = { active: [], deferred: [], repealed: [], review: [] };
+      ids.forEach(function (id) { by[stateOf(D[id].meta).key].push(id); });
+
+      var sumOf = function (list) {
+        return list.reduce(function (a, id) { return a + Object.keys(D[id].explain || {}).length; }, 0);
+      };
+      var actTotal = sumOf(by.active);
+
+      var html = '<p class="doc-sub" style="margin-bottom:14px"><b>' + ad(actTotal) + ' شرحاً في ' +
+        ad(by.active.length) + ' قانوناً سارياً.</b> الأرقام دي محسوبة على القوانين السارية بس — ' +
+        'القوانين المؤجلة والتاريخية واللي محتاجة مراجعة سريان معروضة تحت في قسم لوحده، ومش داخلة في العدد.</p>' +
+        '<div class="sum-grid">' + by.active.map(card).join('') + '</div>';
+
+      GROUPS.forEach(function (g) {
+        var list = by[g.key] || [];
+        if (!list.length) return;
+        html += '<section class="section" style="margin-top:26px">' +
+          '<h2 class="doc-title" style="font-size:19px;margin:0 0 6px">' + esc(g.title) + '</h2>' +
+          '<p class="doc-sub" style="margin:0 0 12px">' + esc(g.why) +
+            ' العدد عندهم: ' + ad(sumOf(list)) + ' شرحاً في ' + ad(list.length) + ' قانوناً — مش محسوب فوق.</p>' +
+          '<div class="sum-grid">' + list.map(card).join('') + '</div></section>';
+      });
+
+      panel.innerHTML = html;
       document.title = 'شروح مواد القوانين — المكتبة القانونية المصرية';
       return;
     }
@@ -60,7 +98,12 @@
       return '<option value="' + esc(id) + '"' + (id === law ? ' selected' : '') + '>' + esc((D[id].meta || {}).title || id) + '</option>';
     }).join('');
 
-    panel.innerHTML =
+    var pst = stateOf(meta);
+    var warn = (pst.key === 'active') ? '' :
+      '<div class="notice" style="margin-bottom:14px"><div><b>' + esc(pst.label) + '.</b> ' +
+      esc(pst.note || '') + ' شروح القانون ده معروضة للاطلاع، ومش داخلة في أرقام المكتبة السارية.</div></div>';
+
+    panel.innerHTML = warn +
       '<div class="sum-head">' +
         '<h2>' + esc(meta.title || '') + '</h2>' +
         '<p>' + esc(meta.status || '') + ' · ' + (nums.length ? ad(nums.length) + ' شرحاً' : 'لا شروح') + ' · ' +

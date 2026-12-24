@@ -609,6 +609,8 @@ html,body{overflow-x:clip}
 .explain__body{
   font-family:var(--font-body);font-size:14.5px;line-height:1.95;color:var(--ink-2);margin:0;
 }
+/* شرح تحت ملاحظة المراجعة في المادة المعلَّمة */
+.explain__body--after{margin:9px 0 0;padding-top:9px;border-top:1px dashed #e3e7e4}
 
 body.text-only .summary,
 body.text-only .explain{display:none}

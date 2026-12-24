@@ -267,7 +267,8 @@
       if (!fl && (d.flagMap || {})[keys[i]]) fl = d.flagMap[keys[i]];
       if (!ex && (d.explainMap || {})[keys[i]]) ex = d.explainMap[keys[i]];
     }
-    if (fl) return { state: 'flagged', text: fl };
+    /* المادة المعلَّمة بترجع ملاحظتها ومعاها الشرح لو موجود — الملاحظة بتتعرض فوق والشرح تحتها */
+    if (fl) return { state: 'flagged', text: fl, summary: ex || '' };
     if (ex) return { state: 'summary', text: ex };
     return { state: 'none', text: '' };
   }
@@ -1222,7 +1223,10 @@
             '<span class="explain__for">' + escapeHtml(a.label || articleLabel(a.n) || '') + '</span>' +
           '</div>' +
           '<p class="explain__body">' + escapeHtml(es.state === 'summary' ? es.text : (es.state === 'flagged' ? (es.text || 'الشرح موقوف على هذه المادة: معناها يحتاج مراجعة بشرية قبل أي تبسيط.') : 'لا يوجد شرح لهذه المادة.')) + '</p>' +
-          ((es.state === 'summary' && a.level !== 'both')
+          ((es.state === 'flagged' && es.summary)
+            ? '<p class="explain__body explain__body--after"><b>الشرح:</b> ' + escapeHtml(es.summary) + '</p>'
+            : '') +
+          (((es.state === 'summary' || (es.state === 'flagged' && es.summary)) && a.level !== 'both')
             ? '<p class="explain__warn">الشرح ده مبني على نص المادة زي ما هو منقول. والنص نفسه لسه ما اتقابلش على نسخة تانية، فارجع لنص المادة فوق قبل الاعتماد عليه.</p>'
             : '') +
         '</div>') +

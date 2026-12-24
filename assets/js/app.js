@@ -1604,6 +1604,7 @@
         toArabicDigits((L.books || []).length) + '</b></a>' +
         (L.bookSubjects || []).map(function (sj) {
           var n = (L.books || []).filter(function (b) { return b.subject === sj.id; }).length;
+          if (!n && subject !== sj.id) return '';
           return '<a class="filter' + (subject === sj.id ? ' is-on' : '') + '" href="books.html?subject=' +
             sj.id + '">' + escapeHtml(sj.name) + ' <b>' + toArabicDigits(n) + '</b></a>';
         }).join('');
@@ -1619,24 +1620,27 @@
   }
 
   function bookCard(b) {
+      var meta = ['<span>المؤلف: ' + escapeHtml(b.author) + '</span>'];
+      if (b.publisher) meta.push('<span>الناشر: ' + escapeHtml(b.publisher) + '</span>');
+      if (b.year && b.year !== '—') meta.push('<span>سنة النشر: ' + escapeHtml(b.year) + '</span>');
+      if (b.pages) meta.push('<span>' + escapeHtml(b.pages) + ' صفحة</span>');
+      var link = b.url ? '<a class="book__link" href="' + escapeHtml(b.url) +
+        '" target="_blank" rel="noopener noreferrer">صفحة الكتاب عند الناشر</a>' : '';
       return '<article class="book">' +
         '<div class="book__cover" aria-hidden="true">' + icon('books') + '</div>' +
         '<div class="book__body">' +
           '<div class="book__top">' +
             '<span class="chip chip--ghost">' + escapeHtml(b.subjectName) + '</span>' +
-            '<span class="chip chip--demo">بيانات نموذجية</span>' +
             '<span class="status status--' + escapeHtml(b.status) + '">' + escapeHtml(b.statusName) + '</span>' +
           '</div>' +
           '<h2 class="book__title">' + escapeHtml(b.title) + '</h2>' +
-          '<div class="book__meta">' +
-            '<span>المؤلف: ' + escapeHtml(b.author) + '</span>' +
-            '<span>الطبعة: ' + escapeHtml(b.edition) + '</span>' +
-          '</div>' +
+          '<div class="book__meta">' + meta.join('') + '</div>' +
           '<p class="book__note">' + escapeHtml(b.note) + '</p>' +
-          '<details class="book__toc">' +
-            '<summary>الفهرس — ' + cntAr((b.toc || []).length, 'باب واحد', 'بابان', 'أبواب', 'باباً') + '</summary>' +
-            '<ol>' + (b.toc || []).map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ol>' +
-          '</details>' +
+          ((b.toc && b.toc.length) ? '<details class="book__toc">' +
+            '<summary>الفهرس — ' + cntAr(b.toc.length, 'باب واحد', 'بابان', 'أبواب', 'باباً') + '</summary>' +
+            '<ol>' + b.toc.map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ol>' +
+          '</details>' : '') +
+          (link ? '<div class="book__foot">' + link + '</div>' : '') +
         '</div>' +
       '</article>';
   }

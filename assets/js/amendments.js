@@ -27,7 +27,7 @@
   var statsEl = document.getElementById('amd-stats');
   if (statsEl) {
     statsEl.innerHTML = '<p style="margin:0 0 6px"><b>الأرقام من البيانات نفسها:</b></p>' +
-      '<p style="margin:0 0 4px">' + ar(D.stats.records) + ' مادة مربوطة بتعديل · ' + ar(D.stats.pairs) + ' مادة فيها النصين «قبل وبعد» · ' +
+      '<p style="margin:0 0 4px">' + ar(D.stats.records) + ' مادة مربوطة بتعديل · ' + ar(D.stats.pairsFull || 0) + ' مادة فيها النص القديم كامل · ' + ar(D.stats.pairsPhrase || 0) + ' مادة فيها العبارة القديمة بنصها · ' +
       ar(D.stats.lawsWithRecords) + ' قانون من ' + ar(D.stats.laws) + ' فيه مواد مربوطة · ' + ar(D.stats.articles) + ' مادة في المكتبة</p>' +
       '<p class="doc-sub" style="margin:0">يعني التغطية الحالية ' + ar(D.stats.records) + ' من ' + ar(D.stats.articles) + ' مادة. الباقي حواشيه مش كافية للربط بأمان.</p>';
   }

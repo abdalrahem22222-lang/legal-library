@@ -35,7 +35,7 @@
   // ---------- قبل/بعد ----------
   if (D.pairs.length) {
     out.push('<h2 class="doc-title" style="font-size:20px;margin:8px 0 10px">قبل وبعد</h2>');
-    out.push('<p class="doc-sub">النص القديم والنص الجديد جنب بعض، وكل واحد بتاريخه ومصدره. السجلات هنا بس اللي النص القديم فيها متوفر بنصه.</p>');
+    out.push('<p class="doc-sub">النص القديم والنص الجديد جنب بعض، وكل واحد بتاريخه ومصدره. السجلات نوعين: سجل فيه النص القديم كامل، وسجل فيه العبارة القديمة بنصها لما النص الكامل مش متوفر — وكل سجل بيقول نوعه صريح.</p>');
     D.pairs.forEach(function (p) {
       out.push('<div class="sum-law" style="margin-bottom:18px">');
       out.push('<p style="margin:0 0 6px"><b>' + esc(p.lawTitle) + ' — المادة ' + esc(p.n) + '</b></p>');

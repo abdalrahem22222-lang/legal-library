@@ -15,6 +15,9 @@
      والقوانين المؤجلة والتاريخية واللي محتاجة مراجعة بتتعرض في قسم منفصل موسوم. */
   function stateOf(meta) {
     var st = String((meta && meta.status) || '');
+    if (/^\s*ساري/.test(st) && meta && meta.textStale) {
+      return { key: 'stale', label: 'ساري — نصه سابق لتعديل', note: st };
+    }
     if (/^\s*ساري/.test(st)) return { key: 'active', label: 'ساري', note: '' };
     if (/مؤجل/.test(st)) return { key: 'deferred', label: 'مؤجل العمل به', note: st };
     if (/^\s*ملغى/.test(st) || /ملغى/.test(st)) return { key: 'repealed', label: 'تاريخي — ملغى', note: st };
@@ -29,6 +32,7 @@
   }
 
   var GROUPS = [
+    { key: 'stale', title: 'قوانين سارية ونصها سابق لتعديل', why: 'القانون ساري، لكن التعديل الأخير عليه لسه ما اتقريش نصه من صورة الجريدة، فالنص المعروض سابق للتعديل وشروحه مش داخلة في الأرقام.' },
     { key: 'deferred', title: 'قوانين مؤجل العمل بها', why: 'صادرة ومنشورة، بس العمل بها مؤجل، فشروحها مش داخلة في أرقام المكتبة السارية.' },
     { key: 'repealed', title: 'قوانين تاريخية (ملغاة)', why: 'نصوصها وشروحها محفوظة للدراسة والتاريخ، ومش داخلة في أرقام المكتبة السارية.' },
     { key: 'review', title: 'قوانين محتاجة مراجعة سريان', why: 'لم تُراجع حالة سريانها بعد، فمش داخلة في أرقام المكتبة السارية لحد ما تتراجع.' }
@@ -59,7 +63,7 @@
           '<h3>' + esc(m.title || id) + '</h3>' +
           '<p>' + esc(m.status || '') + '</p></a>';
       };
-      var by = { active: [], deferred: [], repealed: [], review: [] };
+      var by = { active: [], stale: [], deferred: [], repealed: [], review: [] };
       ids.forEach(function (id) { by[stateOf(D[id].meta).key].push(id); });
 
       var sumOf = function (list) {

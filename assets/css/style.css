@@ -1735,3 +1735,19 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 .status-banner .icon{flex:0 0 16px;width:16px;height:16px;margin-top:3px}
 .status-banner--repealed{background:#FBE9E4;border:1px solid #E4B6A6;color:#7A2E18}
 .status-banner--check{background:#FBF3DE;border:1px solid #DCC28A;color:#6B4E1E}
+
+/* ---------- تصحيحات الموبايل: منع تكبير iOS، مساحات لمس، حواف الآيفون ---------- */
+@media (max-width:899px){
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea,
+  .searchbox__field, .header-search input, .drawer__search input{font-size:16px!important}
+  .xref,.article__pr,.article__verified,.book__link,.crumbs a,.sum-item .xref{
+    display:inline-flex;align-items:center;min-height:36px;padding-block:6px}
+  .crumbs a{min-height:40px}
+  .explain__chip,.status{font-size:11.5px}
+  .site-header{padding-top:env(safe-area-inset-top,0px)}
+  .topbar .wrap{font-size:11.5px}
+  .drawer__head{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .drawer__body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+}@media (max-width:899px){
+  .header-search input,.header-search .searchbox__field,.searchbox__field,.searchbox input{font-size:16px}
+}

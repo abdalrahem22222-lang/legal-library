@@ -1751,3 +1751,12 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 }@media (max-width:899px){
   .header-search input,.header-search .searchbox__field,.searchbox__field,.searchbox input{font-size:16px}
 }
+
+.book__dls{margin-top:10px;display:grid;gap:8px}
+.book__dl{border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;background:var(--card-2,#fbf8f1)}
+.book__dl-btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--brand-2);text-decoration:none}
+.book__dl-btn .icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.book__dl-btn:hover{color:var(--ink)}
+.book__dl-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);margin-top:6px}
+.book__dl-meta a{color:var(--brand-2)}
+.book__dl-note{margin:6px 0 0;font-size:11.5px;line-height:1.8;color:var(--ink-3)}

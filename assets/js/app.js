@@ -1626,6 +1626,18 @@
       if (b.pages) meta.push('<span>' + escapeHtml(b.pages) + ' صفحة</span>');
       var link = b.url ? '<a class="book__link" href="' + escapeHtml(b.url) +
         '" target="_blank" rel="noopener noreferrer">صفحة الكتاب عند الناشر</a>' : '';
+      var dl = (b.downloads || []).map(function (d) {
+        return '<div class="book__dl">' +
+          '<a class="book__dl-btn" href="' + escapeHtml(d.file) + '" download>' +
+            icon('download') + '<span>' + escapeHtml(d.label) + '</span></a>' +
+          '<div class="book__dl-meta">' +
+            '<span>' + escapeHtml(d.pages) + '</span>' +
+            '<span>' + escapeHtml(d.size) + '</span>' +
+            (d.source ? '<a href="' + escapeHtml(d.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(d.sourceLabel || 'المصدر') + '</a>' : '') +
+          '</div>' +
+          (d.note ? '<p class="book__dl-note">' + escapeHtml(d.note) + '</p>' : '') +
+        '</div>';
+      }).join('');
       return '<article class="book">' +
         '<div class="book__cover" aria-hidden="true">' + icon('books') + '</div>' +
         '<div class="book__body">' +
@@ -1640,6 +1652,7 @@
             '<summary>الفهرس — ' + cntAr(b.toc.length, 'باب واحد', 'بابان', 'أبواب', 'باباً') + '</summary>' +
             '<ol>' + b.toc.map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ol>' +
           '</details>' : '') +
+          (dl ? '<div class="book__dls">' + dl + '</div>' : '') +
           (link ? '<div class="book__foot">' + link + '</div>' : '') +
         '</div>' +
       '</article>';

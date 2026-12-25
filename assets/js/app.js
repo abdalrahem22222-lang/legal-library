@@ -911,8 +911,8 @@
       });
       var books = L.books || [];
       if (books.length) {
-        blocks.push('<div class="section__head" style="margin-top:22px"><div><h2>الكتب والمراجع</h2><p>بيانات الكتاب وفهرسه ورابط الحصول عليه.</p></div>' +
-          '<a href="books.html">كل الكتب ←</a></div><div class="books">' + books.map(bookCard).join('') + '</div>');
+        blocks.push('<div class="section__head" style="margin-top:22px"><div><h2>الكتب والمراجع</h2><p>قسم مستقل: بيانات الكتب وفهارسها وأزرار تحميل المتاح منها.</p></div>' +
+          '<a href="books.html">افتح قسم الكتب ←</a></div>');
       }
       moreEl.innerHTML = blocks.join('');
     }

@@ -1625,7 +1625,7 @@
       if (b.year && b.year !== '—') meta.push('<span>سنة النشر: ' + escapeHtml(b.year) + '</span>');
       if (b.pages) meta.push('<span>' + escapeHtml(b.pages) + ' صفحة</span>');
       var link = b.url ? '<a class="book__link" href="' + escapeHtml(b.url) +
-        '" target="_blank" rel="noopener noreferrer">صفحة الكتاب عند الناشر</a>' : '';
+        '" target="_blank" rel="noopener noreferrer">' + escapeHtml(b.urlLabel || 'صفحة الكتاب عند الناشر') + '</a>' : '';
       var dl = (b.downloads || []).map(function (d) {
         return '<div class="book__dl">' +
           '<a class="book__dl-btn" href="' + escapeHtml(d.file) + '" download>' +

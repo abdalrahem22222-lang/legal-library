@@ -1760,3 +1760,13 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 .book__dl-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);margin-top:6px}
 .book__dl-meta a{color:var(--brand-2)}
 .book__dl-note{margin:6px 0 0;font-size:11.5px;line-height:1.8;color:var(--ink-3)}
+
+/* ---------- كتب: صف الشرايط يلف بدل ما يتقطع + منع أي تراكب بين الغلاف والنص ---------- */
+.book{position:relative}
+.book__cover{position:static!important;align-self:start;flex:0 0 auto}
+.book__body{min-width:0;text-align:start;overflow-wrap:anywhere}
+.book__top,.book__title,.book__meta,.book__note,.book__toc{text-align:start}
+@media (max-width:899px){
+  #book-filters{flex-wrap:wrap;overflow:visible;row-gap:8px;padding-bottom:6px}
+  #book-filters .filter{flex:0 0 auto;white-space:nowrap}
+}

@@ -1775,4 +1775,4 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 .notice--warn{background:#fbeeea;border:1px solid #f0d6cf;color:#8a2d1f}
 .notice--warn b{color:#7a2418}
 
-.article__verified--visual{color:#6b4e1e;background:#fdf3e0;border-color:#ecd9b4}
+.article__verified--visual{color:#6b4e1e;background:#fdf3e0;border-color:#ecd9b4;border-radius:8px;white-space:normal;line-height:1.55;padding:3px 9px;text-align:right}

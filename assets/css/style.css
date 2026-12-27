@@ -1774,3 +1774,5 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 /* تنبيه نقص التغطية على صفحة القانون */
 .notice--warn{background:#fbeeea;border:1px solid #f0d6cf;color:#8a2d1f}
 .notice--warn b{color:#7a2418}
+
+.article__verified--visual{color:#6b4e1e;background:#fdf3e0;border-color:#ecd9b4}

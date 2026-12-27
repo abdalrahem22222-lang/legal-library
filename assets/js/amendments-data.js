@@ -5,8 +5,8 @@ window.AMENDMENTS = {
   "pairsFull": 1,
   "pairsPhrase": 6,
   "lawsWithRecords": 5,
-  "laws": 30,
-  "articles": 6375,
+  "laws": 31,
+  "articles": 6552,
   "skipped": 15
  },
  "byLaw": {

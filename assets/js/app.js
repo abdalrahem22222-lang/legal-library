@@ -2433,6 +2433,7 @@
     var lvls = (d && d.meta && d.meta.levels) || {};
     if (lvls[lv]) return lvls[lv];
     if (lv === 'repealed') return 'ملغاة';
+    if (lv === 'visual') return 'نسخة مصورة — قراءة بصرية';
     return lv === 'both' ? 'مقابَل على نسخ منشورة — لا فروق في المتن' : (lv === 'current' ? 'نسخة واحدة' : 'تحتاج مراجعة');
   }
 

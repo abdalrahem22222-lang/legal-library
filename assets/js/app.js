@@ -1050,6 +1050,7 @@
         return '<div><dt>الشروح</dt><dd>' + toArabicDigits((d.articles || []).length) + ' ' + escapeHtml(explainLabel(d)) + '</dd></div>';
       })() +
       '</dl>' +
+      (d.meta && d.meta.coverage ? '<div class="notice notice--warn" role="note" style="margin:14px 0"><div><b>النص المنشور هنا مش كامل.</b> ' + escapeHtml(d.meta.coverage.text) + '</div></div>' : '') +
       amendIndexHtml(d) +
       '<div class="doc-actions">' +
         '<button class="btn btn--ghost btn--sm" id="btn-print">' + icon('print') + ' طباعة / PDF</button>' +

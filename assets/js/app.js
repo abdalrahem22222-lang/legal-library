@@ -2275,7 +2275,11 @@
           if (pre.length) groups.push({ title: 'قبل الأبواب', items: pre });
           chs.forEach(function (c, i) {
             var from = c.at || 1, to = (i + 1 < chs.length ? chs[i + 1].at : Infinity);
-            groups.push({ title: c.title, items: arts.filter(function (a) { return a[0] >= from && a[0] < to; }) });
+            var items = arts.filter(function (a) { return a[0] >= from && a[0] < to; });
+            var sameAtNext = (i + 1 < chs.length && (chs[i + 1].at || 1) === from);
+            /* عنوان باب وفصله بيبدأوا عند نفس المادة: الباب يبقى عنوان تحته الفصل */
+            if (!items.length && sameAtNext) { groups.push({ title: c.title, items: [], head: true }); return; }
+            groups.push({ title: c.title, items: items });
           });
         } else {
           groups.push({ title: 'كل المواد', items: arts });
@@ -2289,7 +2293,9 @@
           '<span class="chip chip--ok">' + cntAr(arts.length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</span></div>' +
           '<h2 class="about-h2" style="margin-bottom:6px">' + escapeHtml(mm.title || mapLaw) + '</h2>' +
           '<p class="doc-sub">' + (chs.length ? cntAr(chs.length, 'باب أو فصل واحد', 'بابان أو فصلان', 'أبواب وفصول', 'باباً وفصلاً') : 'الخريطة مسطحة على المواد لأن النسخة المنشورة مش مقسمة أبواباً وفصولاً') + '.</p>' +
-          '<div class="mindmap">' + groups.filter(function (g) { return g.items.length; }).map(function (g) {
+          '<div class="mindmap">' + groups.map(function (g) {
+            if (g.head) return '<div class="mm-bab">' + escapeHtml(g.title) + '</div>';
+            if (!g.items.length) return '';
             return '<details class="mm-group"' + (chs.length <= 3 ? ' open' : '') + '><summary><b>' + escapeHtml(g.title) + '</b> <span class="mm-count">' + toArabicDigits(g.items.length) + '</span></summary>' +
               '<ul class="mm-list">' + g.items.map(node).join('') + '</ul></details>';
           }).join('') + '</div>';

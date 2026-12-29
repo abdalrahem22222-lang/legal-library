@@ -1791,3 +1791,4 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 .mm-art{display:flex;gap:8px;align-items:baseline;font-size:13.5px;line-height:1.7;color:var(--ink-2);text-decoration:none}
 .mm-art b{color:var(--green-700,#0d4a41);white-space:nowrap;font-size:13px}
 .mm-art:hover span{text-decoration:underline}
+.mm-bab{margin:14px 0 6px;font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--green-700,#0d4a41);border-inline-start:3px solid var(--gold-2,#9a7b3f);padding-inline-start:8px}

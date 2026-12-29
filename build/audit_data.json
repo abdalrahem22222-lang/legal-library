@@ -156,7 +156,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 262,
-   "explained": 26,
+   "explained": 44,
    "flags": 0,
    "forms": 6,
    "procs": 0,
@@ -164,7 +164,7 @@
    "amends": 0,
    "ref": 262,
    "url": "https://alhasswalawfirm.com/law-library/law-11-2018",
-   "verdict": "عدد المواد مطابق · النص: نسخة واحدة (المقابلة لم تكتمل)",
+   "verdict": "عدد المواد مطابق · النص: نسخة واحدة (المقابلة لم تكتمل) · ملاحظات مطبعية: ١،٤،١٠،١٦،٢٠،٢٧،٣١،٣٤،٣٥،٣٦،٤٠،٤١،٤٢،٥٤،٥٥،٥٧،٥٨،٥٩،٦٠،٦٢،٦٣،٦٤،٦٥،٦٦،٦٧،٧٠،٧٢،٧٤،٧٧،٨٧،٩٦،١٤٣،١٦٣،١٧٦،١٧٨،١٧٩،١٩١،٢٠٩،٢١٨",
    "cls": "ok",
    "missing": 0
   },
@@ -219,7 +219,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 238,
-   "explained": 51,
+   "explained": 69,
    "flags": 0,
    "forms": 0,
    "procs": 0,
@@ -227,7 +227,7 @@
    "amends": 0,
    "ref": 238,
    "url": "https://alhasswalawfirm.com/law-library/law-17-1983",
-   "verdict": "عدد المواد مطابق · النص: نسخة واحدة (المقابلة لم تكتمل) · ملاحظات مطبعية: ٨،١٥،٢١،٢٣،٥٥،٦٨،٨٢،٨٤،١٩٧،٢٠٢،٢٠٥",
+   "verdict": "عدد المواد مطابق · النص: نسخة واحدة (المقابلة لم تكتمل) · ملاحظات مطبعية: ٨،١٥،٢١،٢٣،٥٥،٦٨،٨٢،٨٤،٨٥،١٩٧،٢٠٢،٢٠٥",
    "cls": "ok",
    "missing": 0
   },
@@ -261,7 +261,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 177,
-   "explained": 37,
+   "explained": 55,
    "flags": 0,
    "forms": 0,
    "procs": 0,
@@ -676,7 +676,7 @@
  "totals": {
   "active": 5813,
   "repealed": 557,
-  "explained": 6224,
+  "explained": 6278,
   "formlinks": 161,
   "proclinks": 20,
   "terms": 178,
@@ -689,6 +689,6 @@
  },
  "missing": 32,
  "small": 12,
- "empty": 27313,
- "pct": 92
+ "empty": 27259,
+ "pct": 93
 }

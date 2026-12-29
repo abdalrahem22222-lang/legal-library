@@ -1202,7 +1202,7 @@
           '<a class="article__pr" href="' + principlesUrl(d) + '" target="_blank" rel="noopener" title="ابحث عن مبادئ هذه المادة في موقع محكمة النقض (اشتراك)">مبادئ</a>' +
           '<button class="article__copy" data-copy="' + id + '" aria-label="نسخ رابط المادة" title="نسخ رابط المادة">' + icon('link') + '</button>' +
         '</div>' +
-        (a.text || []).map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
+        artParas(a) +
         (a.note ? '<div class="article__note">' + escapeHtml(a.note) + '</div>' : '') +
         ((caseTypesFor(d.id, a.n) || []).length ?
           '<div class="art-xref"><span class="art-xref__label">' + icon('gavel') + ' أنواع القضايا</span>' +
@@ -1273,7 +1273,7 @@
               '<button class="article__copy" data-copy="' + a.aid + '" aria-label="نسخ رابط المادة">' + icon('link') + '</button>' +
             '</div>' +
             (a.text && a.text.length
-              ? a.text.map(function (t) { return '<p>' + escapeHtml(t) + '</p>'; }).join('')
+              ? artParas(a)
               : '<p class="rep-missing">النص الأصلي لهذه المادة غير متاح من مصدر موثّق، فلا يُكتب. والإلغاء نفسه مثبت في المصدر.</p>') +
             (a._showNote ? '<div class="article__repealnote"><b>سبب الإلغاء:</b> ' + escapeHtml(cleanRepealNote(a.note)) + '</div>' : '') +
           '</article>';
@@ -2193,6 +2193,18 @@
         '</div>' +
         '<div class="xrefs"><span class="xrefs__label">الرسم</span><a class="xref" href="calculators.html#fee-routes">طريق الرسم بحسب نوع الدعوى — الحاسبات القانونية ←</a></div>' +
       '</article>';
+    }).join('');
+  }
+
+  /* بند اتقضي بعدم دستوريته جوه نص المادة: يظهر مشطوب مع سطر يوضح إنه سقط */
+  function artParas(a) {
+    return (a.text || []).map(function (p) {
+      var s = String(p == null ? '' : p);
+      if (/قض[ىي] بعدم دستورية/.test(s) && /^\s*[٠-٩0-9]+\s*-/.test(s)) {
+        return '<p class="art-void"><s>' + escapeHtml(s) + '</s>' +
+          '<span class="art-void__tag">قُضي بعدم دستورية هذا البند</span></p>';
+      }
+      return '<p>' + escapeHtml(s) + '</p>';
     }).join('');
   }
 

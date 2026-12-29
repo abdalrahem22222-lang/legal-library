@@ -1270,11 +1270,12 @@ if (fs.existsSync(path.join(ROOT, 'content', 'forms.json'))) {
         }
         return keep;
       };
+      if (r.override && !r.overrideReason) { bad.push(r.law + ' م ' + r.n + ': override من غير سبب مكتوب'); return; }
       const otoks = toksOf(r.oldText), ntok = {};
       toksOf(r.newText).forEach((x) => { ntok[x[0]] = (ntok[x[0]] || 0) + 1; });
       const need = {};
       runKeep(otoks, r.oldText).forEach((k) => { const v = otoks[k][0]; need[v] = (need[v] || 0) + 1; });
-      Object.keys(need).forEach((v) => { if ((ntok[v] || 0) < need[v]) bad.push(r.law + ' م ' + r.n + ': سلسلة تعداد ناقصة بعد التنضيف (' + v + ')'); });
+      if (!r.override) Object.keys(need).forEach((v) => { if ((ntok[v] || 0) < need[v]) bad.push(r.law + ' م ' + r.n + ': سلسلة تعداد ناقصة بعد التنضيف (' + v + ')'); });
       if (r.rule && r.kind !== 'boilerplate' && !r.removedHeading) {
         const nlOld = (r.oldText.match(/\n/g) || []).length, nlNew = (r.newText.match(/\n/g) || []).length;
         if (nlOld !== nlNew) bad.push(r.law + ' م ' + r.n + ': عدد الأسطر اتغير (' + nlOld + ' → ' + nlNew + ')');

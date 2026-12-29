@@ -156,7 +156,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 262,
-   "explained": 44,
+   "explained": 53,
    "flags": 0,
    "forms": 6,
    "procs": 0,
@@ -219,7 +219,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 238,
-   "explained": 69,
+   "explained": 78,
    "flags": 0,
    "forms": 0,
    "procs": 0,
@@ -261,7 +261,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 177,
-   "explained": 55,
+   "explained": 62,
    "flags": 0,
    "forms": 0,
    "procs": 0,
@@ -290,7 +290,7 @@
    "amends": 0,
    "ref": 164,
    "url": "https://fahmqanon.com/laws/25-1968",
-   "verdict": "فارق صغير: 1 — غالبًا مواد إصدار · النص: نسخة واحدة (المقابلة لم تكتمل) · ملاحظات مطبعية: ١٦٢",
+   "verdict": "فارق صغير: 1 — غالبًا مواد إصدار · النص: نسخة واحدة (المقابلة لم تكتمل) · ملاحظات مطبعية: ١١٣،١٦٢",
    "cls": "warn",
    "missing": 1
   },
@@ -676,7 +676,7 @@
  "totals": {
   "active": 5813,
   "repealed": 557,
-  "explained": 6278,
+  "explained": 6303,
   "formlinks": 161,
   "proclinks": 20,
   "terms": 178,
@@ -689,6 +689,6 @@
  },
  "missing": 32,
  "small": 12,
- "empty": 27220,
+ "empty": 27195,
  "pct": 93
 }

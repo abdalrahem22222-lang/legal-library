@@ -161,7 +161,7 @@
    "forms": 6,
    "procs": 0,
    "terms": 0,
-   "amends": 0,
+   "amends": 39,
    "ref": 262,
    "url": "https://alhasswalawfirm.com/law-library/law-11-2018",
    "verdict": "عدد المواد مطابق · النص: نسخة واحدة (المقابلة لم تكتمل) · ملاحظات مطبعية: ١،٤،١٠،١٦،٢٠،٢٧،٣١،٣٤،٣٥،٣٦،٤٠،٤١،٤٢،٥٤،٥٥،٥٧،٥٨،٥٩،٦٠،٦٢،٦٣،٦٤،٦٥،٦٦،٦٧،٧٠،٧٢،٧٤،٧٧،٨٧،٩٦،١٤٣،١٦٣،١٧٦،١٧٨،١٧٩،١٩١،٢٠٩،٢١٨",
@@ -680,7 +680,7 @@
   "formlinks": 161,
   "proclinks": 20,
   "terms": 178,
-  "amends": 24,
+  "amends": 63,
   "repealed_saved": 473,
   "repealed_range": 84,
   "flags": 4,
@@ -689,6 +689,6 @@
  },
  "missing": 32,
  "small": 12,
- "empty": 27259,
+ "empty": 27220,
  "pct": 93
 }

@@ -1,0 +1,84 @@
+{
+ "stats": [
+  {
+   "branch": "مدني",
+   "need": 45,
+   "have": 45,
+   "left": 0
+  },
+  {
+   "branch": "عقاري",
+   "need": 5,
+   "have": 5,
+   "left": 0
+  },
+  {
+   "branch": "أسري",
+   "need": 16,
+   "have": 16,
+   "left": 0
+  },
+  {
+   "branch": "جنائي",
+   "need": 16,
+   "have": 16,
+   "left": 0
+  },
+  {
+   "branch": "إداري",
+   "need": 11,
+   "have": 11,
+   "left": 0
+  },
+  {
+   "branch": "عمالي",
+   "need": 8,
+   "have": 8,
+   "left": 0
+  },
+  {
+   "branch": "تنفيذ",
+   "need": 10,
+   "have": 10,
+   "left": 0
+  },
+  {
+   "branch": "تجاري",
+   "need": 11,
+   "have": 11,
+   "left": 0
+  },
+  {
+   "branch": "دستوري",
+   "need": 1,
+   "have": 1,
+   "left": 0
+  },
+  {
+   "branch": "طعون",
+   "need": 9,
+   "have": 9,
+   "left": 0
+  },
+  {
+   "branch": "إجراءات عامة",
+   "need": 13,
+   "have": 13,
+   "left": 0
+  }
+ ],
+ "total": 145,
+ "have": 145,
+ "extra_forms": [
+  {
+   "id": "f-claim-visitation",
+   "title": "صحيفة تنظيم رؤية",
+   "branch": "family"
+  },
+  {
+   "id": "f-request-family-certificate",
+   "title": "طلب شهادة من ملف أسري",
+   "branch": "family"
+  }
+ ]
+}

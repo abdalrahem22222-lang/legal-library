@@ -1,0 +1,2279 @@
+{
+ "note": "مجموعة اختبار محرك المواريث. النماذج المطبوعة من «الوجيز في الميراث» ص٤٥–٥٤ (بياناتها مقروءة من صور الصفحات)، والحالات الأخرى مشتقة من نصوص قانون المواريث ٧٧/١٩٤٣ كما هي في المكتبة.",
+ "cases": [
+  {
+   "id": "P01",
+   "source": "الوجيز ص٤٥",
+   "input": {
+    "daughter": 1,
+    "fullBrother": 1
+   },
+   "expect": {
+    "daughter": [
+     1,
+     2
+    ],
+    "fullBrother": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "P05",
+   "source": "الوجيز ص٤٦",
+   "input": {
+    "wife": 1,
+    "daughter": 2,
+    "mother": 1,
+    "fullSister": 1
+   },
+   "expect": {
+    "wife": [
+     1,
+     8
+    ],
+    "daughter": [
+     2,
+     3
+    ],
+    "mother": [
+     1,
+     6
+    ],
+    "fullSister": [
+     1,
+     24
+    ]
+   }
+  },
+  {
+   "id": "P06",
+   "source": "الوجيز ص٤٧ — عول إلى ٧",
+   "input": {
+    "husband": 1,
+    "fullSister": 2
+   },
+   "expect": {
+    "husband": [
+     3,
+     7
+    ],
+    "fullSister": [
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "id": "P07",
+   "source": "الوجيز ص٤٧ — عول إلى ٨",
+   "input": {
+    "husband": 1,
+    "fullSister": 2,
+    "maternalSibling": 1
+   },
+   "expect": {
+    "husband": [
+     3,
+     8
+    ],
+    "fullSister": [
+     4,
+     8
+    ],
+    "maternalSibling": [
+     1,
+     8
+    ]
+   }
+  },
+  {
+   "id": "P08",
+   "source": "الوجيز ص٤٨ — عول إلى ٩",
+   "input": {
+    "husband": 1,
+    "fullSister": 2,
+    "maternalSibling": 2
+   },
+   "expect": {
+    "husband": [
+     3,
+     9
+    ],
+    "fullSister": [
+     4,
+     9
+    ],
+    "maternalSibling": [
+     2,
+     9
+    ]
+   }
+  },
+  {
+   "id": "P09",
+   "source": "الوجيز ص٤٨ — عول إلى ١٠",
+   "input": {
+    "husband": 1,
+    "fullSister": 2,
+    "maternalSibling": 2,
+    "mother": 1
+   },
+   "expect": {
+    "husband": [
+     3,
+     10
+    ],
+    "fullSister": [
+     4,
+     10
+    ],
+    "maternalSibling": [
+     2,
+     10
+    ],
+    "mother": [
+     1,
+     10
+    ]
+   }
+  },
+  {
+   "id": "P10",
+   "source": "الوجيز ص٤٨ — عول إلى ١٣",
+   "input": {
+    "wife": 1,
+    "fullSister": 2,
+    "maternalSibling": 1
+   },
+   "expect": {
+    "wife": [
+     3,
+     13
+    ],
+    "fullSister": [
+     8,
+     13
+    ],
+    "maternalSibling": [
+     2,
+     13
+    ]
+   }
+  },
+  {
+   "id": "P11",
+   "source": "الوجيز ص٤٨ — عول إلى ١٥",
+   "input": {
+    "wife": 1,
+    "fullSister": 2,
+    "maternalSibling": 2
+   },
+   "expect": {
+    "wife": [
+     3,
+     15
+    ],
+    "fullSister": [
+     8,
+     15
+    ],
+    "maternalSibling": [
+     4,
+     15
+    ]
+   }
+  },
+  {
+   "id": "P12",
+   "source": "الوجيز ص٤٩ — عول إلى ١٧",
+   "input": {
+    "wife": 1,
+    "fullSister": 2,
+    "maternalSibling": 2,
+    "mother": 1
+   },
+   "expect": {
+    "wife": [
+     3,
+     17
+    ],
+    "fullSister": [
+     8,
+     17
+    ],
+    "maternalSibling": [
+     4,
+     17
+    ],
+    "mother": [
+     2,
+     17
+    ]
+   }
+  },
+  {
+   "id": "P13",
+   "source": "الوجيز ص٤٩ — المسألة المنبرية، عول إلى ٢٧",
+   "input": {
+    "wife": 1,
+    "daughter": 2,
+    "father": 1,
+    "mother": 1
+   },
+   "expect": {
+    "wife": [
+     3,
+     27
+    ],
+    "daughter": [
+     16,
+     27
+    ],
+    "father": [
+     4,
+     27
+    ],
+    "mother": [
+     4,
+     27
+    ]
+   }
+  },
+  {
+   "id": "P14",
+   "source": "الوجيز ص٥٠ — عول إلى ٨",
+   "input": {
+    "husband": 1,
+    "mother": 1,
+    "fullSister": 2
+   },
+   "expect": {
+    "husband": [
+     3,
+     8
+    ],
+    "mother": [
+     1,
+     8
+    ],
+    "fullSister": [
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "id": "P15",
+   "source": "الوجيز ص٥٠ — نموذج س١، عول إلى ١٣",
+   "input": {
+    "daughter": 2,
+    "husband": 1,
+    "mother": 1
+   },
+   "expect": {
+    "daughter": [
+     8,
+     13
+    ],
+    "husband": [
+     3,
+     13
+    ],
+    "mother": [
+     2,
+     13
+    ]
+   }
+  },
+  {
+   "id": "P16",
+   "source": "الوجيز ص٥١ — نموذج س٢، عول إلى ١٥",
+   "input": {
+    "wife": 1,
+    "fullSister": 3,
+    "mother": 1,
+    "maternalSibling": 1
+   },
+   "expect": {
+    "wife": [
+     3,
+     15
+    ],
+    "fullSister": [
+     8,
+     15
+    ],
+    "mother": [
+     2,
+     15
+    ],
+    "maternalSibling": [
+     2,
+     15
+    ]
+   }
+  },
+  {
+   "id": "P18",
+   "source": "الوجيز ص٥٤ — الرد على خمس بنات",
+   "input": {
+    "daughter": 5
+   },
+   "expect": {
+    "daughter": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "P19",
+   "source": "الوجيز ص٥٤ — الرد: أم وأختان لأم",
+   "input": {
+    "mother": 1,
+    "maternalSibling": 2
+   },
+   "expect": {
+    "mother": [
+     1,
+     3
+    ],
+    "maternalSibling": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "A01",
+   "source": "م١١ — الزوج مع الولد",
+   "input": {
+    "husband": 1,
+    "son": 1
+   },
+   "expect": {
+    "husband": [
+     1,
+     4
+    ],
+    "son": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "A02",
+   "source": "م١١ وم٣٠ — زوجة وبنت",
+   "input": {
+    "wife": 1,
+    "daughter": 1
+   },
+   "expect": {
+    "wife": [
+     1,
+     8
+    ],
+    "daughter": [
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "id": "A03",
+   "source": "م١٤ — الأم مع الولد",
+   "input": {
+    "mother": 1,
+    "son": 1
+   },
+   "expect": {
+    "mother": [
+     1,
+     6
+    ],
+    "son": [
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "A04",
+   "source": "م١٤ — الغراوين: زوج وأب وأم",
+   "input": {
+    "husband": 1,
+    "father": 1,
+    "mother": 1
+   },
+   "expect": {
+    "husband": [
+     1,
+     2
+    ],
+    "mother": [
+     1,
+     6
+    ],
+    "father": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "id": "A05",
+   "source": "م١٤ — الغراوين: زوجة وأب وأم",
+   "input": {
+    "wife": 1,
+    "father": 1,
+    "mother": 1
+   },
+   "expect": {
+    "wife": [
+     1,
+     4
+    ],
+    "mother": [
+     1,
+     4
+    ],
+    "father": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "A06",
+   "source": "م٩ وم٢١ — بنت وأب",
+   "input": {
+    "daughter": 1,
+    "father": 1
+   },
+   "expect": {
+    "daughter": [
+     1,
+     2
+    ],
+    "father": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "A07",
+   "source": "م١٩ — ابن وبنتان، للذكر مثل حظ الأنثيين",
+   "input": {
+    "son": 1,
+    "daughter": 2
+   },
+   "expect": {
+    "son": [
+     1,
+     2
+    ],
+    "daughter": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "A08",
+   "source": "م١٣ وم٣٠ — أختان شقيقتان وأخ لأم",
+   "input": {
+    "fullSister": 2,
+    "maternalSibling": 1
+   },
+   "expect": {
+    "fullSister": [
+     4,
+     5
+    ],
+    "maternalSibling": [
+     1,
+     5
+    ]
+   }
+  },
+  {
+   "id": "A09",
+   "source": "م١٦ وم١٧ — بنت وعم",
+   "input": {
+    "daughter": 1,
+    "fullUncle": 1
+   },
+   "expect": {
+    "daughter": [
+     1,
+     2
+    ],
+    "fullUncle": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "A10",
+   "source": "م٢٠ — بنت وأخت شقيقة عصبة مع الغير",
+   "input": {
+    "daughter": 1,
+    "fullSister": 1
+   },
+   "expect": {
+    "daughter": [
+     1,
+     2
+    ],
+    "fullSister": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "A11",
+   "source": "م٢٧ — بنتان تحجبان بنت الابن",
+   "input": {
+    "daughter": 2,
+    "granddaughter": 1
+   },
+   "expect": {
+    "daughter": [
+     1,
+     1
+    ],
+    "granddaughter": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "A12",
+   "source": "م٢٩ — الشقيقتان تحجبان الأخت لأب",
+   "input": {
+    "fullSister": 2,
+    "paternalSister": 1
+   },
+   "expect": {
+    "fullSister": [
+     1,
+     1
+    ],
+    "paternalSister": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "A13",
+   "source": "م١٣(ب) وم٣٠ — شقيقة وأخت لأب",
+   "input": {
+    "fullSister": 1,
+    "paternalSister": 1
+   },
+   "expect": {
+    "fullSister": [
+     3,
+     4
+    ],
+    "paternalSister": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "id": "A14",
+   "source": "م٣٠ — الزوجة وحدها",
+   "input": {
+    "wife": 1
+   },
+   "expect": {
+    "wife": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "A15",
+   "source": "م١٠ — المشاركة: زوج وأم وأخوان لأم وأخ شقيق",
+   "input": {
+    "husband": 1,
+    "mother": 1,
+    "maternalSibling": 2,
+    "fullBrother": 1
+   },
+   "expect": {
+    "husband": [
+     1,
+     2
+    ],
+    "mother": [
+     1,
+     6
+    ],
+    "maternalSibling": [
+     2,
+     9
+    ],
+    "fullBrother": [
+     1,
+     9
+    ]
+   }
+  },
+  {
+   "id": "A16",
+   "source": "م٢١ — بنت وجد",
+   "input": {
+    "daughter": 1,
+    "grandfather": 1
+   },
+   "expect": {
+    "daughter": [
+     1,
+     2
+    ],
+    "grandfather": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "A17",
+   "source": "م٢٢ — جد وأخ شقيق، مقاسمة",
+   "input": {
+    "grandfather": 1,
+    "fullBrother": 1
+   },
+   "expect": {
+    "grandfather": [
+     1,
+     2
+    ],
+    "fullBrother": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "A18",
+   "source": "م٢٢ — جد وثلاثة إخوة، مقاسمة",
+   "input": {
+    "grandfather": 1,
+    "fullBrother": 3
+   },
+   "expect": {
+    "grandfather": [
+     1,
+     4
+    ],
+    "fullBrother": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "A19",
+   "source": "م٢٢ — جد وأربع أخوات، مقاسمة",
+   "input": {
+    "grandfather": 1,
+    "fullSister": 4
+   },
+   "expect": {
+    "grandfather": [
+     1,
+     3
+    ],
+    "fullSister": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "A20",
+   "source": "م٢٥ — الأم تحجب الجدة",
+   "input": {
+    "mother": 1,
+    "grandmotherM": 1
+   },
+   "expect": {
+    "mother": [
+     1,
+     1
+    ],
+    "grandmotherM": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "A21",
+   "source": "م٢٨ — الابن يحجب الأخ الشقيق",
+   "input": {
+    "son": 1,
+    "fullBrother": 1
+   },
+   "expect": {
+    "son": [
+     1,
+     1
+    ],
+    "fullBrother": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "A22",
+   "source": "م١٨ — الأب يحجب الأخ الشقيق",
+   "input": {
+    "father": 1,
+    "fullBrother": 1
+   },
+   "expect": {
+    "father": [
+     1,
+     1
+    ],
+    "fullBrother": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "A23",
+   "source": "م٩ — أم وأب وابن",
+   "input": {
+    "son": 1,
+    "mother": 1,
+    "father": 1
+   },
+   "expect": {
+    "mother": [
+     1,
+     6
+    ],
+    "father": [
+     1,
+     6
+    ],
+    "son": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "A24",
+   "source": "م١٢(ب) وم٣٠ — بنت وبنتان من الابن",
+   "input": {
+    "daughter": 1,
+    "granddaughter": 2
+   },
+   "expect": {
+    "daughter": [
+     3,
+     4
+    ],
+    "granddaughter": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "id": "A25",
+   "source": "م١٣ وم٣٠ — أختان لأب",
+   "input": {
+    "paternalSister": 2
+   },
+   "expect": {
+    "paternalSister": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "A26",
+   "source": "م١٠ وم٣٠ — ثلاثة من أولاد الأم",
+   "input": {
+    "maternalSibling": 3
+   },
+   "expect": {
+    "maternalSibling": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "A32",
+   "source": "الوقائع المصرية ٩٢، ١٢ أغسطس ١٩٤٣، ص١٩–٢٠ — م١١، ١٣، ١٥، ٢٢: زوج وجد وأخت شقيقة",
+   "input": {
+    "husband": 1,
+    "grandfather": 1,
+    "fullSister": 1
+   },
+   "expect": {
+    "husband": [
+     3,
+     7
+    ],
+    "grandfather": [
+     1,
+     7
+    ],
+    "fullSister": [
+     3,
+     7
+    ]
+   },
+   "expectStatus": {
+    "husband": "فرض",
+    "grandfather": "فرض",
+    "fullSister": "فرض"
+   }
+  },
+  {
+   "id": "A33",
+   "source": "الوقائع المصرية ٩٢، ص١٩–٢٠ — العول على المواد ١١، ١٣، ١٤، ١٥، ٢٢ من غير إعادة قسمة فقهية",
+   "input": {
+    "husband": 1,
+    "mother": 1,
+    "grandfather": 1,
+    "paternalSister": 1
+   },
+   "expect": {
+    "husband": [
+     3,
+     9
+    ],
+    "mother": [
+     2,
+     9
+    ],
+    "grandfather": [
+     1,
+     9
+    ],
+    "paternalSister": [
+     3,
+     9
+    ]
+   },
+   "expectStatus": {
+    "grandfather": "فرض",
+    "paternalSister": "فرض"
+   }
+  },
+  {
+   "id": "A27",
+   "source": "م٢٢ — جد وسبعة إخوة: الحد الأدنى للسدس",
+   "input": {
+    "grandfather": 1,
+    "fullBrother": 7
+   },
+   "expect": {
+    "grandfather": [
+     1,
+     6
+    ],
+    "fullBrother": [
+     5,
+     6
+    ]
+   },
+   "expectStatus": {
+    "grandfather": "فرض",
+    "fullBrother": "تعصيب"
+   }
+  },
+  {
+   "id": "A28",
+   "source": "م٢٢ — جد وستة إخوة: الحد الأدنى للسدس",
+   "input": {
+    "grandfather": 1,
+    "fullBrother": 6
+   },
+   "expect": {
+    "grandfather": [
+     1,
+     6
+    ],
+    "fullBrother": [
+     5,
+     6
+    ]
+   },
+   "expectStatus": {
+    "grandfather": "فرض",
+    "fullBrother": "تعصيب"
+   }
+  },
+  {
+   "id": "A29",
+   "source": "م٢٢ — زوجة وجد وثلاثة إخوة: المقاسمة أعلى من السدس",
+   "input": {
+    "wife": 1,
+    "grandfather": 1,
+    "fullBrother": 3
+   },
+   "expect": {
+    "wife": [
+     1,
+     4
+    ],
+    "grandfather": [
+     3,
+     16
+    ],
+    "fullBrother": [
+     9,
+     16
+    ]
+   },
+   "expectStatus": {
+    "grandfather": "تعصيب",
+    "fullBrother": "تعصيب"
+   }
+  },
+  {
+   "id": "D01",
+   "source": "م٣٠–٣٢ — زوج وبنت بنت وحفيد أبعد وخال",
+   "input": {
+    "husband": 1,
+    "kin": [
+     {
+      "id": "1",
+      "degree": 2,
+      "sex": "f",
+      "class": 1,
+      "fard": true
+     },
+     {
+      "id": "2",
+      "degree": 3,
+      "sex": "m",
+      "class": 1,
+      "fard": false
+     },
+     {
+      "id": "3",
+      "degree": 2,
+      "sex": "m",
+      "class": 4,
+      "tier": 1,
+      "side": "m",
+      "strength": 3
+     }
+    ]
+   },
+   "expect": {
+    "husband": [
+     1,
+     2
+    ],
+    "kin-1": [
+     1,
+     2
+    ],
+    "kin-2": [
+     0,
+     1
+    ],
+    "kin-3": [
+     0,
+     1
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "ذوو الأرحام",
+    "kin-2": "محجوب",
+    "kin-3": "محجوب"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D02",
+   "source": "م٣٠–٣١ — وجود صاحب فرض نسبي يمنع ذوي الأرحام",
+   "input": {
+    "daughter": 1,
+    "kin": [
+     {
+      "id": "1",
+      "degree": 2,
+      "sex": "m",
+      "class": 4,
+      "tier": 1,
+      "side": "m",
+      "strength": 3
+     }
+    ]
+   },
+   "expect": {
+    "daughter": [
+     1,
+     1
+    ],
+    "kin-1": [
+     0,
+     1
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "محجوب"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D03",
+   "source": "م٣٢، م٣٨ — بنت بنت وابن بنت في درجة واحدة",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 2,
+      "sex": "f",
+      "class": 1,
+      "fard": true
+     },
+     {
+      "id": "2",
+      "degree": 2,
+      "sex": "m",
+      "class": 1,
+      "fard": true
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     1,
+     3
+    ],
+    "kin-2": [
+     2,
+     3
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "ذوو الأرحام",
+    "kin-2": "ذوو الأرحام"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D04",
+   "source": "م٣٢ — القريب مقدم على البعيد ولو كان البعيد يدلي بصاحب فرض",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 3,
+      "sex": "f",
+      "class": 1,
+      "fard": false
+     },
+     {
+      "id": "2",
+      "degree": 4,
+      "sex": "m",
+      "class": 1,
+      "fard": true
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     1,
+     1
+    ],
+    "kin-2": [
+     0,
+     1
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "ذوو الأرحام",
+    "kin-2": "محجوب"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D05",
+   "source": "م٣٢ — تساوي الدرجة وتقديم من يدلي بصاحب فرض",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 3,
+      "sex": "m",
+      "class": 1,
+      "fard": false
+     },
+     {
+      "id": "2",
+      "degree": 3,
+      "sex": "f",
+      "class": 1,
+      "fard": true
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     0,
+     1
+    ],
+    "kin-2": [
+     1,
+     1
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "محجوب",
+    "kin-2": "ذوو الأرحام"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D06",
+   "source": "م٣٣ — تساوي الدرجة مع اختلاف الجهة",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 3,
+      "sex": "m",
+      "class": 2,
+      "side": "f",
+      "fard": true
+     },
+     {
+      "id": "2",
+      "degree": 3,
+      "sex": "m",
+      "class": 2,
+      "side": "m",
+      "fard": true
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     2,
+     3
+    ],
+    "kin-2": [
+     1,
+     3
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "ذوو الأرحام",
+    "kin-2": "ذوو الأرحام"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D07",
+   "source": "م٣٣ — تساوي الدرجة وتقديم من يدلي بصاحب فرض قبل قسمة الحيز",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 3,
+      "sex": "m",
+      "class": 2,
+      "fard": false,
+      "side": "f"
+     },
+     {
+      "id": "2",
+      "degree": 3,
+      "sex": "f",
+      "class": 2,
+      "side": "m",
+      "fard": true
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     0,
+     1
+    ],
+    "kin-2": [
+     1,
+     1
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "محجوب",
+    "kin-2": "ذوو الأرحام"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D08",
+   "source": "م٣٤ — بنت أخ لأب مع ولد أخت شقيقة",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 2,
+      "sex": "f",
+      "class": 3,
+      "agnate": true,
+      "strength": 2
+     },
+     {
+      "id": "2",
+      "degree": 2,
+      "sex": "m",
+      "class": 3,
+      "agnate": false,
+      "strength": 3
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     1,
+     1
+    ],
+    "kin-2": [
+     0,
+     1
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "ذوو الأرحام",
+    "kin-2": "محجوب"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D09",
+   "source": "م٣٤ — تساوي الدرجة وتقديم أقوى القرابة",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 2,
+      "sex": "f",
+      "class": 3,
+      "agnate": false,
+      "strength": 3
+     },
+     {
+      "id": "2",
+      "degree": 2,
+      "sex": "m",
+      "class": 3,
+      "agnate": false,
+      "strength": 1
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     1,
+     1
+    ],
+    "kin-2": [
+     0,
+     1
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "ذوو الأرحام",
+    "kin-2": "محجوب"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D10",
+   "source": "م٣٥ — عمة شقيقة وعمة لأب وخال شقيق",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 2,
+      "sex": "f",
+      "class": 4,
+      "tier": 1,
+      "side": "f",
+      "strength": 3
+     },
+     {
+      "id": "2",
+      "degree": 2,
+      "sex": "f",
+      "class": 4,
+      "tier": 1,
+      "side": "f",
+      "strength": 2
+     },
+     {
+      "id": "3",
+      "degree": 2,
+      "sex": "m",
+      "class": 4,
+      "tier": 1,
+      "side": "m",
+      "strength": 3
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     2,
+     3
+    ],
+    "kin-2": [
+     0,
+     1
+    ],
+    "kin-3": [
+     1,
+     3
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "ذوو الأرحام",
+    "kin-2": "محجوب",
+    "kin-3": "ذوو الأرحام"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D11",
+   "source": "م٣٦ — يقدم الأقرب درجة ولو من غير حيزه",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 3,
+      "sex": "f",
+      "class": 4,
+      "agnate": false,
+      "tier": 2,
+      "side": "m",
+      "strength": 1
+     },
+     {
+      "id": "2",
+      "degree": 4,
+      "sex": "m",
+      "class": 4,
+      "tier": 2,
+      "side": "f",
+      "strength": 3,
+      "agnate": true
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     1,
+     1
+    ],
+    "kin-2": [
+     0,
+     1
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "ذوو الأرحام",
+    "kin-2": "محجوب"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D12",
+   "source": "م٣٦ — تساوي الدرجة ثم ترجيح داخل الجهة الواحدة",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 3,
+      "sex": "f",
+      "class": 4,
+      "tier": 2,
+      "side": "f",
+      "strength": 2,
+      "agnate": true
+     },
+     {
+      "id": "2",
+      "degree": 3,
+      "sex": "m",
+      "class": 4,
+      "agnate": false,
+      "tier": 2,
+      "side": "f",
+      "strength": 3
+     },
+     {
+      "id": "3",
+      "degree": 3,
+      "sex": "m",
+      "class": 4,
+      "agnate": false,
+      "tier": 2,
+      "side": "m",
+      "strength": 3
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     2,
+     3
+    ],
+    "kin-2": [
+     0,
+     1
+    ],
+    "kin-3": [
+     1,
+     3
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "ذوو الأرحام",
+    "kin-2": "محجوب",
+    "kin-3": "ذوو الأرحام"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "D13",
+   "source": "م٣٧ — طريق الأب المكرر لا يضاعف النصيب وطريق الأم معتبر",
+   "input": {
+    "kin": [
+     {
+      "id": "1",
+      "degree": 3,
+      "sex": "f",
+      "class": 4,
+      "agnate": false,
+      "tier": 2,
+      "side": "f",
+      "strength": 3
+     },
+     {
+      "id": "1",
+      "degree": 3,
+      "sex": "f",
+      "class": 4,
+      "agnate": false,
+      "tier": 2,
+      "side": "f",
+      "strength": 3
+     },
+     {
+      "id": "1",
+      "degree": 3,
+      "sex": "f",
+      "class": 4,
+      "agnate": false,
+      "tier": 2,
+      "side": "m",
+      "strength": 3
+     },
+     {
+      "id": "2",
+      "degree": 3,
+      "sex": "m",
+      "class": 4,
+      "agnate": false,
+      "tier": 2,
+      "side": "f",
+      "strength": 3
+     }
+    ]
+   },
+   "expect": {
+    "kin-1": [
+     5,
+     9
+    ],
+    "kin-2": [
+     4,
+     9
+    ]
+   },
+   "expectStatus": {
+    "kin-1": "ذوو الأرحام",
+    "kin-2": "ذوو الأرحام"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "A34",
+   "source": "الوقائع المصرية ٩٢، ص١٩–٢٠ — العول على المواد ١١، ١٣، ١٤، ١٥، ٢٢ من غير إعادة قسمة فقهية",
+   "input": {
+    "husband": 1,
+    "mother": 1,
+    "grandfather": 1,
+    "fullSister": 1
+   },
+   "expect": {
+    "husband": [
+     3,
+     9
+    ],
+    "mother": [
+     2,
+     9
+    ],
+    "grandfather": [
+     1,
+     9
+    ],
+    "fullSister": [
+     3,
+     9
+    ]
+   },
+   "expectStatus": {
+    "grandfather": "فرض",
+    "fullSister": "فرض"
+   }
+  },
+  {
+   "id": "A30",
+   "source": "م٢٢ — الأخ يعصّب الأخت فلا تكون أكدرية",
+   "input": {
+    "husband": 1,
+    "mother": 1,
+    "grandfather": 1,
+    "paternalBrother": 1,
+    "paternalSister": 1
+   },
+   "expect": {
+    "husband": [
+     1,
+     2
+    ],
+    "mother": [
+     1,
+     6
+    ],
+    "grandfather": [
+     1,
+     6
+    ],
+    "paternalBrother": [
+     1,
+     9
+    ],
+    "paternalSister": [
+     1,
+     18
+    ]
+   },
+   "expectStatus": {
+    "grandfather": "فرض",
+    "paternalBrother": "تعصيب"
+   }
+  },
+  {
+   "id": "A31",
+   "source": "م٢٢ — زوج وجد وأختان شقيقتان: السدس والعول",
+   "input": {
+    "husband": 1,
+    "grandfather": 1,
+    "fullSister": 2
+   },
+   "expect": {
+    "husband": [
+     3,
+     8
+    ],
+    "grandfather": [
+     1,
+     8
+    ],
+    "fullSister": [
+     4,
+     8
+    ]
+   },
+   "expectStatus": {
+    "grandfather": "فرض"
+   }
+  },
+  {
+   "id": "S01",
+   "source": "م٤٢ — زوجة وعم وحمل مفترض من المورث",
+   "input": {
+    "wife": 1,
+    "fullUncle": 1,
+    "special": {
+     "type": "pregnancy",
+     "pair": 0,
+     "state": "pending",
+     "route": "father"
+    }
+   },
+   "expect": {
+    "wife": [
+     1,
+     8
+    ],
+    "fullUncle": [
+     0,
+     1
+    ],
+    "special-reserve": [
+     7,
+     8
+    ]
+   },
+   "expectStatus": {
+    "special-reserve": "موقوف"
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "S02",
+   "source": "م٤٣ وم٤٤ — ولادة بنت حية بعد ٣٦٥ يوماً وإعادة القسمة",
+   "input": {
+    "wife": 1,
+    "fullUncle": 1,
+    "special": {
+     "type": "pregnancy",
+     "pair": 0,
+     "state": "female",
+     "route": "father",
+     "days": 365
+    }
+   },
+   "expect": {
+    "wife": [
+     1,
+     8
+    ],
+    "fullUncle": [
+     3,
+     8
+    ],
+    "special-person": [
+     1,
+     2
+    ]
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "S03",
+   "source": "م٤٣ — ولادة بعد ٣٦٦ يوماً لا تُنشئ استحقاقاً",
+   "input": {
+    "wife": 1,
+    "fullUncle": 1,
+    "special": {
+     "type": "pregnancy",
+     "pair": 0,
+     "state": "male",
+     "route": "father",
+     "days": 366
+    }
+   },
+   "expect": {
+    "wife": [
+     1,
+     4
+    ],
+    "fullUncle": [
+     3,
+     4
+    ]
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "S04",
+   "source": "م٤٣ — من زوجية قائمة: اليوم ٢٧٠ مشمول",
+   "input": {
+    "mother": 1,
+    "special": {
+     "type": "pregnancy",
+     "pair": 1,
+     "state": "male",
+     "route": "married",
+     "days": 270
+    }
+   },
+   "expect": {
+    "mother": [
+     1,
+     6
+    ],
+    "special-person": [
+     5,
+     6
+    ]
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "S05",
+   "source": "م٤٣ — من زوجية قائمة: اليوم ٢٧١ غير مشمول",
+   "input": {
+    "mother": 1,
+    "special": {
+     "type": "pregnancy",
+     "pair": 1,
+     "state": "male",
+     "route": "married",
+     "days": 271
+    }
+   },
+   "expect": {
+    "mother": [
+     1,
+     1
+    ]
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "S06",
+   "source": "م٤٥ — وقف نصيب مفقود واحد من ابنين",
+   "input": {
+    "mother": 1,
+    "son": 2,
+    "special": {
+     "type": "missing",
+     "heir": "son",
+     "state": "pending"
+    }
+   },
+   "expect": {
+    "mother": [
+     1,
+     6
+    ],
+    "son": [
+     5,
+     12
+    ],
+    "special-reserve": [
+     5,
+     12
+    ]
+   },
+   "expectStatus": {
+    "special-reserve": "موقوف"
+   }
+  },
+  {
+   "id": "S07",
+   "source": "م٤٥ — بعد الحكم بموت أحد الابنين",
+   "input": {
+    "mother": 1,
+    "son": 2,
+    "special": {
+     "type": "missing",
+     "heir": "son",
+     "state": "judgment"
+    }
+   },
+   "expect": {
+    "mother": [
+     1,
+     6
+    ],
+    "son": [
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "S08",
+   "source": "م٤٦ — الأقل عند تقدير الشخص ابناً أو بنتاً",
+   "input": {
+    "mother": 1,
+    "fullBrother": 1,
+    "special": {
+     "type": "intersex",
+     "pair": 0
+    }
+   },
+   "expect": {
+    "mother": [
+     1,
+     6
+    ],
+    "fullBrother": [
+     1,
+     3
+    ],
+    "special-person": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "S09",
+   "source": "م٤٧ — الإبقاء على الشخص المتصل من جهة الأم",
+   "input": {
+    "mother": 1,
+    "daughter": 1,
+    "special": {
+     "type": "maternal",
+     "heir": "daughter",
+     "route": "mother",
+     "birthStatus": "atDeath"
+    }
+   },
+   "expect": {
+    "mother": [
+     1,
+     4
+    ],
+    "daughter": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "source": "م٤٧ — استبعاد الشخص المتصل من جهة الأب",
+   "input": {
+    "mother": 1,
+    "father": 1,
+    "special": {
+     "type": "maternal",
+     "heir": "father",
+     "route": "father"
+    }
+   },
+   "expect": {
+    "mother": [
+     1,
+     1
+    ],
+    "special-person": [
+     0,
+     1
+    ]
+   },
+   "expectStatus": {
+    "special-person": "غير مستحق"
+   }
+  },
+  {
+   "id": "S11",
+   "source": "م٤٧ وم٤٣ — الولادة الحية من جهة الأم في اليوم ٢٧١",
+   "input": {
+    "mother": 1,
+    "grandson": 1,
+    "special": {
+     "type": "maternal",
+     "heir": "grandson",
+     "route": "mother",
+     "birthStatus": "laterLive",
+     "days": 271
+    }
+   },
+   "expect": {
+    "mother": [
+     1,
+     1
+    ],
+    "special-person": [
+     0,
+     1
+    ]
+   },
+   "expectReview": true,
+   "suspendedBy": "تضييق ١٩٦: قرابة غير مباشرة أو حمل أو مدة عدة — الحاسبة ما بتطلعش رقم آليًا"
+  },
+  {
+   "id": "A35",
+   "source": "م١٤ وم٢٣؛ عبد الوهاب خلاف، ص٥٨: العدد من الإخوة يحجب الأم من الثلث ولو حُجبوا بالأب",
+   "input": {
+    "mother": 1,
+    "father": 1,
+    "fullBrother": 2
+   },
+   "expect": {
+    "mother": [
+     1,
+     6
+    ],
+    "father": [
+     5,
+     6
+    ],
+    "fullBrother": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "A36",
+   "source": "م٢٢ وشرح خلاف ص٤٠: جد وأخت شقيقة وأخ لأب؛ الشقيقة صاحبة فرض، والباقي للجد والأخ مناصفة",
+   "input": {
+    "grandfather": 1,
+    "fullSister": 1,
+    "paternalBrother": 1
+   },
+   "expect": {
+    "grandfather": [
+     1,
+     4
+    ],
+    "fullSister": [
+     1,
+     2
+    ],
+    "paternalBrother": [
+     1,
+     4
+    ]
+   },
+   "expectStatus": {
+    "grandfather": "تعصيب",
+    "fullSister": "فرض",
+    "paternalBrother": "تعصيب"
+   }
+  },
+  {
+   "id": "A37",
+   "source": "م٢٥ وشرح خلاف ص٤٢: الجد لا يحجب أم الأب التي لا تدلي به",
+   "input": {
+    "grandfather": 1,
+    "grandmotherF": 1
+   },
+   "expect": {
+    "grandfather": [
+     5,
+     6
+    ],
+    "grandmotherF": [
+     1,
+     6
+    ]
+   }
+  },
+  {
+   "id": "A38",
+   "source": "م١٤ وم٢٣: وجود أخ محجوب مع أخت لأبوين يغيّر فرض الأم؛ ليس صورة الأكدرية",
+   "input": {
+    "husband": 1,
+    "mother": 1,
+    "grandfather": 1,
+    "fullSister": 1,
+    "maternalSibling": 1
+   },
+   "expect": {
+    "husband": [
+     3,
+     8
+    ],
+    "mother": [
+     1,
+     8
+    ],
+    "grandfather": [
+     1,
+     8
+    ],
+    "fullSister": [
+     3,
+     8
+    ],
+    "maternalSibling": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "U01",
+   "source": "مسألة عبد الرحيم ١٦ ديسمبر ٢٠٢٦ — زوجة وأخت شقيقة وعم شقيق (م١١، م١٢، م١٧)",
+   "input": {
+    "wife": 1,
+    "fullSister": 1,
+    "fullUncle": 1
+   },
+   "expect": {
+    "wife": [
+     1,
+     4
+    ],
+    "fullSister": [
+     1,
+     2
+    ],
+    "fullUncle": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "id": "U02",
+   "source": "مثلها بأخت لأب — الزوجة ١/٤ والأخت لأب ١/٢ والباقي للعم (م١١، م١٣، م١٧)",
+   "input": {
+    "wife": 1,
+    "paternalSister": 1,
+    "fullUncle": 1
+   },
+   "expect": {
+    "wife": [
+     1,
+     4
+    ],
+    "paternalSister": [
+     1,
+     2
+    ],
+    "fullUncle": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "id": "U03",
+   "source": "حجب: الأخ لأبوين يحجب العم (م١٧، م١٨)",
+   "input": {
+    "fullBrother": 1,
+    "fullUncle": 1
+   },
+   "expect": {
+    "fullBrother": [
+     1,
+     1
+    ],
+    "fullUncle": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "U04",
+   "source": "حجب: الأب يحجب الأعمام وأبناء الأعمام (م١٨)",
+   "input": {
+    "father": 1,
+    "fullUncle": 1,
+    "sonOfFullUncle": 1
+   },
+   "expect": {
+    "father": [
+     1,
+     1
+    ],
+    "fullUncle": [
+     0,
+     1
+    ],
+    "sonOfFullUncle": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "U05",
+   "source": "ابن الأخ لأبوين يحجب العم وابن العم (م١٧، م١٨)",
+   "input": {
+    "fullNephew": 1,
+    "fullUncle": 1,
+    "sonOfFullUncle": 1
+   },
+   "expect": {
+    "fullNephew": [
+     1,
+     1
+    ],
+    "fullUncle": [
+     0,
+     1
+    ],
+    "sonOfFullUncle": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "U06",
+   "source": "العم لأب يحجب ابن العم لأبوين — العم أقرب درجة (م١٧، م١٨)",
+   "input": {
+    "paternalUncle": 1,
+    "sonOfFullUncle": 1
+   },
+   "expect": {
+    "paternalUncle": [
+     1,
+     1
+    ],
+    "sonOfFullUncle": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "U07",
+   "source": "ابن العم لأبوين يأخذ الباقي بعد فرض البنت (م١٧)",
+   "input": {
+    "daughter": 1,
+    "sonOfFullUncle": 1
+   },
+   "expect": {
+    "daughter": [
+     1,
+     2
+    ],
+    "sonOfFullUncle": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "U08",
+   "source": "عم الأب لأبوين يأخذ الباقي بعد فرض الزوج (م١١، م١٧)",
+   "input": {
+    "husband": 1,
+    "fullUncleFather": 1
+   },
+   "expect": {
+    "husband": [
+     1,
+     2
+    ],
+    "fullUncleFather": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "U09",
+   "source": "مسألة عبد الرحيم ١٦ ديسمبر ٢٠٢٦ (ورقة المذاكرة): زوجة وأربعة إخوة لأم وعم شقيق — على ١٢ سهم: ٣ و٤ و٥ (م١١، م١٢، م١٧)",
+   "input": {
+    "wife": 1,
+    "maternalSibling": 4,
+    "fullUncle": 1
+   },
+   "expect": {
+    "wife": [
+     1,
+     4
+    ],
+    "maternalSibling": [
+     1,
+     3
+    ],
+    "fullUncle": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "U10",
+   "source": "ابن عم الميت لأبوين مع عم الأب لأبوين — ابن العم يقدم (م١٧ جهة العمومة + م١٨ الدرجة والقوة)",
+   "input": {
+    "sonOfFullUncle": 1,
+    "fullUncleFather": 1
+   },
+   "expect": {
+    "sonOfFullUncle": [
+     1,
+     1
+    ],
+    "fullUncleFather": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "U11",
+   "source": "عم الأب لأبوين مع عم الأب لأب — القوة: لأبوين يقدم (م١٨)",
+   "input": {
+    "fullUncleFather": 1,
+    "paternalUncleFather": 1
+   },
+   "expect": {
+    "fullUncleFather": [
+     1,
+     1
+    ],
+    "paternalUncleFather": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "U12",
+   "source": "ابن عم الميت لأب مع عم الأب لأبوين — ابن العم يقدم (م١٧ + م١٨)",
+   "input": {
+    "sonOfPaternalUncle": 1,
+    "fullUncleFather": 1
+   },
+   "expect": {
+    "sonOfPaternalUncle": [
+     1,
+     1
+    ],
+    "fullUncleFather": [
+     0,
+     1
+    ]
+   }
+  }
+ ]
+}

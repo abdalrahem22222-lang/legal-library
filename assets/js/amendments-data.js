@@ -1,10 +1,10 @@
 window.AMENDMENTS = {
  "stats": {
-  "records": 353,
+  "records": 354,
   "pairs": 7,
   "pairsFull": 1,
   "pairsPhrase": 6,
-  "lawsWithRecords": 6,
+  "lawsWithRecords": 7,
   "laws": 32,
   "articles": 6784,
   "skipped": 35
@@ -12,6 +12,7 @@ window.AMENDMENTS = {
  "byLaw": {
   "civil-procedure": 6,
   "consumer-2018": 1,
+  "evidence-1968": 1,
   "income-tax-2005": 1,
   "judicial-fees-1944": 4,
   "penal-code": 320,
@@ -107,6 +108,19 @@ window.AMENDMENTS = {
    "date": "2024-04-05",
    "effect": "",
    "note": "استُبدل نص المادة بالقانون رقم ٢٠ لسنة ٢٠٢٤ المنشور بالجريدة الرسمية العدد ١٤ مكرر في ٥ أبريل ٢٠٢٤، حسب حاشية المصدر.",
+   "pair": false
+  },
+  {
+   "law": "evidence-1968",
+   "lawTitle": "قانون الإثبات في المواد المدنية والتجارية — القانون رقم ٢٥ لسنة ١٩٦٨",
+   "n": "١١٣",
+   "aid": "a١١٣",
+   "label": "",
+   "laws": "٢٣/١٩٩٢، ١٨/١٩٩٩، ٧٦/٢٠٠٧",
+   "gazette": "22 (مكرر)",
+   "date": "2007-06-06",
+   "effect": "",
+   "note": "معدلة بالقانون رقم ٢٣ لسنة ١٩٩٢ ثم بالقانون رقم ١٨ لسنة ١٩٩٩ ثم عدل النصاب بالقانون رقم ٧٦ لسنة ٢٠٠٧- الجريدة الرسمية - العدد ٢٢ (مكرر) في ٦ / ٦ / ٢٠٠٧.",
    "pair": false
   },
   {

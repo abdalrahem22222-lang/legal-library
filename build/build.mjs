@@ -1071,7 +1071,20 @@ laws.forEach((c) => {
   /* «ساري» في العدّ معناه: ساري ونصه محدَّث. القانون اللي نصه سابق لتعديل لم يُقرأ بعد
      بيتعرض بحالته الحقيقية، بس ما بيدخلش في أعداد المكتبة السارية. */
   const isActive = (l) => /^\s*ساري/.test((l.meta && l.meta.status) || '') && !(l.meta && l.meta.textStale);
+  /* الشروح اللي الزائر بيشوفها فعلًا = نفس عدّ app.js على صفحة القوانين:
+     كل مفتاح explain نصه مش فاضي، في كل القوانين المعروضة (سارية أو ملغاة). */
+  const explanationsShown = (() => {
+    let n = 0;
+    Object.keys(lawData || {}).forEach((id) => {
+      const ex = (lawData[id] && lawData[id].explain) || {};
+      Object.keys(ex).forEach((k) => { if (String(ex[k] || '').trim()) n++; });
+    });
+    return n;
+  })();
+  if (!explanationsShown) { console.error('EXPLANATIONS GUARD FAILED: عدد الشروح المعروضة طلع صفر'); process.exit(1); }
+  const articlesShown = laws.reduce((t, l) => t + (l.articles || []).length, 0);
   const stats = {
+    explanations: explanationsShown,
     laws: laws.length,
     lawsActive: laws.filter(isActive).length,
     lawsHistorical: laws.filter((l) => /ملغى/.test((l.meta && l.meta.status) || '')).length,
@@ -1097,11 +1110,19 @@ laws.forEach((c) => {
   const pageFix = (html) => html
     .replace(/(<span class="chip[^"]*">)([٠-٩]+)( صيغة<\/span>)/g, (m, a, _n, c) => a + arDigits(stats.forms) + c)
     .replace(/([٠-٩]+)( قانوناً · )([٠-٩]+)( مادة)/g, () => arDigits(stats.laws) + ' قانوناً · ' + arDigits(stats.articles) + ' مادة')
-    /* وصف الصفحات: القانون الساري والمواد السارية والشروح — من الأعداد لا من الإيد */
-    .replace(/نصوص [٠-٩]+ قانوناً سارياً، و[٠-٩]+ مادة/g,
-      () => 'نصوص ' + arDigits(stats.lawsActive) + ' قانوناً سارياً، و' + arDigits(stats.articlesActive) + ' مادة')
-    .replace(/نصوص [٠-٩]+ قانوناً وشروحها/g, () => 'نصوص ' + arDigits(stats.lawsActive) + ' قانوناً وشروحها')
-    .replace(/([٠-٩]+)( قانوناً · نصوص وشروح)/g, () => arDigits(stats.lawsActive) + ' قانوناً · نصوص وشروح');
+    /* أعداد المكتبة: قانون/مادة/شرح — رقم واحد لكل معنى، من البيانات، على كل الصفحات */
+    .replace(/نصوص [٠-٩]+ قانوناً سارياً، و[٠-٩]+ مادة، و[٠-٩]+ شرحاً/g,
+      () => 'نصوص ' + arDigits(stats.laws) + ' قانوناً، و' + arDigits(articlesShown) + ' مادة، و' + arDigits(explanationsShown) + ' شرحاً')
+    .replace(/نصوص [٠-٩]+ قانوناً وشروحها/g, () => 'نصوص ' + arDigits(stats.laws) + ' قانوناً وشروحها')
+    .replace(/نصوص [٠-٩]+ قانونًا وشروحها/g, () => 'نصوص ' + arDigits(stats.laws) + ' قانوناً وشروحها')
+    .replace(/نصوص [٠-٩]+ قانوناً،/g, () => 'نصوص ' + arDigits(stats.laws) + ' قانوناً،')
+    .replace(/([٠-٩]+)( قانوناً · نصوص وشروح)/g, () => arDigits(stats.laws) + ' قانوناً · نصوص وشروح')
+    .replace(/([٠-٩]+)( قانوناً بنصوصها)/g, () => arDigits(stats.laws) + ' قانوناً بنصوصها')
+    .replace(/<b id="stat-articles">[٠-٩]+<\/b>/g, () => '<b id="stat-articles">' + arDigits(articlesShown) + '</b>')
+    .replace(/<b id="stat-explain">[٠-٩]+<\/b>/g, () => '<b id="stat-explain">' + arDigits(explanationsShown) + '</b>')
+    .replace(/<b>[٠-٩]+<\/b> قانون · /g, () => '<b>' + arDigits(stats.laws) + '</b> قانون · ')
+    .replace(/[٠-٩]+ شرحاً مرتباً على أرقام المواد في [٠-٩]+ قانوناً/g,
+      () => arDigits(explanationsShown) + ' شرحاً مرتباً على أرقام المواد في ' + arDigits(stats.laws) + ' قانوناً');
   let fixedPages = 0;
   fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).forEach((f) => {
     const p = path.join(ROOT, f);

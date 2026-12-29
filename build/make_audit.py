@@ -218,8 +218,9 @@ for doc in ORDER:
     T['repealed'] += repealed
     T['repealed_saved'] = T.get('repealed_saved', 0) + rep_saved
     T['repealed_range'] = T.get('repealed_range', 0) + (repealed - rep_saved)
+    T['explained'] += explained
     if re.match(r'^\s*ساري', (d['meta'].get('status') or '')) and not d['meta'].get('textStale'):
-        T['explained'] += explained; T['flags'] = T.get('flags', 0) + flags
+        T['flags'] = T.get('flags', 0) + flags
     T['formlinks'] += fa; T['proclinks'] += pa; T['terms'] += ta; T['amends'] += am
 
 rows.sort(key=lambda r: -r['active'])
@@ -227,7 +228,8 @@ missing = sum(r['missing'] for r in rows)
 small = sum(1 for r in rows if r['cls'] == 'warn' and r['ref'] and abs(r['total'] - r['ref']) <= 7)
 empty = sum((r['active'] - r['explained']) + (r['active'] - r['forms']) + (r['active'] - r['procs'])
             + (r['active'] - r['terms']) + (r['active'] - r['amends']) for r in rows)
-pct = round(T['explained'] * 100 / T['active'])
+articles_shown = sum(len(d['articles']) for d in D.values())
+pct = round(T['explained'] * 100 / articles_shown) if articles_shown else 0
 json.dump(dict(rows=rows, totals=T, missing=missing, small=small, empty=empty, pct=pct),
           open('build/audit_data.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 def _ar(x): return str(x).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
@@ -281,7 +283,7 @@ cards = ['<div class="cards">',
    % (ar(T.get('historical', 0)), ar(T.get('hist_laws', 0))),
  '<div class="card"><b>%s</b>مادة ملغاة = %s صف محفوظ بنصه + %s مادة جوه %s نطاقات ملغاة</div>'
    % (ar(T['repealed']), ar(T['repealed_saved']), ar(T['repealed_range']), ar(len(range_rows))),
- '<div class="card"><b>%s</b>مادة عليها شرح <span class="unk">(%s)</span></div>' % (ar(T['explained']), ar(pct)),
+ '<div class="card"><b>%s</b>شرحاً على مواد المكتبة <span class="unk">(%s%%)</span></div>' % (ar(T['explained']), ar(pct)),
  '<div class="card"><b>%s</b>مادة بدون شرح</div>' % ar(noexp),
  '<div class="card"><b>%s</b>مادة مرتبطة بصيغة</div>' % ar(T['formlinks']),
  '<div class="card"><b>%s</b>مادة مرتبطة بإجراء</div>' % ar(T['proclinks']),

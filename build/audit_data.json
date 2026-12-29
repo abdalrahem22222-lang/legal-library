@@ -676,7 +676,7 @@
  "totals": {
   "active": 5813,
   "repealed": 557,
-  "explained": 5154,
+  "explained": 6125,
   "formlinks": 161,
   "proclinks": 20,
   "terms": 178,
@@ -690,5 +690,5 @@
  "missing": 32,
  "small": 12,
  "empty": 27412,
- "pct": 89
+ "pct": 90
 }

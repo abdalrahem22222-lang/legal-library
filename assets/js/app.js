@@ -2293,7 +2293,7 @@
           '<span class="chip chip--ok">' + cntAr(arts.length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</span></div>' +
           '<h2 class="about-h2" style="margin-bottom:6px">' + escapeHtml(mm.title || mapLaw) + '</h2>' +
           '<p class="doc-sub">' + (chs.length ? cntAr(chs.length, 'باب أو فصل واحد', 'بابان أو فصلان', 'أبواب وفصول', 'باباً وفصلاً') : 'الخريطة مسطحة على المواد لأن النسخة المنشورة مش مقسمة أبواباً وفصولاً') + '.</p>' +
-          '<div class="mindmap">' + groups.map(function (g) {
+          '<div class="mindmap">' + groups.filter(function (g) { return g.head || g.items.length; }).map(function (g) {
             if (g.head) return '<div class="mm-bab">' + escapeHtml(g.title) + '</div>';
             if (!g.items.length) return '';
             return '<details class="mm-group"' + (chs.length <= 3 ? ' open' : '') + '><summary><b>' + escapeHtml(g.title) + '</b> <span class="mm-count">' + toArabicDigits(g.items.length) + '</span></summary>' +

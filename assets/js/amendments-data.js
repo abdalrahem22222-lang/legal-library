@@ -1,20 +1,20 @@
 window.AMENDMENTS = {
  "stats": {
-  "records": 333,
+  "records": 332,
   "pairs": 7,
   "pairsFull": 1,
   "pairsPhrase": 6,
   "lawsWithRecords": 5,
   "laws": 32,
   "articles": 6784,
-  "skipped": 16
+  "skipped": 21
  },
  "byLaw": {
   "civil-procedure": 6,
   "consumer-2018": 1,
   "income-tax-2005": 1,
   "judicial-fees-1944": 4,
-  "penal-code": 321
+  "penal-code": 320
  },
  "records": [
   {
@@ -1468,9 +1468,9 @@ window.AMENDMENTS = {
    "label": "",
    "laws": "٥/٢٠١٨",
    "gazette": "",
-   "date": "",
+   "date": "2018-01-24",
    "effect": "",
-   "note": "الفقرة الثانية مضافة بالقانون رقم ٥ لسنة ٢٠١٨",
+   "note": "الفقرة الثانية مضافة بالقانون رقم ٥ لسنة ٢٠١٨ **\n\n\nمُعدلة بالقانون رقم ٥ لسنة ٢٠١٨ المنشور بالجريدة الرسمية بتاريخ ٢٤ / ٠١ / ٢٠١٨",
    "pair": false
   },
   {
@@ -3655,19 +3655,6 @@ window.AMENDMENTS = {
    "date": "2023-12-04",
    "effect": "",
    "note": "مضافة بالقانون رقم ١٨٩ لسنة ٢٠٢٠ المنشور بتاريخ ٥ سبتمبر سنة ٢٠٢٠ ثم استبدلت بالقانون رقم ١٨٥ لسنة ٢٠٢٣ المنشور بالجريدة الرسمية العدد ٤٨ مكرر (ب) في ٤ ديسمبر ٢٠٢٣.",
-   "pair": false
-  },
-  {
-   "law": "penal-code",
-   "lawTitle": "قانون العقوبات — القانون رقم ٥٨ لسنة ١٩٣٧",
-   "n": "٣١٠",
-   "aid": "a٣١٠-r398",
-   "label": "",
-   "laws": "٢٩/١٩٨٢",
-   "gazette": "",
-   "date": "1982-04-22",
-   "effect": "",
-   "note": "معدلة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢",
    "pair": false
   },
   {

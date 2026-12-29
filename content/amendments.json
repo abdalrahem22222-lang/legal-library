@@ -2310,13 +2310,13 @@
     }
    ],
    "gazetteIssue": "",
-   "gazetteDate": "",
+   "gazetteDate": "2018-01-24",
    "effectFrom": "",
    "previousText": "",
    "previousFrom": "",
    "previousTo": "",
    "basis": "حاشية المصدر في نص القانون المنقول",
-   "note": "الفقرة الثانية مضافة بالقانون رقم ٥ لسنة ٢٠١٨"
+   "note": "الفقرة الثانية مضافة بالقانون رقم ٥ لسنة ٢٠١٨ **\n\n\nمُعدلة بالقانون رقم ٥ لسنة ٢٠١٨ المنشور بالجريدة الرسمية بتاريخ ٢٤ / ٠١ / ٢٠١٨"
   },
   {
    "law": "penal-code",
@@ -5693,26 +5693,6 @@
   },
   {
    "law": "penal-code",
-   "n": 310,
-   "aid": "a٣١٠-r398",
-   "label": "",
-   "amendingLaws": [
-    {
-     "number": "29",
-     "year": "1982"
-    }
-   ],
-   "gazetteIssue": "",
-   "gazetteDate": "1982-04-22",
-   "effectFrom": "",
-   "previousText": "",
-   "previousFrom": "",
-   "previousTo": "",
-   "basis": "حاشية المصدر في نص القانون المنقول",
-   "note": "معدلة بالقانون رقم ٢٩ لسنة ١٩٨٢ المنشور بالجريدة الرسمية بتاريخ ٢٢ / ٠٤ / ١٩٨٢"
-  },
-  {
-   "law": "penal-code",
    "n": 312,
    "aid": "a٣١٢-r400",
    "label": "",
@@ -6824,6 +6804,11 @@
    "why": "footnote wording does not attach the amendment to this article"
   },
   {
+   "law": "penal-code",
+   "n": 310,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
    "law": "real-estate-registration-1946",
    "n": 61,
    "why": "note names other articles"
@@ -6832,6 +6817,26 @@
    "law": "rent-1977",
    "n": 88,
    "why": "note names other articles"
+  },
+  {
+   "law": "restructuring-2018",
+   "n": 58,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "restructuring-2018",
+   "n": 59,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "restructuring-2018",
+   "n": 62,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "restructuring-2018",
+   "n": 179,
+   "why": "footnote wording does not attach the amendment to this article"
   }
  ],
  "laws": {

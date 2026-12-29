@@ -1237,7 +1237,11 @@ if (fs.existsSync(path.join(ROOT, 'content', 'forms.json'))) {
       .replace(/ *\n */g, '\n')
       .trim();
     const bad = [];
+    /* لو المادة اتعدلت أكتر من مرة، الحارس بيقارن آخر سجل بس — السجلات الأقدم تاريخ محفوظ */
+    const lastRec = {};
+    (tf.records || []).forEach((r) => { lastRec[r.law + '|' + (r.aid || ('n' + r.n))] = r; });
     (tf.records || []).forEach((r) => {
+      if (lastRec[r.law + '|' + (r.aid || ('n' + r.n))] !== r) return;
       const law = laws.find((l) => l.id === r.law);
       const art = law && ((r.aid && (law.articles || []).find((a) => a.aid === r.aid)) || (law.articles || []).find((a) => a.n === r.n));
       if (!art) { bad.push(r.law + ' م ' + r.n + ': المادة مش موجودة'); return; }

@@ -1,5 +1,5 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-0f2e345aad';
+const CACHE = 'legal-library-03332c2427';
 const ASSETS = [
   "./manifest.webmanifest",
   "./404.html",

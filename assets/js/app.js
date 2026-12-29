@@ -2205,7 +2205,8 @@
       { id: 'summaries', name: 'ملخصات القوانين' },
       { id: 'breakdown', name: 'تفكيك المواد' },
       { id: 'bank', name: 'بنك الأسئلة' },
-      { id: 'applied', name: 'قضايا تطبيقية' }
+      { id: 'applied', name: 'قضايا تطبيقية' },
+      { id: 'map', name: 'خرائط ذهنية' }
     ];
     tabs.innerHTML = defs.map(function (d) {
       return '<a class="filter' + (tab === d.id ? ' is-on' : '') + '" href="students.html?tab=' + d.id + '">' + d.name + '</a>';
@@ -2243,6 +2244,56 @@
           '</div>' +
         '</article>';
       }).join('');
+    } else if (tab === 'map') {
+      var MD = window.LAW_DATA || {};
+      var mIds = Object.keys(MD);
+      var mapLaw = params.get('law') || '';
+      var shortText = function (t, w) {
+        var parts = String(t || '').replace(/\s+/g, ' ').trim().split(' ');
+        return parts.slice(0, w || 9).join(' ') + (parts.length > (w || 9) ? '…' : '');
+      };
+      if (!mapLaw || !MD[mapLaw]) {
+        var withCh = mIds.filter(function (id) { return (MD[id].chapters || []).length > 0; });
+        html = '<p class="doc-sub" style="margin-bottom:12px">خريطة لكل قانون: الأبواب والفصول، وتحتها كل مادة برقمها وأول كلماتها، تقدر تفتحها وتقفلها. ' +
+          cntAr(withCh.length, 'قانون واحد', 'قانونان', 'قوانين', 'قانوناً') + ' عندنا له أبواب وفصول مسماة، والباقي خريطة مسطحة على المواد.</p>' +
+          '<div class="stu-grid">' + mIds.map(function (id) {
+            var m = MD[id].meta || {}, ch = (MD[id].chapters || []).length;
+            return '<a class="stu-card" href="students.html?tab=map&law=' + encodeURIComponent(id) + '">' +
+              '<div class="stu-card__top"><span class="branch-tag">' + escapeHtml(m.status || '') + '</span>' +
+              '<span class="chip chip--ghost">' + (ch ? cntAr(ch, 'باب/فصل', 'بابان/فصلان', 'أبواب وفصول', 'باباً وفصلاً') : 'مسطحة') + '</span></div>' +
+              '<h3>' + escapeHtml(m.title || id) + '</h3>' +
+              '<p>' + cntAr((MD[id].articles || []).length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</p></a>';
+          }).join('') + '</div>';
+      } else {
+        var ML = MD[mapLaw], mm = ML.meta || {};
+        var chs = (ML.chapters || []).slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+        var arts = (ML.articles || []).filter(function (a) { return a[3] !== 'repealed'; });
+        var groups = [];
+        if (chs.length) {
+          var first = chs[0].at || 1;
+          var pre = arts.filter(function (a) { return a[0] < first; });
+          if (pre.length) groups.push({ title: 'قبل الأبواب', items: pre });
+          chs.forEach(function (c, i) {
+            var from = c.at || 1, to = (i + 1 < chs.length ? chs[i + 1].at : Infinity);
+            groups.push({ title: c.title, items: arts.filter(function (a) { return a[0] >= from && a[0] < to; }) });
+          });
+        } else {
+          groups.push({ title: 'كل المواد', items: arts });
+        }
+        var node = function (a) {
+          var aid = a[5] || ('a' + a[0]);
+          return '<li><a class="mm-art" href="document.html?id=' + encodeURIComponent(mapLaw) + '#' + encodeURIComponent(aid) + '">' +
+            '<b>م ' + toArabicDigits(a[0]) + '</b> <span>' + escapeHtml(shortText(a[1])) + '</span></a></li>';
+        };
+        html = '<div class="sum-tools" style="margin-bottom:12px"><a class="filter" href="students.html?tab=map">← كل الخرائط</a>' +
+          '<span class="chip chip--ok">' + cntAr(arts.length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</span></div>' +
+          '<h2 class="about-h2" style="margin-bottom:6px">' + escapeHtml(mm.title || mapLaw) + '</h2>' +
+          '<p class="doc-sub">' + (chs.length ? cntAr(chs.length, 'باب أو فصل واحد', 'بابان أو فصلان', 'أبواب وفصول', 'باباً وفصلاً') : 'الخريطة مسطحة على المواد لأن النسخة المنشورة مش مقسمة أبواباً وفصولاً') + '.</p>' +
+          '<div class="mindmap">' + groups.filter(function (g) { return g.items.length; }).map(function (g) {
+            return '<details class="mm-group"' + (chs.length <= 3 ? ' open' : '') + '><summary><b>' + escapeHtml(g.title) + '</b> <span class="mm-count">' + toArabicDigits(g.items.length) + '</span></summary>' +
+              '<ul class="mm-list">' + g.items.map(node).join('') + '</ul></details>';
+          }).join('') + '</div>';
+      }
     } else if (tab === 'bank') {
       var QB = window.QBANK || null;
       if (!QB || !QB.index) {

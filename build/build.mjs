@@ -1096,7 +1096,12 @@ laws.forEach((c) => {
   const arDigits = (v) => String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
   const pageFix = (html) => html
     .replace(/(<span class="chip[^"]*">)([٠-٩]+)( صيغة<\/span>)/g, (m, a, _n, c) => a + arDigits(stats.forms) + c)
-    .replace(/([٠-٩]+)( قانوناً · )([٠-٩]+)( مادة)/g, () => arDigits(stats.laws) + ' قانوناً · ' + arDigits(stats.articles) + ' مادة');
+    .replace(/([٠-٩]+)( قانوناً · )([٠-٩]+)( مادة)/g, () => arDigits(stats.laws) + ' قانوناً · ' + arDigits(stats.articles) + ' مادة')
+    /* وصف الصفحات: القانون الساري والمواد السارية والشروح — من الأعداد لا من الإيد */
+    .replace(/نصوص [٠-٩]+ قانوناً سارياً، و[٠-٩]+ مادة/g,
+      () => 'نصوص ' + arDigits(stats.lawsActive) + ' قانوناً سارياً، و' + arDigits(stats.articlesActive) + ' مادة')
+    .replace(/نصوص [٠-٩]+ قانوناً وشروحها/g, () => 'نصوص ' + arDigits(stats.lawsActive) + ' قانوناً وشروحها')
+    .replace(/([٠-٩]+)( قانوناً · نصوص وشروح)/g, () => arDigits(stats.lawsActive) + ' قانوناً · نصوص وشروح');
   let fixedPages = 0;
   fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).forEach((f) => {
     const p = path.join(ROOT, f);

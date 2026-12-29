@@ -2206,6 +2206,7 @@
       { id: 'breakdown', name: 'تفكيك المواد' },
       { id: 'bank', name: 'بنك الأسئلة' },
       { id: 'applied', name: 'قضايا تطبيقية' },
+      { id: 'draft', name: 'تدريب المذكرات' },
       { id: 'map', name: 'خرائط ذهنية' }
     ];
     tabs.innerHTML = defs.map(function (d) {
@@ -2402,6 +2403,36 @@
           '</section>';
         }
         html = curated + chips + lawSel + '<p class="doc-sub" style="margin-bottom:10px">' + cntAr(shown, 'سؤال واحد معروض', 'سؤالان معروضان', 'أسئلة معروضة', 'سؤالاً معروضاً') + ' من ' + toArabicDigits(total) + '.</p>' + sections;
+      }
+    } else if (tab === 'draft') {
+      var DR = window.DRAFTING || null;
+      var drs = (DR && DR.items) || [];
+      if (!drs.length) {
+        html = '<p class="doc-sub">لم تُحمَّل تمارين الصياغة.</p>';
+      } else {
+        html = '<div class="notice" style="margin-bottom:14px"><div>' + escapeHtml((DR && DR.note) || '') + '</div></div>' +
+          '<p class="doc-sub" style="margin-bottom:12px">' + cntAr(drs.length, 'تمرين واحد', 'تمرينان', 'تمارين', 'تمريناً') +
+          ' — كل تمرين فيه الوقائع والمطلوب وهيكل خطوات، وكل خطوة مربوطة بمادة منشورة متحققة عندنا.</p>' +
+          drs.map(function (d) {
+            return '<article class="card stu-block" id="' + escapeHtml(d.id) + '" style="margin-bottom:14px">' +
+              '<div class="stu-block__top"><span class="chip chip--ghost">تمرين صياغة</span>' +
+                '<span class="chip chip--demo">' + escapeHtml(d.level) + '</span></div>' +
+              '<h3 style="margin:8px 0 10px;font-size:17px">' + escapeHtml(d.title) + '</h3>' +
+              '<div class="bd-example"><h4>الوقائع</h4>' +
+                (d.facts || []).map(function (f) { return '<p style="margin:0 0 6px">' + escapeHtml(f) + '</p>'; }).join('') + '</div>' +
+              '<div class="bd-example" style="margin-top:10px"><h4>المطلوب</h4>' +
+                '<p style="margin:0">' + escapeHtml(d.ask) + '</p></div>' +
+              '<h4 style="margin:12px 0 6px;font-size:14px">هيكل الخطوات</h4>' +
+              '<ol class="steps steps--tight">' + (d.outline || []).map(function (o) {
+                return '<li><span><b>' + escapeHtml(o.h) + ':</b> ' + escapeHtml(o.t) + '</span></li>';
+              }).join('') + '</ol>' +
+              ((d.arts || []).length ? '<div class="xrefs"><span class="xrefs__label">المواد التي تُطبق</span>' +
+                d.arts.map(function (r) {
+                  return '<a class="xref" href="document.html?id=' + encodeURIComponent(r.doc) + artHref(r.doc, r.aid) + '">' + escapeHtml(r.label) + '</a>';
+                }).join('') + '</div>' : '') +
+              (d.note ? '<p class="cat-note" style="margin:10px 0 0;font-size:12px">' + escapeHtml(d.note) + '</p>' : '') +
+            '</article>';
+          }).join('');
       }
     } else {
       var SC = window.STUDY_CASES || null;

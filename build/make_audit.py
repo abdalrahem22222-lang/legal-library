@@ -226,7 +226,7 @@ for doc in ORDER:
 rows.sort(key=lambda r: -r['active'])
 missing = sum(r['missing'] for r in rows)
 small = sum(1 for r in rows if r['cls'] == 'warn' and r['ref'] and abs(r['total'] - r['ref']) <= 7)
-empty = sum((r['active'] - r['explained']) + (r['active'] - r['forms']) + (r['active'] - r['procs'])
+empty = sum(max(0, r['active'] - r['explained']) + (r['active'] - r['forms']) + (r['active'] - r['procs'])
             + (r['active'] - r['terms']) + (r['active'] - r['amends']) for r in rows)
 articles_shown = sum(len(d['articles']) for d in D.values())
 pct = round(T['explained'] * 100 / articles_shown) if articles_shown else 0
@@ -265,8 +265,8 @@ def add_datal(table_html):
 deficit_big = sum(-(r['total'] - r['ref']) for r in rows if r['ref'] and r['total'] - r['ref'] < -7)
 deficit_small = sum(-(r['total'] - r['ref']) for r in rows if r['ref'] and -7 <= r['total'] - r['ref'] < 0)
 surplus = sum((r['total'] - r['ref']) for r in rows if r['ref'] and r['total'] - r['ref'] > 0)
-noexp = T['active'] - T['explained']
-empty = sum((r['active'] - r['explained']) + (r['active'] - r['forms']) + (r['active'] - r['procs'])
+noexp = articles_shown - T['explained']
+empty = sum(max(0, r['active'] - r['explained']) + (r['active'] - r['forms']) + (r['active'] - r['procs'])
             + (r['active'] - r['terms']) + (r['active'] - r['amends']) for r in rows)
 hero_n = deficit_big + empty
 
@@ -354,8 +354,10 @@ for r in rows:
     if r.get('flags'):
         pcell = '%d <span class="unk">(%s من %s — %s موقوفة بسبب)</span>' % (
             r['explained'], ar(r['explained']), ar(r['active']), ar(r['flags']))
-    else:
+    elif r['active']:
         pcell = '%d <span class="unk">(%d%%)</span>' % (r['explained'], p)
+    else:
+        pcell = '%d <span class="unk">(نص تاريخي)</span>' % r['explained']
     repcell2 = (('%d <span class="unk">(%d + %d)</span>' % (r['repealed'], r['rep_saved'], r['rep_range']))
                 if r['rep_range'] else str(r['repealed']))
     t2.append('<tr><td class="n">%s</td><td>%d</td><td>%s</td><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'

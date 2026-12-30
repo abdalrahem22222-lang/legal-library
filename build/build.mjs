@@ -569,7 +569,7 @@ const files = [];
     if (e.isDirectory()) {
       if (['build', 'offline', 'content'].includes(e.name)) continue;
       walk(path.join(dir, e.name));
-    } else if (/\.(html|css|js|woff|png|webmanifest)$/.test(e.name) && e.name !== 'sw.js' && e.name[0] !== '_' && !PRIVATE_FILES.includes(e.name) && e.name !== 'principles-data.js') {
+    } else if (/\.(html|css|js|woff2?|png|webmanifest)$/.test(e.name) && e.name !== 'sw.js' && e.name[0] !== '_' && !PRIVATE_FILES.includes(e.name) && e.name !== 'principles-data.js') {
       files.push(rel);
     }
   }

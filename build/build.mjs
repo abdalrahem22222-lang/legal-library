@@ -1113,6 +1113,9 @@ laws.forEach((c) => {
     /* أعداد المكتبة: قانون/مادة/شرح — رقم واحد لكل معنى، من البيانات، على كل الصفحات */
     .replace(/نصوص [٠-٩]+ قانوناً سارياً، و[٠-٩]+ مادة، و[٠-٩]+ شرحاً/g,
       () => 'نصوص ' + arDigits(stats.laws) + ' قانوناً، و' + arDigits(articlesShown) + ' مادة، و' + arDigits(explanationsShown) + ' شرحاً')
+    /* نفس الوصف من غير كلمة «سارياً» — كان بيسيب عدد المواد القديم */
+    .replace(/نصوص [٠-٩]+ قانوناً، و[٠-٩]+ مادة، و[٠-٩]+ شرحاً/g,
+      () => 'نصوص ' + arDigits(stats.laws) + ' قانوناً، و' + arDigits(articlesShown) + ' مادة، و' + arDigits(explanationsShown) + ' شرحاً')
     .replace(/نصوص [٠-٩]+ قانوناً وشروحها/g, () => 'نصوص ' + arDigits(stats.laws) + ' قانوناً وشروحها')
     .replace(/نصوص [٠-٩]+ قانونًا وشروحها/g, () => 'نصوص ' + arDigits(stats.laws) + ' قانوناً وشروحها')
     .replace(/نصوص [٠-٩]+ قانوناً،/g, () => 'نصوص ' + arDigits(stats.laws) + ' قانوناً،')

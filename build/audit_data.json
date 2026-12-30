@@ -156,7 +156,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 262,
-   "explained": 101,
+   "explained": 111,
    "flags": 0,
    "forms": 6,
    "procs": 0,
@@ -219,7 +219,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 238,
-   "explained": 124,
+   "explained": 149,
    "flags": 0,
    "forms": 0,
    "procs": 0,
@@ -261,7 +261,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 177,
-   "explained": 75,
+   "explained": 77,
    "flags": 0,
    "forms": 0,
    "procs": 0,
@@ -676,7 +676,7 @@
  "totals": {
   "active": 5813,
   "repealed": 557,
-  "explained": 6410,
+  "explained": 6447,
   "formlinks": 161,
   "proclinks": 20,
   "terms": 178,
@@ -689,6 +689,6 @@
  },
  "missing": 32,
  "small": 12,
- "empty": 27088,
- "pct": 94
+ "empty": 27051,
+ "pct": 95
 }

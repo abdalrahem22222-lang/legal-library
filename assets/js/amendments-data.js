@@ -7,7 +7,7 @@ window.AMENDMENTS = {
   "lawsWithRecords": 7,
   "laws": 32,
   "articles": 6784,
-  "skipped": 36
+  "skipped": 37
  },
  "byLaw": {
   "civil-procedure": 6,

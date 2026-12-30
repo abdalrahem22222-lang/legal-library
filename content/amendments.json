@@ -7172,6 +7172,16 @@
    "why": "footnote wording does not attach the amendment to this article"
   },
   {
+   "law": "cassation-1959",
+   "n": 39,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "cassation-1959",
+   "n": 51,
+   "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
    "law": "civil-procedure",
    "n": 86,
    "why": "note names other articles"
@@ -7351,6 +7361,10 @@
   "arbitration-1994": {
    "title": "قانون التحكيم في المواد المدنية والتجارية — القانون رقم ٢٧ لسنة ١٩٩٤",
    "articles": 58
+  },
+  "cassation-1959": {
+   "title": "قانون حالات وإجراءات الطعن أمام محكمة النقض — رقم ٥٧ لسنة ١٩٥٩",
+   "articles": 53
   },
   "civil-code": {
    "title": "القانون المدني — القانون رقم ١٣١ لسنة ١٩٤٨",

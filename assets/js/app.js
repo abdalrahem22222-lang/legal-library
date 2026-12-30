@@ -2015,6 +2015,8 @@
         '<div class="form-doc" id="doc-' + f.id + '" contenteditable="true" spellcheck="false" dir="rtl">' +
           (f.lines || []).map(function (l) { return '<p>' + escapeHtml(l) + '</p>'; }).join('') +
         '</div>' +
+        (f.noBasis && !(f.refs || []).length ?
+          '<div class="xrefs"><span class="xrefs__label">صيغة عامة</span><p class="cat-note" style="margin:0">' + escapeHtml(f.noBasisNote || 'صيغة عامة مش مسندة لمادة قانونية.') + '</p></div>' : '') +
         ((f.refs || []).length ?
           '<div class="xrefs"><span class="xrefs__label">المواد التي تستند إليها الصيغة</span>' +
           f.refs.map(function (r) {

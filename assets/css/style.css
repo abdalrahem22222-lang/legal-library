@@ -1797,3 +1797,8 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 .art-void { margin: 6px 0; }
 .art-void s { opacity: .55; }
 .art-void__tag { display: inline-block; margin-inline-start: 8px; font-size: 12px; line-height: 1.6; color: #8a4b2a; background: #f7e8d9; border-radius: 6px; padding: 1px 7px; }
+
+/* تعليم المواد الملغاة بشكل ظاهر في الفهرس وفي صفحة المادة */
+.idx-num--repealed{text-decoration:line-through;text-decoration-thickness:2px;font-weight:700}
+.idx-rep-mark{display:block;font-size:9px;font-style:normal;font-weight:600;text-decoration:none;line-height:1.1;margin-top:1px}
+.article__repealed{display:inline-block;background:#fbeeea;color:#8a2d1f;border:1px solid #f0d6cf;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;margin-inline-start:6px}

@@ -1192,6 +1192,7 @@
         '<div class="article__head">' +
           (a.n != null ? '<span class="article__num">' + toArabicDigits(a.n) + '</span>' : '') +
           '<span class="article__label">' + escapeHtml(a.label_dup || a.label || articleLabel(a.n)) + '</span>' +
+          (a.repealed ? '<span class="article__repealed">ملغاة — مش سارية</span>' : '') +
           amdChip +
           (a.verified
             ? '<a class="article__verified article__verified--' + (a.level || 'both') + '" href="#sources" title="' +
@@ -1234,8 +1235,9 @@
       var id = a.aid || ('a' + (a.n != null ? a.n : 'x' + i));
       var label = a.label || (articleLabel(a.n) + (a.rep ? ' مكرر' : ''));
       if (full) {
-        return '<a class="idx-num idx-num--' + (a.level || 'both') + '" href="#' + id + '" data-idx="' + id + '">' +
-          toArabicDigits(a.n) + '</a>';
+        return '<a class="idx-num idx-num--' + (a.repealed ? 'repealed' : (a.level || 'both')) + '" href="#' + id + '" data-idx="' + id + '"' +
+          (a.repealed ? ' title="مادة ملغاة" aria-label="مادة ملغاة"' : '') + '>' +
+          toArabicDigits(a.n) + (a.repealed ? '<i class="idx-rep-mark">ملغاة</i>' : '') + '</a>';
       }
       return '<li><a href="#' + id + '" data-idx="' + id + '">' +
         (a.n != null ? '<span class="idx-n">' + toArabicDigits(a.n) + '</span>' : '') +

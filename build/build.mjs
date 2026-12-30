@@ -1120,6 +1120,8 @@ laws.forEach((c) => {
     .replace(/([٠-٩]+)( قانوناً بنصوصها)/g, () => arDigits(stats.laws) + ' قانوناً بنصوصها')
     .replace(/<b id="stat-articles">[٠-٩]+<\/b>/g, () => '<b id="stat-articles">' + arDigits(articlesShown) + '</b>')
     .replace(/<b id="stat-explain">[٠-٩]+<\/b>/g, () => '<b id="stat-explain">' + arDigits(explanationsShown) + '</b>')
+    /* وصف الصفحات في الميتا: عدد الشروح = نفس الرقم المعروض */
+    .replace(/و[٠-٩]+ شرحاً، ومصدر كل نص/g, () => 'و' + arDigits(explanationsShown) + ' شرحاً، ومصدر كل نص')
     .replace(/<b>[٠-٩]+<\/b> قانون · /g, () => '<b>' + arDigits(stats.laws) + '</b> قانون · ')
     .replace(/[٠-٩]+ شرحاً مرتباً على أرقام المواد في [٠-٩]+ قانوناً/g,
       () => arDigits(explanationsShown) + ' شرحاً مرتباً على أرقام المواد في ' + arDigits(stats.laws) + ' قانوناً');

@@ -156,7 +156,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 262,
-   "explained": 123,
+   "explained": 258,
    "flags": 0,
    "forms": 6,
    "procs": 0,
@@ -261,7 +261,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 177,
-   "explained": 77,
+   "explained": 97,
    "flags": 0,
    "forms": 0,
    "procs": 0,
@@ -269,7 +269,7 @@
    "amends": 4,
    "ref": 177,
    "url": "https://alhasswalawfirm.com/law-library/law-148-2019",
-   "verdict": "عدد المواد مطابق · النص: نسخة واحدة (المقابلة لم تكتمل) · ملاحظات مطبعية: ١٧٧",
+   "verdict": "عدد المواد مطابق · النص: نسخة واحدة (المقابلة لم تكتمل) · ملاحظات مطبعية: ٢٢،١٧٧",
    "cls": "ok",
    "missing": 0
   },
@@ -676,7 +676,7 @@
  "totals": {
   "active": 5813,
   "repealed": 557,
-  "explained": 6472,
+  "explained": 6627,
   "formlinks": 161,
   "proclinks": 20,
   "terms": 178,
@@ -689,6 +689,6 @@
  },
  "missing": 32,
  "small": 12,
- "empty": 27026,
- "pct": 95
+ "empty": 26871,
+ "pct": 98
 }

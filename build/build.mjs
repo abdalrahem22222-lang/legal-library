@@ -1212,6 +1212,11 @@ if (fs.existsSync(path.join(ROOT, 'content', 'forms.json'))) {
       ['title', 'kind', 'branch'].forEach((k) => { if (!f[k]) bad.push(f.id + ': ناقص ' + k); });
       const refs = f.refs || [];
       if (!refs.length) {
+        /* صيغة عامة مسموح تنشر من غير إسناد، بشرط تكون معلَّمة صريحة إنها مش مسندة لمادة */
+        if (f.noBasis === true) {
+          if (!f.noBasisNote) bad.push(f.id + ': صيغة عامة من غير توضيح noBasisNote');
+          return;
+        }
         if (!f.pending) bad.push(f.id + ': مفيش مواد مسندة ومش معلَّمة «قيد التجميع»');
         if (!f.pendingReason) bad.push(f.id + ': ناقص سبب الانتظار');
         return;
@@ -1227,7 +1232,8 @@ if (fs.existsSync(path.join(ROOT, 'content', 'forms.json'))) {
     });
     if (bad.length) { console.error('FORMS GUARD FAILED:\n  ' + bad.join('\n  ')); process.exit(1); }
     const pend = forms.filter((f) => f.pending).length;
-    console.log('forms guard: ok (' + forms.length + ' صيغة | ' + (forms.length - pend) + ' مسندة | ' + pend + ' قيد التجميع)');
+    const gen = forms.filter((f) => f.noBasis === true && !f.pending).length;
+    console.log('forms guard: ok (' + forms.length + ' صيغة | ' + (forms.length - pend - gen) + ' مسندة | ' + gen + ' عامة من غير إسناد | ' + pend + ' قيد التجميع)');
   }
   /* حارس تغييرات النصوص: كل مادة معدّلة = الأصل ناقص علامات الحواشي، ومن غير أي تغيير في عدد الأسطر */
   if (fs.existsSync(path.join(ROOT, 'content', 'text-fixes.json'))) {

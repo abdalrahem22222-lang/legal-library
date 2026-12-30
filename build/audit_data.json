@@ -219,7 +219,7 @@
    "rep_range": 0,
    "issuance": 0,
    "total": 238,
-   "explained": 149,
+   "explained": 162,
    "flags": 0,
    "forms": 0,
    "procs": 0,
@@ -676,7 +676,7 @@
  "totals": {
   "active": 5813,
   "repealed": 557,
-  "explained": 6447,
+  "explained": 6460,
   "formlinks": 161,
   "proclinks": 20,
   "terms": 178,
@@ -689,6 +689,6 @@
  },
  "missing": 32,
  "small": 12,
- "empty": 27051,
+ "empty": 27038,
  "pct": 95
 }

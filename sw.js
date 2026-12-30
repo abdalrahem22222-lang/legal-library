@@ -1,11 +1,12 @@
 /* كاش أوفلاين للمكتبة */
-const CACHE = 'legal-library-b02c5b63fe';
+const CACHE = 'legal-library-e02a09aef6';
 const ASSETS = [
   "./manifest.webmanifest",
   "./404.html",
   "./about.html",
   "./amendments.html",
   "./assets/css/style.css",
+  "./assets/fonts/Amiri-Bold.woff2",
   "./assets/fonts/NotoKufiArabic-Bold.woff",
   "./assets/fonts/NotoKufiArabic-SemiBold.woff",
   "./assets/fonts/NotoNaskhArabic-Bold.woff",

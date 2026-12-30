@@ -770,7 +770,7 @@ const offlineLaws = laws.map((c) => {
     levels: m.levels || {},
     repRanges: (m.repealed || []).map((r) => ({ f: r.from, t: r.to, n: r.note || '' })),
     arts: c.articles.map((a) => ({
-      n: a.n, t: a.text, nt: a.note || '', lv: a.level || 'current', id: a.aid || 'a' + a.n, dup: a.dup ? 1 : 0, lb: a.label || '',
+      n: a.n, t: a.text, nt: a.note || '', lv: a.level || 'current', id: a.aid || 'a' + a.n, dup: a.dup ? 1 : 0, lb: a.label || '', rp: a.repealed ? 1 : 0,
       ex: (c.summaries || {})[String(a.aid || '')] || (c.summaries || {})[String(a.n)] || '', fl: (c.flags || {})[String(a.aid || '')] || (c.flags || {})[String(a.n)] || ''
     })),
     exCount: Object.keys(c.summaries || {}).length,

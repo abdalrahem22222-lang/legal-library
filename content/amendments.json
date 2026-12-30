@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "records": [
   {
    "law": "civil-procedure",
@@ -6961,26 +6961,6 @@
   },
   {
    "law": "restructuring-2018",
-   "n": 57,
-   "aid": "a57",
-   "label": "",
-   "amendingLaws": [
-    {
-     "number": "11",
-     "year": "2021"
-    }
-   ],
-   "gazetteIssue": "",
-   "gazetteDate": "",
-   "effectFrom": "",
-   "previousText": "",
-   "previousFrom": "",
-   "previousTo": "",
-   "basis": "حاشية المصدر في نص القانون المنقول",
-   "note": "معدلة بالقانون رقم 11 لسنة 2021، نص المادة قبل التعديل :\n\nيعين قاضى الصلح بعد الانتهاء من تحقيق الديون ميعاداً لاجتماع الدائنين للمداولة فى مقترحات الصلح ، وترسل الدعوة إلى حضور هذا الاجتماع إلى كل دائن قبل دينه نهائياً أو مؤقتاً ، ويجوز لقاضى الصلح أن يأمر بنشر الدعوة فى صحيفة يومية يعينها."
-  },
-  {
-   "law": "restructuring-2018",
    "n": 60,
    "aid": "a60",
    "label": "",
@@ -7017,7 +6997,7 @@
    "previousFrom": "",
    "previousTo": "",
    "basis": "حاشية المصدر في نص القانون المنقول",
-   "note": "الفقرة الخامسة مضافة بالقانون رقم 11 لسنة 2021 ."
+   "note": "الفقرة الخامسة مضافة بالقانون رقم 11 لسنة 2021 . مضافة بموجب قانون رقم 11 لسنة 2021 ."
   },
   {
    "law": "restructuring-2018",
@@ -7290,6 +7270,11 @@
    "law": "restructuring-2018",
    "n": 54,
    "why": "footnote wording does not attach the amendment to this article"
+  },
+  {
+   "law": "restructuring-2018",
+   "n": 57,
+   "why": "note names other articles"
   },
   {
    "law": "restructuring-2018",

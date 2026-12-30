@@ -1192,7 +1192,6 @@
         '<div class="article__head">' +
           (a.n != null ? '<span class="article__num">' + toArabicDigits(a.n) + '</span>' : '') +
           '<span class="article__label">' + escapeHtml(a.label_dup || a.label || articleLabel(a.n)) + '</span>' +
-           +
           amdChip +
           ((a.level === 'check' && String(a.note || '').trim().indexOf('ملغاة') === 0)
             ? '<span class="article__repealed">ملغاة — مش سارية</span>'

@@ -1192,14 +1192,16 @@
         '<div class="article__head">' +
           (a.n != null ? '<span class="article__num">' + toArabicDigits(a.n) + '</span>' : '') +
           '<span class="article__label">' + escapeHtml(a.label_dup || a.label || articleLabel(a.n)) + '</span>' +
-          (a.repealed ? '<span class="article__repealed">ملغاة — مش سارية</span>' : '') +
+           +
           amdChip +
-          (a.verified
-            ? '<a class="article__verified article__verified--' + (a.level || 'both') + '" href="#sources" title="' +
-                escapeHtml('مستوى التحقق: ' + levelLabel(d, a.level)) +
-              '">' + icon('check') + ' ' +
-              levelLabel(d, a.level) + '</a>'
-            : '<span class="article__demo">نموذج</span>') +
+          ((a.level === 'check' && !(a.text && a.text.length))
+            ? '<span class="article__repealed">ملغاة — مش سارية</span>'
+            : (a.verified
+              ? '<a class="article__verified article__verified--' + (a.level || 'both') + '" href="#sources" title="' +
+                  escapeHtml('مستوى التحقق: ' + levelLabel(d, a.level)) +
+                '">' + icon('check') + ' ' +
+                levelLabel(d, a.level) + '</a>'
+              : '<span class="article__demo">نموذج</span>')) +
           '<a class="article__pr" href="' + principlesUrl(d) + '" target="_blank" rel="noopener" title="ابحث عن مبادئ هذه المادة في موقع محكمة النقض (اشتراك)">مبادئ</a>' +
           '<button class="article__copy" data-copy="' + id + '" aria-label="نسخ رابط المادة" title="نسخ رابط المادة">' + icon('link') + '</button>' +
         '</div>' +
@@ -1235,9 +1237,9 @@
       var id = a.aid || ('a' + (a.n != null ? a.n : 'x' + i));
       var label = a.label || (articleLabel(a.n) + (a.rep ? ' مكرر' : ''));
       if (full) {
-        return '<a class="idx-num idx-num--' + (a.repealed ? 'repealed' : (a.level || 'both')) + '" href="#' + id + '" data-idx="' + id + '"' +
-          (a.repealed ? ' title="مادة ملغاة" aria-label="مادة ملغاة"' : '') + '>' +
-          toArabicDigits(a.n) + (a.repealed ? '<i class="idx-rep-mark">ملغاة</i>' : '') + '</a>';
+        return '<a class="idx-num idx-num--' + ((a.level === 'check' && !(a.text && a.text.length)) ? 'repealed' : (a.level || 'both')) + '" href="#' + id + '" data-idx="' + id + '"' +
+          ((a.level === 'check' && !(a.text && a.text.length)) ? ' title="مادة ملغاة" aria-label="مادة ملغاة"' : '') + '>' +
+          toArabicDigits(a.n) + ((a.level === 'check' && !(a.text && a.text.length)) ? '<i class="idx-rep-mark">ملغاة</i>' : '') + '</a>';
       }
       return '<li><a href="#' + id + '" data-idx="' + id + '">' +
         (a.n != null ? '<span class="idx-n">' + toArabicDigits(a.n) + '</span>' : '') +

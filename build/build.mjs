@@ -1277,7 +1277,13 @@ if (fs.existsSync(path.join(ROOT, 'content', 'forms.json'))) {
       toksOf(r.newText).forEach((x) => { ntok[x[0]] = (ntok[x[0]] || 0) + 1; });
       const need = {};
       runKeep(otoks, r.oldText).forEach((k) => { const v = otoks[k][0]; need[v] = (need[v] || 0) + 1; });
-      if (!r.override) Object.keys(need).forEach((v) => { if ((ntok[v] || 0) < need[v]) bad.push(r.law + ' م ' + r.n + ': سلسلة تعداد ناقصة بعد التنضيف (' + v + ')'); });
+      const fmPath = path.join(ROOT, 'content', 'footnote-markers.json');
+      const fmDoc = fs.existsSync(fmPath) ? JSON.parse(fs.readFileSync(fmPath, 'utf8')) : { items: [] };
+      const fmAllowed = new Set((fmDoc.items || []).map((i) => i.law + '|' + i.aid + '|' + String(i.marker).replace(/[()]/g, '')));
+      if (!r.override) Object.keys(need).forEach((v) => {
+        if (fmAllowed.has(r.law + '|' + (r.aid || ('n' + r.n)) + '|' + v)) return;
+        if ((ntok[v] || 0) < need[v]) bad.push(r.law + ' م ' + r.n + ': سلسلة تعداد ناقصة بعد التنضيف (' + v + ')');
+      });
       if (r.rule && r.kind !== 'boilerplate' && !r.removedHeading) {
         const nlOld = (r.oldText.match(/\n/g) || []).length, nlNew = (r.newText.match(/\n/g) || []).length;
         if (nlOld !== nlNew) bad.push(r.law + ' م ' + r.n + ': عدد الأسطر اتغير (' + nlOld + ' → ' + nlNew + ')');

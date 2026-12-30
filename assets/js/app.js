@@ -1194,7 +1194,7 @@
           '<span class="article__label">' + escapeHtml(a.label_dup || a.label || articleLabel(a.n)) + '</span>' +
            +
           amdChip +
-          ((a.level === 'check' && !(a.text && a.text.length))
+          ((a.level === 'check' && String(a.note || '').trim().indexOf('ملغاة') === 0)
             ? '<span class="article__repealed">ملغاة — مش سارية</span>'
             : (a.verified
               ? '<a class="article__verified article__verified--' + (a.level || 'both') + '" href="#sources" title="' +
@@ -1237,9 +1237,9 @@
       var id = a.aid || ('a' + (a.n != null ? a.n : 'x' + i));
       var label = a.label || (articleLabel(a.n) + (a.rep ? ' مكرر' : ''));
       if (full) {
-        return '<a class="idx-num idx-num--' + ((a.level === 'check' && !(a.text && a.text.length)) ? 'repealed' : (a.level || 'both')) + '" href="#' + id + '" data-idx="' + id + '"' +
-          ((a.level === 'check' && !(a.text && a.text.length)) ? ' title="مادة ملغاة" aria-label="مادة ملغاة"' : '') + '>' +
-          toArabicDigits(a.n) + ((a.level === 'check' && !(a.text && a.text.length)) ? '<i class="idx-rep-mark">ملغاة</i>' : '') + '</a>';
+        return '<a class="idx-num idx-num--' + ((a.level === 'check' && String(a.note || '').trim().indexOf('ملغاة') === 0) ? 'repealed' : (a.level || 'both')) + '" href="#' + id + '" data-idx="' + id + '"' +
+          ((a.level === 'check' && String(a.note || '').trim().indexOf('ملغاة') === 0) ? ' title="مادة ملغاة" aria-label="مادة ملغاة"' : '') + '>' +
+          toArabicDigits(a.n) + ((a.level === 'check' && String(a.note || '').trim().indexOf('ملغاة') === 0) ? '<i class="idx-rep-mark">ملغاة</i>' : '') + '</a>';
       }
       return '<li><a href="#' + id + '" data-idx="' + id + '">' +
         (a.n != null ? '<span class="idx-n">' + toArabicDigits(a.n) + '</span>' : '') +

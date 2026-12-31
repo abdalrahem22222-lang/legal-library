@@ -2579,7 +2579,8 @@
           cov: row[4],
           aid: row[5] || ('a' + row[0]),
           rep: row[6] || 0,
-          label: row[7] || ''
+          label: row[7] || '',
+          coll: row[8] === 's' ? 'same' : (row[8] === 'i' ? 'ind' : '')
         };
       });
       d.explainMap = pack.explain || {};

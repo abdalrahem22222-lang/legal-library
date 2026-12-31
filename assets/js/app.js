@@ -2622,7 +2622,7 @@
         var _m = /رقم\s+([٠-٩0-9]+)\s+لسنة\s+([٠-٩0-9]+)/.exec(_src);
         var _f = [];
         if (_m) { _f.push({ k: 'الرقم', v: _m[1] }); _f.push({ k: 'السنة', v: _m[2] }); }
-        var _st = ((d.meta && d.meta.status) || '').split(' — ')[0].trim();
+        var _st = ((d.meta && d.meta.status) || '').split(/\s*[—–]\s*|\s+-\s+/)[0].trim();
         if (_st) _f.push({ k: 'الحالة', v: _st });
         _f.push({ k: 'عدد المواد', v: '' });
         d.fields = _f;

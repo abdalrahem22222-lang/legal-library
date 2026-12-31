@@ -869,7 +869,7 @@
       if (statsEl && (S.collInd != null || S.collSame != null)) {
         var cp = document.createElement('p');
         cp.className = 'statsline';
-        cp.innerHTML = 'مقابَل على نسخة منشورة عند ناشر تاني: <b>' + n(S.collInd || 0) + '</b> مادة' + (S.collSame ? ' · مقابَل بنسخة من نفس الناشر: <b>' + n(S.collSame) + '</b> مادة' : '');
+        cp.innerHTML = 'مقابَل على نسخة من ناشر تاني: <b>' + n(S.collInd || 0) + '</b> مادة' + (S.collSame ? ' · مقابَل بنسخة من نفس الناشر: <b>' + n(S.collSame) + '</b> مادة' : '');
         statsEl.parentNode.insertBefore(cp, statsEl.nextSibling);
       }
       var listEl = document.getElementById('home-contents');

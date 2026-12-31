@@ -1046,7 +1046,7 @@
         : '') +
       '<h1 class="doc-title">' + escapeHtml(d.title) + '</h1>' +
       '<p class="doc-sub">' + escapeHtml(d.subtitle || '') + '</p>' +
-      '<dl class="doc-meta">' + (d.fields || []).map(function (f) {
+      ((d.fields && d.fields.length) ? '<dl class="doc-meta">' : '') + (d.fields || []).map(function (f) {
         var v = f.v;
         if ((f.k === 'عدد المواد' || f.k === 'عدد النصوص') && (v === '—' || v === '' || v == null)) v = toArabicDigits((d.articles || []).length);
         return '<div><dt>' + escapeHtml(f.k) + '</dt><dd>' + escapeHtml(v) + '</dd></div>';
@@ -1060,7 +1060,7 @@
         if (d.full) return '<div><dt>الشرح</dt><dd>غير مضاف إلى هذا القانون</dd></div>';
         return '<div><dt>الشروح</dt><dd>' + toArabicDigits((d.articles || []).length) + ' ' + escapeHtml(explainLabel(d)) + '</dd></div>';
       })() +
-      '</dl>' +
+      ((d.fields && d.fields.length) ? '</dl>' : '') +
       (d.meta && d.meta.coverage ? '<div class="notice notice--warn" role="note" style="margin:14px 0"><div><b>النص المنشور هنا مش كامل.</b> ' + escapeHtml(d.meta.coverage.text) + '</div></div>' : '') +
       amendIndexHtml(d) +
       '<div class="doc-actions">' +
@@ -2616,6 +2616,17 @@
       var nArts = d.articles.length;
       var nRep = (d.repealedArticles || []).length;
       if (!nRep) { (d.repealed || []).forEach(function (r) { nRep += (r.to - r.from + 1); }); }
+      /* كارت البيانات: لو القانون مش فيه خانات مكتوبة، بتتولّد من بياناته نفسها (الرقم والسنة من العنوان، الحالة من الميتا) */
+      if (!d.fields || !d.fields.length) {
+        var _src = ((d.meta && d.meta.title) || d.title || '') + ' ' + (d.subtitle || '');
+        var _m = /رقم\s+([٠-٩0-9]+)\s+لسنة\s+([٠-٩0-9]+)/.exec(_src);
+        var _f = [];
+        if (_m) { _f.push({ k: 'الرقم', v: _m[1] }); _f.push({ k: 'السنة', v: _m[2] }); }
+        var _st = ((d.meta && d.meta.status) || '').split(' — ')[0].trim();
+        if (_st) _f.push({ k: 'الحالة', v: _st });
+        _f.push({ k: 'عدد المواد', v: '' });
+        d.fields = _f;
+      }
       d.fields = (d.fields || []).map(function (f) {
         if (f.k === 'الحالة') return { k: 'الحالة', v: (d.meta && d.meta.status) || 'ساري' };
         if (f.k === 'عدد المواد') return { k: 'عدد المواد', v: cntAr(nArts, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + (nRep ? ' (+' + toArabicDigits(nRep) + ' ملغاة)' : '') };

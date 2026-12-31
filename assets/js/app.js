@@ -2628,7 +2628,7 @@
         d.fields = _f;
       }
       d.fields = (d.fields || []).map(function (f) {
-        if (f.k === 'الحالة') return { k: 'الحالة', v: (d.meta && d.meta.status) || 'ساري' };
+        if (f.k === 'الحالة') return { k: 'الحالة', v: (((d.meta && d.meta.status) || 'ساري').split(/\s*[—–]\s*|\s+-\s+/)[0].trim()) || 'ساري' };
         if (f.k === 'عدد المواد') return { k: 'عدد المواد', v: cntAr(nArts, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + (nRep ? ' (+' + toArabicDigits(nRep) + ' ملغاة)' : '') };
         return f;
       });

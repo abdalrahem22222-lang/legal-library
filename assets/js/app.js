@@ -1140,7 +1140,7 @@
         '</div>' +
         '<ul class="vsum__legend">' + (function () {
           var items = [];
-          if ((cnt.both || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'both')) + ':</b> نص المادة نقل من النسخة المنشورة، ثم قوبل مادة بمادة مع ' + escapeHtml((d && d.meta && d.meta.collation && d.meta.collation.scanLabel) || 'نسخة منشورة مستقلة') + '، فلم يظهر فرق في المتن.');
+          if ((cnt.both || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'both')) + ':</b> نص المادة نقل من النسخة المنشورة، ثم قوبل مادة بمادة مع ' + escapeHtml((d && d.meta && d.meta.collation && (d.meta.collation.scanLabel || d.meta.collation.label)) || 'نسخة منشورة تانية') + '، فلم يظهر فرق في المتن.');
           if ((cnt.current || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'current')) + ':</b> نص المادة منقول من نسخة منشورة واحدة، ولم تكتمل مقابلته على نسخة ثانية. ويظل النص منقولًا لا مكتوبًا.');
           if ((cnt.auto || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'auto')) + ':</b> النص قوبل آليًا والمقابلة لم تكتمل، فيُقرأ مع هذا التنبيه.');
           if ((cnt.check || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'check')) + ':</b> النص منقول، لكن المقابلة لم تأت مطابقة أو لم تكتمل، فيُقرأ مع هذا التنبيه.');
@@ -2545,7 +2545,7 @@
       return '<a class="chip chip--ok" href="#sources" title="' + escapeHtml(_coll ? ('مستقل: ' + (_coll.independent || 0) + ' مادة · نفس الناشر: ' + (_coll.same || 0) + ' مادة') : '') + '">' + icon('check') + ' مقابَل' + _kind + ' — ' + cntAr(both, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</a>';
     }
     if (both > 0) {
-      var _clab = (d && d.meta && d.meta.collation && d.meta.collation.scanLabel) || 'نسخة منشورة مستقلة';
+      var _clab = (d && d.meta && d.meta.collation && (d.meta.collation.scanLabel || d.meta.collation.label)) || 'نسخة منشورة تانية';
       return '<a class="chip chip--warn" href="#sources" title="جزء من المواد اتقابل على ' + _clab + '، والباقي لسه">مقابَل جزئيًا' + _kind + ' — ' + cntAr(both, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' من ' + cntAr(total, 'مادة', 'مادتين', 'مواد', 'مادة') + '</a>';
     }
     return '<span class="chip chip--warn" title="النص منقول من نسخة منشورة واحدة، ولم تكتمل مقابلته على نسخة ثانية">نسخة واحدة — لم تكتمل المقابلة</span>';
@@ -2600,7 +2600,7 @@
       });
       var _cc0 = (d.meta && d.meta.counts) || {};
       var _cl = (d.meta && d.meta.collation) || null;
-      var _clOn = (_cl && _cl.scanLabel) ? _cl.scanLabel : 'نسخة منشورة مستقلة';
+      var _clOn = (_cl && (_cl.scanLabel || _cl.label)) ? (_cl.scanLabel || _cl.label) : 'نسخة منشورة تانية';
       d.preamble = (_cc0.both
         ? 'نص المواد هنا منقول من نسخ منشورة، ومقابَل منها ' + toArabicDigits(_cc0.both) + ' مادة على ' + _clOn + '. تفاصيل المصادر والنسخة في صندوق «ملخص التحقق» تحت.'
         : 'نص المواد هنا منقول من نسخة منشورة واحدة، ولم تكتمل مقابلته على نسخة ثانية. تفاصيل المصادر والنسخة في صندوق «ملخص التحقق» تحت.');

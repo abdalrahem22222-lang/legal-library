@@ -23,7 +23,7 @@
   "third": null,
   "method": "النص الأساسي من نسخة ويكي مصدر لأبواب القانون الخمسة، وهي النسخة المعلَّمة بأنها طبقًا لأحدث التعديلات. وقوبلت كل مادة كلمة بكلمة مع نسخة ثانية منشورة (فاهم قانون): ما تطابق منها معلَّم «نُقلت من نسخة منشورة واحدة»، وما لم يُحسم بين النسختين معلَّم «تحتاج مراجعة» ويظهر على المادة نفسها. ولم يتسنَّ حسم ٢٠ مادة من ١٣٣ مادة مقابل نسخة ثانية، وهي تظهر بعلامتها ولا تُقدَّم على أنها مطابقة. والمواد المكرّرة معلَّمة بألقابها، ولم تُقابل بنسخة ثانية لأن النسخة الأخرى لا ترقمها بالطريقة نفسها. ولم تُكتب أي مادة من الذاكرة.",
   "gaps": [],
-  "independent": "لا — ٦٨ مادة اتقابلت على نسخة تانية منشورة عند lawhub.info، وهي مش ناشر مستقل عن نسخة النقل، فمش دليل استقلال كامل.",
+  "independent": "اتقابلت ٦٨ مادة على نسخة منشورة عند ناشر تاني — مركز القانون (lawhub.info) — والفرق مسجّل مع كل مادة. وده مش دليل استقلال، لأن مصدر نسخة الناشر التاني مش معروف.",
   "forceDate": "٥ أكتوبر ١٩٧٢",
   "repealed": 0,
   "counts": {
@@ -49,9 +49,10 @@
    }
   ],
   "collation": {
-   "independent": 0,
-   "same": 68,
-   "label": "نسخة تانية من نفس الناشر"
+   "independent": 68,
+   "same": 0,
+   "label": "نسخة منشورة عند ناشر تاني — مركز القانون (lawhub.info)",
+   "publisher": "مركز القانون"
   }
  },
  "articles": [
@@ -94,7 +95,7 @@
    "level": "both",
    "aid": "a5",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 6,
@@ -103,7 +104,7 @@
    "level": "both",
    "aid": "a6",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 7,
@@ -112,7 +113,7 @@
    "level": "both",
    "aid": "a7",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 8,
@@ -121,7 +122,7 @@
    "level": "both",
    "aid": "a8",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 9,
@@ -146,7 +147,7 @@
    "level": "both",
    "aid": "a11",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 12,
@@ -179,7 +180,7 @@
    "level": "both",
    "aid": "a15",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 16,
@@ -188,7 +189,7 @@
    "level": "both",
    "aid": "a16",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 17,
@@ -205,7 +206,7 @@
    "level": "both",
    "aid": "a18",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 19,
@@ -214,7 +215,7 @@
    "level": "both",
    "aid": "a19",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 20,
@@ -255,7 +256,7 @@
    "level": "both",
    "aid": "a24",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 25,
@@ -288,7 +289,7 @@
    "level": "both",
    "aid": "a28",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 29,
@@ -297,7 +298,7 @@
    "level": "both",
    "aid": "a29",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 30,
@@ -306,7 +307,7 @@
    "level": "both",
    "aid": "a30",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 31,
@@ -315,7 +316,7 @@
    "level": "both",
    "aid": "a31",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 32,
@@ -348,7 +349,7 @@
    "level": "both",
    "aid": "a35",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 36,
@@ -357,7 +358,7 @@
    "level": "both",
    "aid": "a36",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 37,
@@ -366,7 +367,7 @@
    "level": "both",
    "aid": "a37",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 38,
@@ -375,7 +376,7 @@
    "level": "both",
    "aid": "a38",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 39,
@@ -384,7 +385,7 @@
    "level": "both",
    "aid": "a39",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 40,
@@ -401,7 +402,7 @@
    "level": "both",
    "aid": "a41",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 42,
@@ -434,7 +435,7 @@
    "level": "both",
    "aid": "a45",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 46,
@@ -451,7 +452,7 @@
    "level": "both",
    "aid": "a47",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 48,
@@ -468,7 +469,7 @@
    "level": "both",
    "aid": "a49",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 50,
@@ -477,7 +478,7 @@
    "level": "both",
    "aid": "a50",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 51,
@@ -494,7 +495,7 @@
    "level": "both",
    "aid": "a52",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 53,
@@ -503,7 +504,7 @@
    "level": "both",
    "aid": "a53",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 54,
@@ -514,7 +515,7 @@
    "label": "",
    "seq": 1,
    "of": 2,
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 54,
@@ -527,7 +528,7 @@
    "of": 2,
    "label_dup": "المادة ٥٤ مكررًا",
    "dup_source_labeled": true,
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 55,
@@ -536,7 +537,7 @@
    "level": "both",
    "aid": "a55",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 56,
@@ -545,7 +546,7 @@
    "level": "both",
    "aid": "a56",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 57,
@@ -554,7 +555,7 @@
    "level": "both",
    "aid": "a57",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 58,
@@ -563,7 +564,7 @@
    "level": "both",
    "aid": "a58",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 59,
@@ -572,7 +573,7 @@
    "level": "both",
    "aid": "a59",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 60,
@@ -581,7 +582,7 @@
    "level": "both",
    "aid": "a60",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 61,
@@ -598,7 +599,7 @@
    "level": "both",
    "aid": "a62",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 63,
@@ -607,7 +608,7 @@
    "level": "both",
    "aid": "a63",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 64,
@@ -624,7 +625,7 @@
    "level": "both",
    "aid": "a65",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 66,
@@ -641,7 +642,7 @@
    "level": "both",
    "aid": "a67",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 68,
@@ -652,7 +653,7 @@
    "label": "",
    "seq": 1,
    "of": 3,
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 68,
@@ -665,7 +666,7 @@
    "of": 3,
    "label_dup": "المادة ٦٨ مكررًا",
    "dup_source_labeled": true,
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 68,
@@ -678,7 +679,7 @@
    "of": 3,
    "label_dup": "المادة ٦٨ مكررًا ثانيًا",
    "dup_source_labeled": true,
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 69,
@@ -695,7 +696,7 @@
    "level": "both",
    "aid": "a70",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 71,
@@ -704,7 +705,7 @@
    "level": "both",
    "aid": "a71",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 72,
@@ -729,7 +730,7 @@
    "level": "both",
    "aid": "a74",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 75,
@@ -794,7 +795,7 @@
    "level": "both",
    "aid": "a82",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 83,
@@ -835,7 +836,7 @@
    "level": "both",
    "aid": "a87",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 88,
@@ -876,7 +877,7 @@
    "level": "both",
    "aid": "a92",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 93,
@@ -893,7 +894,7 @@
    "level": "both",
    "aid": "a94",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 95,
@@ -904,7 +905,7 @@
    "label": "",
    "seq": 1,
    "of": 2,
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 95,
@@ -917,7 +918,7 @@
    "of": 2,
    "label_dup": "المادة ٩٥ مكررًا",
    "dup_source_labeled": true,
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 96,
@@ -934,7 +935,7 @@
    "level": "both",
    "aid": "a97",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 98,
@@ -967,7 +968,7 @@
    "level": "both",
    "aid": "a101",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 102,
@@ -984,7 +985,7 @@
    "level": "both",
    "aid": "a103",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 104,
@@ -1001,7 +1002,7 @@
    "level": "both",
    "aid": "a105",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 106,
@@ -1018,7 +1019,7 @@
    "level": "both",
    "aid": "a107",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 108,
@@ -1027,7 +1028,7 @@
    "level": "both",
    "aid": "a108",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 109,
@@ -1044,7 +1045,7 @@
    "level": "both",
    "aid": "a110",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 111,
@@ -1069,7 +1070,7 @@
    "level": "both",
    "aid": "a113",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 114,
@@ -1078,7 +1079,7 @@
    "level": "both",
    "aid": "a114",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 115,
@@ -1095,7 +1096,7 @@
    "level": "both",
    "aid": "a116",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 117,
@@ -1104,7 +1105,7 @@
    "level": "both",
    "aid": "a117",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 118,
@@ -1113,7 +1114,7 @@
    "level": "both",
    "aid": "a118",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 119,
@@ -1122,7 +1123,7 @@
    "level": "both",
    "aid": "a119",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 120,
@@ -1147,7 +1148,7 @@
    "level": "both",
    "aid": "a122",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 123,
@@ -1172,7 +1173,7 @@
    "level": "both",
    "aid": "a125",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 126,
@@ -1181,7 +1182,7 @@
    "level": "both",
    "aid": "a126",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 127,
@@ -1190,7 +1191,7 @@
    "level": "both",
    "aid": "a127",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 128,
@@ -1199,7 +1200,7 @@
    "level": "both",
    "aid": "a128",
    "label": "",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 129,

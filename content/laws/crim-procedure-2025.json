@@ -75,7 +75,7 @@
    "both": 184,
    "auto": 268
   },
-  "independent": "لا — ٥٤٦ مادة اتقابلت على نسخة تانية منشورة عند lawhub.info، وهي مش ناشر مستقل عن نسخة النقل، فمش دليل استقلال كامل.",
+  "independent": "اتقابلت ٥٤٦ مادة على نسخة منشورة عند ناشر تاني — مركز القانون (lawhub.info) — والفرق مسجّل مع كل مادة. وده مش دليل استقلال، لأن مصدر نسخة الناشر التاني مش معروف.",
   "forceDate": "العمل به ١ أكتوبر ٢٠٢٧ (بعد القانون ١٦٠/٢٠٢٦)",
   "dup_numbers": 0,
   "dup_extra_entries": 0,
@@ -85,9 +85,10 @@
    "both": "مقابَل على نسخ منشورة — لا فروق في المتن"
   },
   "collation": {
-   "independent": 0,
-   "same": 546,
-   "label": "نسخة تانية من نفس الناشر"
+   "independent": 546,
+   "same": 0,
+   "label": "نسخة منشورة عند ناشر تاني — مركز القانون (lawhub.info)",
+   "publisher": "مركز القانون"
   },
   "statusEvidence": {
    "checked": "١٨ ديسمبر ٢٠٢٦",
@@ -102,7 +103,7 @@
    "note": "",
    "level": "both",
    "aid": "a١",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 2,
@@ -110,7 +111,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢-r1",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 3,
@@ -118,7 +119,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣-r2",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 4,
@@ -126,7 +127,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤-r3",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 5,
@@ -134,7 +135,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥-r4",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 6,
@@ -142,7 +143,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦-r5",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 7,
@@ -150,7 +151,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧-r6",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 8,
@@ -158,7 +159,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨-r7",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 9,
@@ -166,7 +167,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩-r8",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 10,
@@ -174,7 +175,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠-r9",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 11,
@@ -182,7 +183,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١-r10",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 12,
@@ -190,7 +191,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٢-r11",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 13,
@@ -198,7 +199,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣-r12",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 14,
@@ -206,7 +207,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤-r13",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 15,
@@ -214,7 +215,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥-r14",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 16,
@@ -222,7 +223,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦-r15",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 17,
@@ -230,7 +231,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧-r16",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 18,
@@ -238,7 +239,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨-r17",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 19,
@@ -246,7 +247,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩-r18",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 20,
@@ -254,7 +255,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠-r19",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 21,
@@ -262,7 +263,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١-r20",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 22,
@@ -270,7 +271,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢-r21",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 23,
@@ -278,7 +279,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣-r22",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 24,
@@ -286,7 +287,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤-r23",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 25,
@@ -294,7 +295,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥-r24",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 26,
@@ -302,7 +303,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦-r25",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 27,
@@ -310,7 +311,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧-r26",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 28,
@@ -318,7 +319,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨-r27",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 29,
@@ -326,7 +327,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩-r28",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 30,
@@ -334,7 +335,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠-r29",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 31,
@@ -342,7 +343,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١-r30",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 32,
@@ -350,7 +351,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢-r31",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 33,
@@ -358,7 +359,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣-r32",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 34,
@@ -366,7 +367,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤-r33",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 35,
@@ -374,7 +375,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥-r34",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 36,
@@ -382,7 +383,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦-r35",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 37,
@@ -390,7 +391,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧-r36",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 38,
@@ -398,7 +399,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨-r37",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 39,
@@ -406,7 +407,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩-r38",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 40,
@@ -414,7 +415,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠-r39",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 41,
@@ -422,7 +423,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١-r40",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 42,
@@ -430,7 +431,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢-r41",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 43,
@@ -438,7 +439,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣-r42",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 44,
@@ -446,7 +447,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤-r43",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 45,
@@ -454,7 +455,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥-r44",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 46,
@@ -462,7 +463,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦-r45",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 47,
@@ -470,7 +471,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧-r46",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 48,
@@ -478,7 +479,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨-r47",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 49,
@@ -486,7 +487,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩-r48",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 50,
@@ -494,7 +495,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠-r49",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 51,
@@ -502,7 +503,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١-r50",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 52,
@@ -510,7 +511,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢-r51",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 53,
@@ -518,7 +519,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣-r52",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 54,
@@ -526,7 +527,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٤-r53",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 55,
@@ -534,7 +535,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٥-r54",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 56,
@@ -542,7 +543,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٦-r55",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 57,
@@ -550,7 +551,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٧-r56",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 58,
@@ -558,7 +559,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٨-r57",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 59,
@@ -566,7 +567,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٩-r58",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 60,
@@ -574,7 +575,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦٠-r59",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 61,
@@ -582,7 +583,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦١-r60",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 62,
@@ -590,7 +591,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦٢-r61",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 63,
@@ -598,7 +599,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦٣-r62",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 64,
@@ -606,7 +607,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦٤-r63",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 65,
@@ -614,7 +615,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦٥-r64",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 66,
@@ -622,7 +623,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦٦-r65",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 67,
@@ -630,7 +631,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦٧-r66",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 68,
@@ -638,7 +639,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦٨-r67",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 69,
@@ -646,7 +647,7 @@
    "note": "",
    "level": "both",
    "aid": "a٦٩-r68",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 70,
@@ -654,7 +655,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧٠-r69",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 71,
@@ -662,7 +663,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧١-r70",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 72,
@@ -670,7 +671,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧٢-r71",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 73,
@@ -678,7 +679,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧٣-r72",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 74,
@@ -686,7 +687,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧٤-r73",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 75,
@@ -694,7 +695,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧٥-r74",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 76,
@@ -702,7 +703,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧٦-r75",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 77,
@@ -710,7 +711,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧٧-r76",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 78,
@@ -718,7 +719,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧٨-r77",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 79,
@@ -726,7 +727,7 @@
    "note": "",
    "level": "both",
    "aid": "a٧٩-r78",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 80,
@@ -734,7 +735,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨٠-r79",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 81,
@@ -742,7 +743,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨١-r80",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 82,
@@ -750,7 +751,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨٢-r81",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 83,
@@ -758,7 +759,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨٣-r82",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 84,
@@ -766,7 +767,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨٤-r83",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 85,
@@ -774,7 +775,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨٥-r84",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 86,
@@ -782,7 +783,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨٦-r85",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 87,
@@ -790,7 +791,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨٧-r86",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 88,
@@ -798,7 +799,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨٨-r87",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 89,
@@ -806,7 +807,7 @@
    "note": "",
    "level": "both",
    "aid": "a٨٩-r88",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 90,
@@ -814,7 +815,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩٠-r89",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 91,
@@ -822,7 +823,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩١-r90",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 92,
@@ -830,7 +831,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩٢-r91",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 93,
@@ -838,7 +839,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩٣-r92",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 94,
@@ -846,7 +847,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩٤-r93",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 95,
@@ -854,7 +855,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩٥-r94",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 96,
@@ -862,7 +863,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩٦-r95",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 97,
@@ -870,7 +871,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩٧-r96",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 98,
@@ -878,7 +879,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩٨-r97",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 99,
@@ -886,7 +887,7 @@
    "note": "",
    "level": "both",
    "aid": "a٩٩-r98",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 100,
@@ -894,7 +895,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠٠-r99",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 101,
@@ -902,7 +903,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠١-r100",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 102,
@@ -910,7 +911,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠٢-r101",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 103,
@@ -918,7 +919,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠٣-r102",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 104,
@@ -926,7 +927,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠٤-r103",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 105,
@@ -934,7 +935,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠٥-r104",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 106,
@@ -942,7 +943,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠٦-r105",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 107,
@@ -950,7 +951,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠٧-r106",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 108,
@@ -958,7 +959,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠٨-r107",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 109,
@@ -966,7 +967,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٠٩-r108",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 110,
@@ -974,7 +975,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١٠-r109",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 111,
@@ -982,7 +983,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١١-r110",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 112,
@@ -990,7 +991,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١٢-r111",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 113,
@@ -998,7 +999,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١٣-r112",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 114,
@@ -1006,7 +1007,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١٤-r113",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 115,
@@ -1014,7 +1015,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١٥-r114",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 116,
@@ -1022,7 +1023,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١٦-r115",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 117,
@@ -1030,7 +1031,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١٧-r116",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 118,
@@ -1038,7 +1039,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١٨-r117",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 119,
@@ -1046,7 +1047,7 @@
    "note": "",
    "level": "both",
    "aid": "a١١٩-r118",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 120,
@@ -1054,7 +1055,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٢٠-r119",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 121,
@@ -1062,7 +1063,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٢١-r120",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 122,
@@ -1070,7 +1071,7 @@
    "note": "في الجريدة الرسمية مطبوعة «استثنافها» — خطأ مطبعي، والصواب «استئنافها».",
    "level": "both",
    "aid": "a١٢٢-r121",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 123,
@@ -1078,7 +1079,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٢٣-r122",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 124,
@@ -1086,7 +1087,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٢٤-r123",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 125,
@@ -1094,7 +1095,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٢٥-r124",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 126,
@@ -1102,7 +1103,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٢٦-r125",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 127,
@@ -1110,7 +1111,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٢٧-r126",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 128,
@@ -1118,7 +1119,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٢٨-r127",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 129,
@@ -1126,7 +1127,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٢٩-r128",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 130,
@@ -1134,7 +1135,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣٠-r129",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 131,
@@ -1142,7 +1143,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣١-r130",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 132,
@@ -1150,7 +1151,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣٢-r131",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 133,
@@ -1158,7 +1159,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣٣-r132",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 134,
@@ -1166,7 +1167,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣٤-r133",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 135,
@@ -1174,7 +1175,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣٥-r134",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 136,
@@ -1182,7 +1183,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣٦-r135",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 137,
@@ -1190,7 +1191,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣٧-r136",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 138,
@@ -1198,7 +1199,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣٨-r137",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 139,
@@ -1206,7 +1207,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٣٩-r138",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 140,
@@ -1214,7 +1215,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤٠-r139",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 141,
@@ -1222,7 +1223,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤١-r140",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 142,
@@ -1230,7 +1231,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤٢-r141",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 143,
@@ -1238,7 +1239,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤٣-r142",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 144,
@@ -1246,7 +1247,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤٤-r143",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 145,
@@ -1254,7 +1255,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤٥-r144",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 146,
@@ -1262,7 +1263,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤٦-r145",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 147,
@@ -1270,7 +1271,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤٧-r146",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 148,
@@ -1278,7 +1279,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤٨-r147",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 149,
@@ -1286,7 +1287,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٤٩-r148",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 150,
@@ -1294,7 +1295,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥٠-r149",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 151,
@@ -1302,7 +1303,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥١-r150",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 152,
@@ -1310,7 +1311,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥٢-r151",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 153,
@@ -1318,7 +1319,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥٣-r152",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 154,
@@ -1326,7 +1327,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥٤-r153",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 155,
@@ -1334,7 +1335,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥٥-r154",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 156,
@@ -1342,7 +1343,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥٦-r155",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 157,
@@ -1350,7 +1351,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥٧-r156",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 158,
@@ -1358,7 +1359,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥٨-r157",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 159,
@@ -1366,7 +1367,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٥٩-r158",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 160,
@@ -1374,7 +1375,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦٠-r159",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 161,
@@ -1382,7 +1383,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦١-r160",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 162,
@@ -1390,7 +1391,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦٢-r161",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 163,
@@ -1398,7 +1399,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦٣-r162",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 164,
@@ -1406,7 +1407,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦٤-r163",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 165,
@@ -1414,7 +1415,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦٥-r164",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 166,
@@ -1422,7 +1423,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦٦-r165",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 167,
@@ -1430,7 +1431,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦٧-r166",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 168,
@@ -1438,7 +1439,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦٨-r167",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 169,
@@ -1446,7 +1447,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٦٩-r168",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 170,
@@ -1454,7 +1455,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧٠-r169",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 171,
@@ -1462,7 +1463,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧١-r170",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 172,
@@ -1470,7 +1471,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧٢-r171",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 173,
@@ -1478,7 +1479,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧٣-r172",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 174,
@@ -1486,7 +1487,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧٤-r173",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 175,
@@ -1494,7 +1495,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧٥-r174",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 176,
@@ -1502,7 +1503,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧٦-r175",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 177,
@@ -1510,7 +1511,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧٧-r176",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 178,
@@ -1518,7 +1519,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧٨-r177",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 179,
@@ -1526,7 +1527,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٧٩-r178",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 180,
@@ -1534,7 +1535,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨٠-r179",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 181,
@@ -1542,7 +1543,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨١-r180",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 182,
@@ -1550,7 +1551,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨٢-r181",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 183,
@@ -1558,7 +1559,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨٣-r182",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 184,
@@ -1566,7 +1567,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨٤-r183",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 185,
@@ -1574,7 +1575,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨٥-r184",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 186,
@@ -1582,7 +1583,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨٦-r185",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 187,
@@ -1590,7 +1591,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨٧-r186",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 188,
@@ -1598,7 +1599,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨٨-r187",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 189,
@@ -1606,7 +1607,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٨٩-r188",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 190,
@@ -1614,7 +1615,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩٠-r189",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 191,
@@ -1622,7 +1623,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩١-r190",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 192,
@@ -1630,7 +1631,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩٢-r191",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 193,
@@ -1638,7 +1639,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩٣-r192",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 194,
@@ -1646,7 +1647,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩٤-r193",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 195,
@@ -1654,7 +1655,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩٥-r194",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 196,
@@ -1662,7 +1663,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩٦-r195",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 197,
@@ -1670,7 +1671,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩٧-r196",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 198,
@@ -1678,7 +1679,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩٨-r197",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 199,
@@ -1686,7 +1687,7 @@
    "note": "",
    "level": "both",
    "aid": "a١٩٩-r198",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 200,
@@ -1694,7 +1695,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠٠-r199",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 201,
@@ -1702,7 +1703,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠١-r200",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 202,
@@ -1710,7 +1711,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠٢-r201",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 203,
@@ -1718,7 +1719,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠٣-r202",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 204,
@@ -1726,7 +1727,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠٤-r203",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 205,
@@ -1734,7 +1735,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠٥-r204",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 206,
@@ -1742,7 +1743,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠٦-r205",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 207,
@@ -1750,7 +1751,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠٧-r206",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 208,
@@ -1758,7 +1759,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠٨-r207",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 209,
@@ -1766,7 +1767,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٠٩-r208",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 210,
@@ -1774,7 +1775,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١٠-r209",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 211,
@@ -1782,7 +1783,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١١-r210",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 212,
@@ -1790,7 +1791,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١٢-r211",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 213,
@@ -1798,7 +1799,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١٣-r212",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 214,
@@ -1806,7 +1807,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١٤-r213",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 215,
@@ -1814,7 +1815,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١٥-r214",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 216,
@@ -1822,7 +1823,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١٦-r215",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 217,
@@ -1830,7 +1831,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١٧-r216",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 218,
@@ -1838,7 +1839,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١٨-r217",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 219,
@@ -1846,7 +1847,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢١٩-r218",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 220,
@@ -1854,7 +1855,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢٠-r219",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 221,
@@ -1862,7 +1863,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢١-r220",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 222,
@@ -1870,7 +1871,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢٢-r221",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 223,
@@ -1878,7 +1879,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢٣-r222",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 224,
@@ -1886,7 +1887,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢٤-r223",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 225,
@@ -1894,7 +1895,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢٥-r224",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 226,
@@ -1902,7 +1903,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢٦-r225",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 227,
@@ -1910,7 +1911,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢٧-r226",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 228,
@@ -1918,7 +1919,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢٨-r227",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 229,
@@ -1926,7 +1927,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٢٩-r228",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 230,
@@ -1934,7 +1935,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣٠-r229",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 231,
@@ -1942,7 +1943,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣١-r230",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 232,
@@ -1950,7 +1951,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣٢-r231",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 233,
@@ -1958,7 +1959,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣٣-r232",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 234,
@@ -1966,7 +1967,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣٤-r233",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 235,
@@ -1974,7 +1975,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣٥-r234",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 236,
@@ -1982,7 +1983,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣٦-r235",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 237,
@@ -1990,7 +1991,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣٧-r236",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 238,
@@ -1998,7 +1999,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣٨-r237",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 239,
@@ -2006,7 +2007,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٣٩-r238",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 240,
@@ -2014,7 +2015,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤٠-r239",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 241,
@@ -2022,7 +2023,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤١-r240",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 242,
@@ -2030,7 +2031,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤٢-r241",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 243,
@@ -2038,7 +2039,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤٣-r242",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 244,
@@ -2046,7 +2047,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤٤-r243",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 245,
@@ -2054,7 +2055,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤٥-r244",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 246,
@@ -2062,7 +2063,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤٦-r245",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 247,
@@ -2070,7 +2071,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤٧-r246",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 248,
@@ -2078,7 +2079,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤٨-r247",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 249,
@@ -2086,7 +2087,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٤٩-r248",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 250,
@@ -2094,7 +2095,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥٠-r249",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 251,
@@ -2102,7 +2103,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥١-r250",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 252,
@@ -2110,7 +2111,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥٢-r251",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 253,
@@ -2118,7 +2119,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥٣-r252",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 254,
@@ -2126,7 +2127,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥٤-r253",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 255,
@@ -2134,7 +2135,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥٥-r254",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 256,
@@ -2142,7 +2143,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥٦-r255",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 257,
@@ -2150,7 +2151,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥٧-r256",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 258,
@@ -2158,7 +2159,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥٨-r257",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 259,
@@ -2166,7 +2167,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٥٩-r258",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 260,
@@ -2174,7 +2175,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦٠-r259",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 261,
@@ -2182,7 +2183,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦١-r260",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 262,
@@ -2190,7 +2191,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦٢-r261",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 263,
@@ -2198,7 +2199,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦٣-r262",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 264,
@@ -2206,7 +2207,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦٤-r263",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 265,
@@ -2214,7 +2215,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦٥-r264",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 266,
@@ -2222,7 +2223,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦٦-r265",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 267,
@@ -2230,7 +2231,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦٧-r266",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 268,
@@ -2238,7 +2239,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦٨-r267",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 269,
@@ -2246,7 +2247,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٦٩-r268",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 270,
@@ -2254,7 +2255,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧٠-r269",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 271,
@@ -2262,7 +2263,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧١-r270",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 272,
@@ -2270,7 +2271,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧٢-r271",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 273,
@@ -2278,7 +2279,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧٣-r272",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 274,
@@ -2286,7 +2287,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧٤-r273",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 275,
@@ -2294,7 +2295,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧٥-r274",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 276,
@@ -2302,7 +2303,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧٦-r275",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 277,
@@ -2310,7 +2311,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧٧-r276",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 278,
@@ -2318,7 +2319,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧٨-r277",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 279,
@@ -2326,7 +2327,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٧٩-r278",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 280,
@@ -2334,7 +2335,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨٠-r279",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 281,
@@ -2342,7 +2343,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨١-r280",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 282,
@@ -2350,7 +2351,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨٢-r281",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 283,
@@ -2358,7 +2359,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨٣-r282",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 284,
@@ -2366,7 +2367,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨٤-r283",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 285,
@@ -2374,7 +2375,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨٥-r284",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 286,
@@ -2382,7 +2383,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨٦-r285",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 287,
@@ -2390,7 +2391,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨٧-r286",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 288,
@@ -2398,7 +2399,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨٨-r287",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 289,
@@ -2406,7 +2407,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٨٩-r288",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 290,
@@ -2414,7 +2415,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩٠-r289",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 291,
@@ -2422,7 +2423,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩١-r290",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 292,
@@ -2430,7 +2431,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩٢-r291",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 293,
@@ -2438,7 +2439,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩٣-r292",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 294,
@@ -2446,7 +2447,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩٤-r293",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 295,
@@ -2454,7 +2455,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩٥-r294",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 296,
@@ -2462,7 +2463,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩٦-r295",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 297,
@@ -2470,7 +2471,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩٧-r296",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 298,
@@ -2478,7 +2479,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩٨-r297",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 299,
@@ -2486,7 +2487,7 @@
    "note": "",
    "level": "both",
    "aid": "a٢٩٩-r298",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 300,
@@ -2494,7 +2495,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠٠-r299",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 301,
@@ -2502,7 +2503,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠١-r300",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 302,
@@ -2510,7 +2511,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠٢-r301",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 303,
@@ -2518,7 +2519,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠٣-r302",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 304,
@@ -2526,7 +2527,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠٤-r303",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 305,
@@ -2534,7 +2535,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠٥-r304",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 306,
@@ -2542,7 +2543,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠٦-r305",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 307,
@@ -2550,7 +2551,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠٧-r306",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 308,
@@ -2558,7 +2559,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠٨-r307",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 309,
@@ -2566,7 +2567,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٠٩-r308",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 310,
@@ -2574,7 +2575,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١٠-r309",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 311,
@@ -2582,7 +2583,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١١-r310",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 312,
@@ -2590,7 +2591,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١٢-r311",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 313,
@@ -2598,7 +2599,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١٣-r312",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 314,
@@ -2606,7 +2607,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١٤-r313",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 315,
@@ -2614,7 +2615,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١٥-r314",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 316,
@@ -2622,7 +2623,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١٦-r315",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 317,
@@ -2630,7 +2631,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١٧-r316",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 318,
@@ -2638,7 +2639,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١٨-r317",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 319,
@@ -2646,7 +2647,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣١٩-r318",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 320,
@@ -2654,7 +2655,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢٠-r319",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 321,
@@ -2662,7 +2663,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢١-r320",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 322,
@@ -2670,7 +2671,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢٢-r321",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 323,
@@ -2678,7 +2679,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢٣-r322",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 324,
@@ -2686,7 +2687,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢٤-r323",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 325,
@@ -2694,7 +2695,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢٥-r324",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 326,
@@ -2702,7 +2703,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢٦-r325",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 327,
@@ -2710,7 +2711,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢٧-r326",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 328,
@@ -2718,7 +2719,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢٨-r327",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 329,
@@ -2726,7 +2727,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٢٩-r328",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 330,
@@ -2734,7 +2735,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣٠-r329",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 331,
@@ -2742,7 +2743,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣١-r330",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 332,
@@ -2750,7 +2751,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣٢-r331",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 333,
@@ -2758,7 +2759,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣٣-r332",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 334,
@@ -2766,7 +2767,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣٤-r333",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 335,
@@ -2774,7 +2775,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣٥-r334",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 336,
@@ -2782,7 +2783,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣٦-r335",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 337,
@@ -2790,7 +2791,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣٧-r336",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 338,
@@ -2798,7 +2799,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣٨-r337",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 339,
@@ -2806,7 +2807,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٣٩-r338",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 340,
@@ -2814,7 +2815,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤٠-r339",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 341,
@@ -2822,7 +2823,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤١-r340",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 342,
@@ -2830,7 +2831,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤٢-r341",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 343,
@@ -2838,7 +2839,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤٣-r342",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 344,
@@ -2846,7 +2847,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤٤-r343",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 345,
@@ -2854,7 +2855,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤٥-r344",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 346,
@@ -2862,7 +2863,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤٦-r345",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 347,
@@ -2870,7 +2871,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤٧-r346",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 348,
@@ -2878,7 +2879,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤٨-r347",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 349,
@@ -2886,7 +2887,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٤٩-r348",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 350,
@@ -2894,7 +2895,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥٠-r349",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 351,
@@ -2902,7 +2903,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥١-r350",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 352,
@@ -2910,7 +2911,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥٢-r351",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 353,
@@ -2918,7 +2919,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥٣-r352",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 354,
@@ -2926,7 +2927,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥٤-r353",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 355,
@@ -2934,7 +2935,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥٥-r354",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 356,
@@ -2942,7 +2943,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥٦-r355",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 357,
@@ -2950,7 +2951,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥٧-r356",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 358,
@@ -2958,7 +2959,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥٨-r357",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 359,
@@ -2966,7 +2967,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٥٩-r358",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 360,
@@ -2974,7 +2975,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦٠-r359",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 361,
@@ -2982,7 +2983,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦١-r360",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 362,
@@ -2990,7 +2991,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦٢-r361",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 363,
@@ -2998,7 +2999,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦٣-r362",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 364,
@@ -3006,7 +3007,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦٤-r363",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 365,
@@ -3014,7 +3015,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦٥-r364",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 366,
@@ -3022,7 +3023,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦٦-r365",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 367,
@@ -3030,7 +3031,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦٧-r366",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 368,
@@ -3038,7 +3039,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦٨-r367",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 369,
@@ -3046,7 +3047,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٦٩-r368",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 370,
@@ -3054,7 +3055,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧٠-r369",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 371,
@@ -3062,7 +3063,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧١-r370",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 372,
@@ -3070,7 +3071,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧٢-r371",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 373,
@@ -3078,7 +3079,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧٣-r372",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 374,
@@ -3086,7 +3087,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧٤-r373",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 375,
@@ -3094,7 +3095,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧٥-r374",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 376,
@@ -3102,7 +3103,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧٦-r375",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 377,
@@ -3110,7 +3111,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧٧-r376",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 378,
@@ -3118,7 +3119,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧٨-r377",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 379,
@@ -3126,7 +3127,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٧٩-r378",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 380,
@@ -3134,7 +3135,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨٠-r379",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 381,
@@ -3142,7 +3143,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨١-r380",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 382,
@@ -3150,7 +3151,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨٢-r381",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 383,
@@ -3158,7 +3159,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨٣-r382",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 384,
@@ -3166,7 +3167,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨٤-r383",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 385,
@@ -3174,7 +3175,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨٥-r384",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 386,
@@ -3182,7 +3183,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨٦-r385",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 387,
@@ -3190,7 +3191,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨٧-r386",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 388,
@@ -3198,7 +3199,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨٨-r387",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 389,
@@ -3206,7 +3207,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٨٩-r388",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 390,
@@ -3214,7 +3215,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩٠-r389",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 391,
@@ -3222,7 +3223,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩١-r390",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 392,
@@ -3230,7 +3231,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩٢-r391",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 393,
@@ -3238,7 +3239,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩٣-r392",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 394,
@@ -3246,7 +3247,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩٤-r393",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 395,
@@ -3254,7 +3255,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩٥-r394",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 396,
@@ -3262,7 +3263,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩٦-r395",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 397,
@@ -3270,7 +3271,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩٧-r396",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 398,
@@ -3278,7 +3279,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩٨-r397",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 399,
@@ -3286,7 +3287,7 @@
    "note": "",
    "level": "both",
    "aid": "a٣٩٩-r398",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 400,
@@ -3294,7 +3295,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠٠-r399",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 401,
@@ -3302,7 +3303,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠١-r400",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 402,
@@ -3310,7 +3311,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠٢-r401",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 403,
@@ -3318,7 +3319,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠٣-r402",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 404,
@@ -3326,7 +3327,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠٤-r403",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 405,
@@ -3334,7 +3335,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠٥-r404",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 406,
@@ -3342,7 +3343,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠٦-r405",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 407,
@@ -3350,7 +3351,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠٧-r406",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 408,
@@ -3358,7 +3359,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠٨-r407",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 409,
@@ -3366,7 +3367,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٠٩-r408",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 410,
@@ -3374,7 +3375,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١٠-r409",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 411,
@@ -3382,7 +3383,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١١-r410",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 412,
@@ -3390,7 +3391,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١٢-r411",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 413,
@@ -3398,7 +3399,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١٣-r412",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 414,
@@ -3406,7 +3407,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١٤-r413",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 415,
@@ -3414,7 +3415,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١٥-r414",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 416,
@@ -3422,7 +3423,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١٦-r415",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 417,
@@ -3430,7 +3431,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١٧-r416",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 418,
@@ -3438,7 +3439,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١٨-r417",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 419,
@@ -3446,7 +3447,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤١٩-r418",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 420,
@@ -3454,7 +3455,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢٠-r419",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 421,
@@ -3462,7 +3463,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢١-r420",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 422,
@@ -3470,7 +3471,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢٢-r421",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 423,
@@ -3478,7 +3479,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢٣-r422",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 424,
@@ -3486,7 +3487,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢٤-r423",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 425,
@@ -3494,7 +3495,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢٥-r424",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 426,
@@ -3502,7 +3503,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢٦-r425",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 427,
@@ -3510,7 +3511,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢٧-r426",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 428,
@@ -3518,7 +3519,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢٨-r427",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 429,
@@ -3526,7 +3527,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٢٩-r428",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 430,
@@ -3534,7 +3535,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣٠-r429",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 431,
@@ -3542,7 +3543,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣١-r430",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 432,
@@ -3550,7 +3551,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣٢-r431",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 433,
@@ -3558,7 +3559,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣٣-r432",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 434,
@@ -3566,7 +3567,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣٤-r433",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 435,
@@ -3574,7 +3575,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣٥-r434",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 436,
@@ -3582,7 +3583,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣٦-r435",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 437,
@@ -3590,7 +3591,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣٧-r436",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 438,
@@ -3598,7 +3599,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣٨-r437",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 439,
@@ -3606,7 +3607,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٣٩-r438",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 440,
@@ -3614,7 +3615,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤٠-r439",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 441,
@@ -3622,7 +3623,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤١-r440",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 442,
@@ -3630,7 +3631,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤٢-r441",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 443,
@@ -3638,7 +3639,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤٣-r442",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 444,
@@ -3646,7 +3647,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤٤-r443",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 445,
@@ -3654,7 +3655,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤٥-r444",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 446,
@@ -3662,7 +3663,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤٦-r445",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 447,
@@ -3670,7 +3671,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤٧-r446",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 448,
@@ -3678,7 +3679,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤٨-r447",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 449,
@@ -3686,7 +3687,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٤٩-r448",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 450,
@@ -3694,7 +3695,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥٠-r449",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 451,
@@ -3702,7 +3703,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥١-r450",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 452,
@@ -3710,7 +3711,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥٢-r451",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 453,
@@ -3718,7 +3719,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥٣-r452",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 454,
@@ -3726,7 +3727,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥٤-r453",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 455,
@@ -3734,7 +3735,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥٥-r454",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 456,
@@ -3742,7 +3743,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥٦-r455",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 457,
@@ -3750,7 +3751,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥٧-r456",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 458,
@@ -3758,7 +3759,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥٨-r457",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 459,
@@ -3766,7 +3767,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٥٩-r458",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 460,
@@ -3774,7 +3775,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦٠-r459",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 461,
@@ -3782,7 +3783,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦١-r460",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 462,
@@ -3790,7 +3791,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦٢-r461",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 463,
@@ -3798,7 +3799,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦٣-r462",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 464,
@@ -3806,7 +3807,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦٤-r463",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 465,
@@ -3814,7 +3815,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦٥-r464",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 466,
@@ -3822,7 +3823,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦٦-r465",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 467,
@@ -3830,7 +3831,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦٧-r466",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 468,
@@ -3838,7 +3839,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦٨-r467",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 469,
@@ -3846,7 +3847,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٦٩-r468",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 470,
@@ -3854,7 +3855,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧٠-r469",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 471,
@@ -3862,7 +3863,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧١-r470",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 472,
@@ -3870,7 +3871,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧٢-r471",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 473,
@@ -3878,7 +3879,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧٣-r472",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 474,
@@ -3886,7 +3887,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧٤-r473",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 475,
@@ -3894,7 +3895,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧٥-r474",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 476,
@@ -3902,7 +3903,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧٦-r475",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 477,
@@ -3910,7 +3911,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧٧-r476",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 478,
@@ -3918,7 +3919,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧٨-r477",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 479,
@@ -3926,7 +3927,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٧٩-r478",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 480,
@@ -3934,7 +3935,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨٠-r479",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 481,
@@ -3942,7 +3943,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨١-r480",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 482,
@@ -3950,7 +3951,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨٢-r481",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 483,
@@ -3958,7 +3959,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨٣-r482",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 484,
@@ -3966,7 +3967,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨٤-r483",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 485,
@@ -3974,7 +3975,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨٥-r484",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 486,
@@ -3982,7 +3983,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨٦-r485",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 487,
@@ -3990,7 +3991,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨٧-r486",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 488,
@@ -3998,7 +3999,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨٨-r487",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 489,
@@ -4006,7 +4007,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٨٩-r488",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 490,
@@ -4014,7 +4015,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩٠-r489",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 491,
@@ -4022,7 +4023,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩١-r490",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 492,
@@ -4030,7 +4031,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩٢-r491",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 493,
@@ -4038,7 +4039,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩٣-r492",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 494,
@@ -4046,7 +4047,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩٤-r493",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 495,
@@ -4054,7 +4055,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩٥-r494",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 496,
@@ -4062,7 +4063,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩٦-r495",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 497,
@@ -4070,7 +4071,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩٧-r496",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 498,
@@ -4078,7 +4079,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩٨-r497",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 499,
@@ -4086,7 +4087,7 @@
    "note": "",
    "level": "both",
    "aid": "a٤٩٩-r498",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 500,
@@ -4094,7 +4095,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠٠-r499",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 501,
@@ -4102,7 +4103,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠١-r500",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 502,
@@ -4110,7 +4111,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠٢-r501",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 503,
@@ -4118,7 +4119,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠٣-r502",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 504,
@@ -4126,7 +4127,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠٤-r503",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 505,
@@ -4134,7 +4135,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠٥-r504",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 506,
@@ -4142,7 +4143,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠٦-r505",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 507,
@@ -4150,7 +4151,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠٧-r506",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 508,
@@ -4158,7 +4159,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠٨-r507",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 509,
@@ -4166,7 +4167,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٠٩-r508",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 510,
@@ -4174,7 +4175,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١٠-r509",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 511,
@@ -4182,7 +4183,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١١-r510",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 512,
@@ -4190,7 +4191,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١٢-r511",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 513,
@@ -4198,7 +4199,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١٣-r512",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 514,
@@ -4206,7 +4207,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١٤-r513",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 515,
@@ -4214,7 +4215,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١٥-r514",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 516,
@@ -4222,7 +4223,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١٦-r515",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 517,
@@ -4230,7 +4231,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١٧-r516",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 518,
@@ -4238,7 +4239,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١٨-r517",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 519,
@@ -4246,7 +4247,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥١٩-r518",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 520,
@@ -4254,7 +4255,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢٠-r519",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 521,
@@ -4262,7 +4263,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢١-r520",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 522,
@@ -4270,7 +4271,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢٢-r521",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 523,
@@ -4278,7 +4279,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢٣-r522",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 524,
@@ -4286,7 +4287,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢٤-r523",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 525,
@@ -4294,7 +4295,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢٥-r524",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 526,
@@ -4302,7 +4303,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢٦-r525",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 527,
@@ -4310,7 +4311,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢٧-r526",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 528,
@@ -4318,7 +4319,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢٨-r527",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 529,
@@ -4326,7 +4327,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٢٩-r528",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 530,
@@ -4334,7 +4335,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣٠-r529",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 531,
@@ -4342,7 +4343,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣١-r530",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 532,
@@ -4350,7 +4351,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣٢-r531",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 533,
@@ -4358,7 +4359,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣٣-r532",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 534,
@@ -4366,7 +4367,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣٤-r533",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 535,
@@ -4374,7 +4375,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣٥-r534",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 536,
@@ -4382,7 +4383,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣٦-r535",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 537,
@@ -4390,7 +4391,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣٧-r536",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 538,
@@ -4398,7 +4399,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣٨-r537",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 539,
@@ -4406,7 +4407,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٣٩-r538",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 540,
@@ -4414,7 +4415,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٤٠-r539",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 541,
@@ -4422,7 +4423,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٤١-r540",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 542,
@@ -4430,7 +4431,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٤٢-r541",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 543,
@@ -4438,7 +4439,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٤٣-r542",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 544,
@@ -4446,7 +4447,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٤٤-r543",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 545,
@@ -4454,7 +4455,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٤٥-r544",
-   "coll": "same"
+   "coll": "ind"
   },
   {
    "n": 546,
@@ -4462,7 +4463,7 @@
    "note": "",
    "level": "both",
    "aid": "a٥٤٦-r545",
-   "coll": "same"
+   "coll": "ind"
   }
  ],
  "repealed": []

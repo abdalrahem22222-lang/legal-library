@@ -869,7 +869,7 @@
       if (statsEl && (S.collInd != null || S.collSame != null)) {
         var cp = document.createElement('p');
         cp.className = 'statsline';
-        cp.innerHTML = 'مقابَل بمصدر مستقل: <b>' + n(S.collInd || 0) + '</b> مادة · مقابَل بنسخة من نفس الناشر: <b>' + n(S.collSame || 0) + '</b> مادة';
+        cp.innerHTML = 'مقابَل على نسخة منشورة عند ناشر تاني: <b>' + n(S.collInd || 0) + '</b> مادة' + (S.collSame ? ' · مقابَل بنسخة من نفس الناشر: <b>' + n(S.collSame) + '</b> مادة' : '');
         statsEl.parentNode.insertBefore(cp, statsEl.nextSibling);
       }
       var listEl = document.getElementById('home-contents');
@@ -1014,7 +1014,7 @@
   }
 
   function artLevelLabel(d, a) {
-    if (a && a.level === 'both' && a.coll) return a.coll === 'same' ? 'مقابَل — نسخة تانية من نفس الناشر' : 'مقابَل — مصدر مستقل';
+    if (a && a.level === 'both' && a.coll) return a.coll === 'same' ? 'مقابَل — نسخة تانية من نفس الناشر' : 'مقابَل — نسخة من ناشر تاني';
     return levelLabel(d, a && a.level);
   }
 
@@ -2537,15 +2537,16 @@
     var _coll = (d && d.meta && d.meta.collation) || null;
     var _kind = '';
     if (_coll && (_coll.independent || _coll.same)) {
-      if (_coll.independent && _coll.same) _kind = ' — مستقل جزئيًا';
-      else if (_coll.independent) _kind = ' — مصدر مستقل';
+      var _pub = (_coll.publisher ? ' (' + _coll.publisher + ')' : '');
+      if (_coll.independent && _coll.same) _kind = ' — ناشر تاني' + _pub + ' جزئيًا';
+      else if (_coll.independent) _kind = ' — ناشر تاني' + _pub;
       else _kind = ' — نسخة تانية من نفس الناشر';
     }
     if (both > 0 && both === total) {
-      return '<a class="chip chip--ok" href="#sources" title="' + escapeHtml(_coll ? ('مستقل: ' + (_coll.independent || 0) + ' مادة · نفس الناشر: ' + (_coll.same || 0) + ' مادة') : '') + '">' + icon('check') + ' مقابَل' + _kind + ' — ' + cntAr(both, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</a>';
+      return '<a class="chip chip--ok" href="#sources" title="' + escapeHtml(_coll ? ('ناشر تاني: ' + (_coll.independent || 0) + ' مادة · نفس الناشر: ' + (_coll.same || 0) + ' مادة') : '') + '">' + icon('check') + ' مقابَل' + _kind + ' — ' + cntAr(both, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</a>';
     }
     if (both > 0) {
-      var _clab = (d && d.meta && d.meta.collation && (d.meta.collation.scanLabel || d.meta.collation.label)) || 'نسخة منشورة تانية';
+      var _clab = (d && d.meta && d.meta.collation && (d.meta.collation.scanLabel || d.meta.collation.label)) || 'نسخة منشورة عند ناشر تاني';
       return '<a class="chip chip--warn" href="#sources" title="جزء من المواد اتقابل على ' + _clab + '، والباقي لسه">مقابَل جزئيًا' + _kind + ' — ' + cntAr(both, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' من ' + cntAr(total, 'مادة', 'مادتين', 'مواد', 'مادة') + '</a>';
     }
     return '<span class="chip chip--warn" title="النص منقول من نسخة منشورة واحدة، ولم تكتمل مقابلته على نسخة ثانية">نسخة واحدة — لم تكتمل المقابلة</span>';
@@ -2600,7 +2601,7 @@
       });
       var _cc0 = (d.meta && d.meta.counts) || {};
       var _cl = (d.meta && d.meta.collation) || null;
-      var _clOn = (_cl && (_cl.scanLabel || _cl.label)) ? (_cl.scanLabel || _cl.label) : 'نسخة منشورة تانية';
+      var _clOn = (_cl && (_cl.scanLabel || _cl.label)) ? (_cl.scanLabel || _cl.label) : 'نسخة منشورة عند ناشر تاني';
       d.preamble = (_cc0.both
         ? 'نص المواد هنا منقول من نسخ منشورة، ومقابَل منها ' + toArabicDigits(_cc0.both) + ' مادة على ' + _clOn + '. تفاصيل المصادر والنسخة في صندوق «ملخص التحقق» تحت.'
         : 'نص المواد هنا منقول من نسخة منشورة واحدة، ولم تكتمل مقابلته على نسخة ثانية. تفاصيل المصادر والنسخة في صندوق «ملخص التحقق» تحت.');

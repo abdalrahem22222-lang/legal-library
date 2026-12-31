@@ -882,7 +882,7 @@ if (process.env.BUILD_OFFLINE === '1') {
   const bad = [];
   const appSrc = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'app.js'), 'utf8');
   const rdSrc = fs.readFileSync(path.join(ROOT, 'build', 'reader.js'), 'utf8');
-  const mApp = appSrc.match(/function levelLabel\(d, lv\) \{([\s\S]*?)\n  \}/);
+  const mApp = appSrc.match(/function levelLabel\(d, lv(?:, art)?\) \{([\s\S]*?)\n  \}/);
   const mRd = rdSrc.match(/function levelLabel\(l, lv\) \{([\s\S]*?)\n  \}/);
   if (!mApp) bad.push('app.js: levelLabel() not found (guard cannot run)');
   if (!mRd) bad.push('reader.js: levelLabel() not found (guard cannot run)');
@@ -1083,8 +1083,16 @@ laws.forEach((c) => {
   })();
   if (!explanationsShown) { console.error('EXPLANATIONS GUARD FAILED: عدد الشروح المعروضة طلع صفر'); process.exit(1); }
   const articlesShown = laws.reduce((t, l) => t + (l.articles || []).length, 0);
+  /* عدد المواد المتقابلة مقسومًا على نوع المقابلة: مصدر مستقل / نسخة من نفس الناشر */
+  let collInd = 0, collSame = 0;
+  laws.forEach((l) => (l.articles || []).forEach((a) => {
+    if (a.level !== 'both') return;
+    if (a.coll === 'same') collSame++; else collInd++;
+  }));
   const stats = {
     explanations: explanationsShown,
+    collInd: collInd,
+    collSame: collSame,
     laws: laws.length,
     lawsActive: laws.filter(isActive).length,
     lawsHistorical: laws.filter((l) => /ملغى/.test((l.meta && l.meta.status) || '')).length,
@@ -1123,6 +1131,8 @@ laws.forEach((c) => {
     .replace(/([٠-٩]+)( قانوناً بنصوصها)/g, () => arDigits(stats.laws) + ' قانوناً بنصوصها')
     .replace(/<b id="stat-articles">[٠-٩]+<\/b>/g, () => '<b id="stat-articles">' + arDigits(articlesShown) + '</b>')
     .replace(/<b id="stat-explain">[٠-٩]+<\/b>/g, () => '<b id="stat-explain">' + arDigits(explanationsShown) + '</b>')
+    .replace(/<b id="stat-coll-ind">[٠-٩]+<\/b>/g, () => '<b id="stat-coll-ind">' + arDigits(collInd) + '</b>')
+    .replace(/<b id="stat-coll-same">[٠-٩]+<\/b>/g, () => '<b id="stat-coll-same">' + arDigits(collSame) + '</b>')
     /* وصف الصفحات في الميتا: عدد الشروح = نفس الرقم المعروض */
     .replace(/و[٠-٩]+ شرحاً، ومصدر كل نص/g, () => 'و' + arDigits(explanationsShown) + ' شرحاً، ومصدر كل نص')
     .replace(/<b>[٠-٩]+<\/b> قانون · /g, () => '<b>' + arDigits(stats.laws) + '</b> قانون · ')

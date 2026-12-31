@@ -47,7 +47,13 @@
     "url": "https://lawhub.info/eg/?p=11732"
    }
   ],
-  "method": "نُقل النص من نسخة رقمية واحدة (مكتبة القوانين) معلَّمة بأنها وفق آخر تعديل في ٢٨ يوليه ٢٠٢٦، وطُوبق تاريخ آخر تعديل على نص القانون ١٥١ لسنة ٢٠٢٦ المنشور في الجريدة الرسمية (مصلحة الضرائب المصرية). عُزلت عناوين الكتب والأبواب الملتصقة بنهايات المواد إلى فصول، ونُقلت إشارات التعديل الواردة في آخر كل مادة إلى حاشيتها دون تفسير، والمواد التي يذكرها المصدر «ملغاة» نُقلت إلى النصوص الملغاة دون نص. وقُوبل جدول أسعار المادة (٨) على نص القانون ١٧٥ لسنة ٢٠٢٣ في الجريدة الرسمية (العدد ٤٣ مكرر «ج» في ٣٠ أكتوبر ٢٠٢٣)، وظهر اختلاف في شرائح الجدول (٣٠.٠٠٠/٤٥.٠٠٠ جنيه في النص الرسمي مقابل ٤٠.٠٠٠/٥٥.٠٠٠ في النسخة المنقولة)، فالمادة معلَّمة «محتاجة مراجعة بشرية» بدون شرح لحد ما تتقابل على نسخة رسمية محدثة."
+  "method": "نُقل النص من نسخة رقمية واحدة (مكتبة القوانين) معلَّمة بأنها وفق آخر تعديل في ٢٨ يوليه ٢٠٢٦، وطُوبق تاريخ آخر تعديل على نص القانون ١٥١ لسنة ٢٠٢٦ المنشور في الجريدة الرسمية (مصلحة الضرائب المصرية). عُزلت عناوين الكتب والأبواب الملتصقة بنهايات المواد إلى فصول، ونُقلت إشارات التعديل الواردة في آخر كل مادة إلى حاشيتها دون تفسير، والمواد التي يذكرها المصدر «ملغاة» نُقلت إلى النصوص الملغاة دون نص. وقُوبل جدول أسعار المادة (٨) على نص القانون ١٧٥ لسنة ٢٠٢٣ في الجريدة الرسمية (العدد ٤٣ مكرر «ج» في ٣٠ أكتوبر ٢٠٢٣)، وظهر اختلاف في شرائح الجدول (٣٠.٠٠٠/٤٥.٠٠٠ جنيه في النص الرسمي مقابل ٤٠.٠٠٠/٥٥.٠٠٠ في النسخة المنقولة)، فالمادة معلَّمة «محتاجة مراجعة بشرية» بدون شرح لحد ما تتقابل على نسخة رسمية محدثة.",
+  "collation": {
+   "independent": 62,
+   "same": 0,
+   "label": "مصدر مستقل"
+  },
+  "independent": "نعم — 62 مادة اتقابلت على نسخة منشورة من ناشر مختلف عن مصدر النقل."
  },
  "articles": [
   {
@@ -66,7 +72,8 @@
    "label": "",
    "aid": "it2",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 3,
@@ -75,7 +82,8 @@
    "label": "",
    "aid": "it3",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 4,
@@ -84,7 +92,8 @@
    "label": "",
    "aid": "it4",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 4,
@@ -93,7 +102,8 @@
    "label": "المادة 4 مكرر",
    "aid": "it4m",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 5,
@@ -147,7 +157,8 @@
    "label": "",
    "aid": "it11",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 12,
@@ -174,7 +185,8 @@
    "label": "",
    "aid": "it14",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 16,
@@ -201,7 +213,8 @@
    "label": "",
    "aid": "it19",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 20,
@@ -210,7 +223,8 @@
    "label": "",
    "aid": "it20",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 21,
@@ -228,7 +242,8 @@
    "label": "",
    "aid": "it22",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 23,
@@ -246,7 +261,8 @@
    "label": "",
    "aid": "it24",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 25,
@@ -264,7 +280,8 @@
    "label": "",
    "aid": "it26",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 27,
@@ -291,7 +308,8 @@
    "label": "",
    "aid": "it29",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 29,
@@ -300,7 +318,8 @@
    "label": "المادة 29 مكرر",
    "aid": "it29m",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 30,
@@ -345,7 +364,8 @@
    "label": "",
    "aid": "it34",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 35,
@@ -381,7 +401,8 @@
    "label": "",
    "aid": "it39",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 41,
@@ -417,7 +438,8 @@
    "label": "",
    "aid": "it45",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 46,
@@ -426,7 +448,8 @@
    "label": "",
    "aid": "it46",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 46,
@@ -435,7 +458,8 @@
    "label": "المادة 46 مكرر",
    "aid": "it46m",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 46,
@@ -444,7 +468,8 @@
    "label": "المادة 46 مكرر / ١",
    "aid": "it46m1",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 46,
@@ -453,7 +478,8 @@
    "label": "المادة 46 مكرر / ٢",
    "aid": "it46m2",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 46,
@@ -462,7 +488,8 @@
    "label": "المادة 46 مكرر / ٣",
    "aid": "it46m3",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 46,
@@ -471,7 +498,8 @@
    "label": "المادة 46 مكرر / ٤",
    "aid": "it46m4",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 46,
@@ -480,7 +508,8 @@
    "label": "المادة 46 مكرر / ٦",
    "aid": "it46m6",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 47,
@@ -489,7 +518,8 @@
    "label": "",
    "aid": "it47",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 48,
@@ -498,7 +528,8 @@
    "label": "",
    "aid": "it48",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 49,
@@ -507,7 +538,8 @@
    "label": "",
    "aid": "it49",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 50,
@@ -525,7 +557,8 @@
    "label": "",
    "aid": "it51",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 52,
@@ -552,7 +585,8 @@
    "label": "",
    "aid": "it54",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 55,
@@ -588,7 +622,8 @@
    "label": "",
    "aid": "it57",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 58,
@@ -606,7 +641,8 @@
    "label": "",
    "aid": "it59",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 59,
@@ -615,7 +651,8 @@
    "label": "المادة 59 مكرر",
    "aid": "it59m",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 59,
@@ -624,7 +661,8 @@
    "label": "المادة 59 مكرر / ١",
    "aid": "it59m1",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 59,
@@ -633,7 +671,8 @@
    "label": "المادة 59 مكرر / ٢",
    "aid": "it59m2",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 60,
@@ -651,7 +690,8 @@
    "label": "",
    "aid": "it61",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 62,
@@ -660,7 +700,8 @@
    "label": "",
    "aid": "it62",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 63,
@@ -669,7 +710,8 @@
    "label": "",
    "aid": "it63",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 64,
@@ -696,7 +738,8 @@
    "label": "",
    "aid": "it66",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 67,
@@ -705,7 +748,8 @@
    "label": "",
    "aid": "it67",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 68,
@@ -714,7 +758,8 @@
    "label": "",
    "aid": "it68",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 70,
@@ -741,7 +786,8 @@
    "label": "",
    "aid": "it72",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 72,
@@ -750,7 +796,8 @@
    "label": "المادة 72 مكرر",
    "aid": "it72m",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 73,
@@ -795,7 +842,8 @@
    "label": "",
    "aid": "it85",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 86,
@@ -804,7 +852,8 @@
    "label": "",
    "aid": "it86",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 87,
@@ -831,7 +880,8 @@
    "label": "",
    "aid": "it89",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 90,
@@ -840,7 +890,8 @@
    "label": "",
    "aid": "it90",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 91,
@@ -858,7 +909,8 @@
    "label": "",
    "aid": "it92",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 92,
@@ -867,7 +919,8 @@
    "label": "المادة 92 مكرر",
    "aid": "it92m",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 93,
@@ -885,7 +938,8 @@
    "label": "",
    "aid": "it94",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 95,
@@ -903,7 +957,8 @@
    "label": "",
    "aid": "it105",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 109,
@@ -912,7 +967,8 @@
    "label": "",
    "aid": "it109",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 110,
@@ -921,7 +977,8 @@
    "label": "",
    "aid": "it110",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 111,
@@ -948,7 +1005,8 @@
    "label": "",
    "aid": "it126",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 131,
@@ -957,7 +1015,8 @@
    "label": "",
    "aid": "it131",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 132,
@@ -966,7 +1025,8 @@
    "label": "",
    "aid": "it132",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 133,
@@ -975,7 +1035,8 @@
    "label": "",
    "aid": "it133",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 134,
@@ -984,7 +1045,8 @@
    "label": "",
    "aid": "it134",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 135,
@@ -993,7 +1055,8 @@
    "label": "",
    "aid": "it135",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 135,
@@ -1002,7 +1065,8 @@
    "label": "المادة 135 مكرر",
    "aid": "it135m",
    "dup": 1,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 137,
@@ -1011,7 +1075,8 @@
    "label": "",
    "aid": "it137",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 138,
@@ -1029,7 +1094,8 @@
    "label": "",
    "aid": "it139",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 147,
@@ -1056,7 +1122,8 @@
    "label": "",
    "aid": "it148",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   },
   {
    "n": 149,
@@ -1065,7 +1132,8 @@
    "label": "",
    "aid": "it149",
    "dup": 0,
-   "level": "both"
+   "level": "both",
+   "coll": "ind"
   }
  ],
  "chapters": [

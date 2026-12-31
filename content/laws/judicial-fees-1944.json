@@ -36,7 +36,7 @@
    "check": 0
   },
   "repealed": [],
-  "independent": "نعم — 39 مادة اتقابلت على نسخة منشورة من ناشر مختلف عن مصدر النقل.",
+  "independent": "لا — ٣٩ مادة اتقابلت على نسخة تانية منشورة عند lawhub.info، وهي مش ناشر مستقل عن نسخة النقل، فمش دليل استقلال كامل.",
   "forceDate": "",
   "dup_numbers": 2,
   "dup_extra_entries": 4,
@@ -83,9 +83,9 @@
    "note": "نص منشور ساري؛ لا دليل على إلغاء."
   },
   "collation": {
-   "independent": 39,
-   "same": 0,
-   "label": "مصدر مستقل"
+   "independent": 0,
+   "same": 39,
+   "label": "نسخة تانية من نفس الناشر"
   }
  },
  "articles": [
@@ -104,7 +104,7 @@
    "level": "both",
    "aid": "a٢",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 3,
@@ -169,7 +169,7 @@
    "level": "both",
    "aid": "a١٠",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 11,
@@ -194,7 +194,7 @@
    "level": "both",
    "aid": "a١٣",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 14,
@@ -219,7 +219,7 @@
    "level": "both",
    "aid": "a١٦",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 17,
@@ -228,7 +228,7 @@
    "level": "both",
    "aid": "a١٧",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 18,
@@ -237,7 +237,7 @@
    "level": "both",
    "aid": "a١٨",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 19,
@@ -256,7 +256,7 @@
    "label": "",
    "seq": 1,
    "of": 2,
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 20,
@@ -268,7 +268,7 @@
    "seq": 2,
    "of": 2,
    "label_dup": "المادة ٢٠ — نص ٢ من ٢",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 21,
@@ -293,7 +293,7 @@
    "level": "both",
    "aid": "a٢٣",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 24,
@@ -334,7 +334,7 @@
    "level": "both",
    "aid": "a٢٨",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 29,
@@ -351,7 +351,7 @@
    "level": "both",
    "aid": "a٣٠",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 31,
@@ -360,7 +360,7 @@
    "level": "both",
    "aid": "a٣١",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 32,
@@ -393,7 +393,7 @@
    "level": "both",
    "aid": "a٣٥",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 36,
@@ -434,7 +434,7 @@
    "level": "both",
    "aid": "a٤٠",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 41,
@@ -467,7 +467,7 @@
    "level": "both",
    "aid": "a٤٤",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 45,
@@ -484,7 +484,7 @@
    "level": "both",
    "aid": "a٤٦",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 47,
@@ -517,7 +517,7 @@
    "level": "both",
    "aid": "a٥٠",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 51,
@@ -526,7 +526,7 @@
    "level": "both",
    "aid": "a٥١",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 52,
@@ -535,7 +535,7 @@
    "level": "both",
    "aid": "a٥٢",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 53,
@@ -544,7 +544,7 @@
    "level": "both",
    "aid": "a٥٣",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 54,
@@ -561,7 +561,7 @@
    "level": "both",
    "aid": "a٥٥",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 56,
@@ -570,7 +570,7 @@
    "level": "both",
    "aid": "a٥٦",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 57,
@@ -579,7 +579,7 @@
    "level": "both",
    "aid": "a٥٧",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 58,
@@ -596,7 +596,7 @@
    "level": "both",
    "aid": "a٥٩",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 60,
@@ -613,7 +613,7 @@
    "level": "both",
    "aid": "a٦١",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 62,
@@ -622,7 +622,7 @@
    "level": "both",
    "aid": "a٦٢",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 63,
@@ -631,7 +631,7 @@
    "level": "both",
    "aid": "a٦٣",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 64,
@@ -640,7 +640,7 @@
    "level": "both",
    "aid": "a٦٤",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 65,
@@ -649,7 +649,7 @@
    "level": "both",
    "aid": "a٦٥",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 66,
@@ -660,7 +660,7 @@
    "label": "",
    "seq": 1,
    "of": 4,
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 66,
@@ -672,7 +672,7 @@
    "seq": 2,
    "of": 4,
    "label_dup": "المادة ٦٦ — نص ٢ من ٤",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 66,
@@ -684,7 +684,7 @@
    "seq": 3,
    "of": 4,
    "label_dup": "المادة ٦٦ — نص ٣ من ٤",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 66,
@@ -696,7 +696,7 @@
    "seq": 4,
    "of": 4,
    "label_dup": "المادة ٦٦ — نص ٤ من ٤",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 67,
@@ -705,7 +705,7 @@
    "level": "both",
    "aid": "a٦٧",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 68,
@@ -714,7 +714,7 @@
    "level": "both",
    "aid": "a٦٨",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 69,
@@ -723,7 +723,7 @@
    "level": "both",
    "aid": "a٦٩",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 70,
@@ -732,7 +732,7 @@
    "level": "both",
    "aid": "a٧٠",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 71,
@@ -741,7 +741,7 @@
    "level": "both",
    "aid": "a٧١",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 72,
@@ -806,7 +806,7 @@
    "level": "both",
    "aid": "a٧٩",
    "label": "",
-   "coll": "ind"
+   "coll": "same"
   }
  ],
  "repealed": [],

@@ -49,11 +49,11 @@
   ],
   "method": "نُقل النص من نسخة رقمية واحدة (مكتبة القوانين) معلَّمة بأنها وفق آخر تعديل في ٢٨ يوليه ٢٠٢٦، وطُوبق تاريخ آخر تعديل على نص القانون ١٥١ لسنة ٢٠٢٦ المنشور في الجريدة الرسمية (مصلحة الضرائب المصرية). عُزلت عناوين الكتب والأبواب الملتصقة بنهايات المواد إلى فصول، ونُقلت إشارات التعديل الواردة في آخر كل مادة إلى حاشيتها دون تفسير، والمواد التي يذكرها المصدر «ملغاة» نُقلت إلى النصوص الملغاة دون نص. وقُوبل جدول أسعار المادة (٨) على نص القانون ١٧٥ لسنة ٢٠٢٣ في الجريدة الرسمية (العدد ٤٣ مكرر «ج» في ٣٠ أكتوبر ٢٠٢٣)، وظهر اختلاف في شرائح الجدول (٣٠.٠٠٠/٤٥.٠٠٠ جنيه في النص الرسمي مقابل ٤٠.٠٠٠/٥٥.٠٠٠ في النسخة المنقولة)، فالمادة معلَّمة «محتاجة مراجعة بشرية» بدون شرح لحد ما تتقابل على نسخة رسمية محدثة.",
   "collation": {
-   "independent": 62,
-   "same": 0,
-   "label": "مصدر مستقل"
+   "independent": 0,
+   "same": 62,
+   "label": "نسخة تانية من نفس الناشر"
   },
-  "independent": "نعم — 62 مادة اتقابلت على نسخة منشورة من ناشر مختلف عن مصدر النقل."
+  "independent": "لا — ٦٢ مادة اتقابلت على نسخة تانية منشورة عند lawhub.info، وهي مش ناشر مستقل عن نسخة النقل، فمش دليل استقلال كامل."
  },
  "articles": [
   {
@@ -73,7 +73,7 @@
    "aid": "it2",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 3,
@@ -83,7 +83,7 @@
    "aid": "it3",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 4,
@@ -93,7 +93,7 @@
    "aid": "it4",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 4,
@@ -103,7 +103,7 @@
    "aid": "it4m",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 5,
@@ -158,7 +158,7 @@
    "aid": "it11",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 12,
@@ -186,7 +186,7 @@
    "aid": "it14",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 16,
@@ -214,7 +214,7 @@
    "aid": "it19",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 20,
@@ -224,7 +224,7 @@
    "aid": "it20",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 21,
@@ -243,7 +243,7 @@
    "aid": "it22",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 23,
@@ -262,7 +262,7 @@
    "aid": "it24",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 25,
@@ -281,7 +281,7 @@
    "aid": "it26",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 27,
@@ -309,7 +309,7 @@
    "aid": "it29",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 29,
@@ -319,7 +319,7 @@
    "aid": "it29m",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 30,
@@ -365,7 +365,7 @@
    "aid": "it34",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 35,
@@ -402,7 +402,7 @@
    "aid": "it39",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 41,
@@ -439,7 +439,7 @@
    "aid": "it45",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 46,
@@ -449,7 +449,7 @@
    "aid": "it46",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 46,
@@ -459,7 +459,7 @@
    "aid": "it46m",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 46,
@@ -469,7 +469,7 @@
    "aid": "it46m1",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 46,
@@ -479,7 +479,7 @@
    "aid": "it46m2",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 46,
@@ -489,7 +489,7 @@
    "aid": "it46m3",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 46,
@@ -499,7 +499,7 @@
    "aid": "it46m4",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 46,
@@ -509,7 +509,7 @@
    "aid": "it46m6",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 47,
@@ -519,7 +519,7 @@
    "aid": "it47",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 48,
@@ -529,7 +529,7 @@
    "aid": "it48",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 49,
@@ -539,7 +539,7 @@
    "aid": "it49",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 50,
@@ -558,7 +558,7 @@
    "aid": "it51",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 52,
@@ -586,7 +586,7 @@
    "aid": "it54",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 55,
@@ -623,7 +623,7 @@
    "aid": "it57",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 58,
@@ -642,7 +642,7 @@
    "aid": "it59",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 59,
@@ -652,7 +652,7 @@
    "aid": "it59m",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 59,
@@ -662,7 +662,7 @@
    "aid": "it59m1",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 59,
@@ -672,7 +672,7 @@
    "aid": "it59m2",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 60,
@@ -691,7 +691,7 @@
    "aid": "it61",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 62,
@@ -701,7 +701,7 @@
    "aid": "it62",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 63,
@@ -711,7 +711,7 @@
    "aid": "it63",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 64,
@@ -739,7 +739,7 @@
    "aid": "it66",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 67,
@@ -749,7 +749,7 @@
    "aid": "it67",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 68,
@@ -759,7 +759,7 @@
    "aid": "it68",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 70,
@@ -787,7 +787,7 @@
    "aid": "it72",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 72,
@@ -797,7 +797,7 @@
    "aid": "it72m",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 73,
@@ -843,7 +843,7 @@
    "aid": "it85",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 86,
@@ -853,7 +853,7 @@
    "aid": "it86",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 87,
@@ -881,7 +881,7 @@
    "aid": "it89",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 90,
@@ -891,7 +891,7 @@
    "aid": "it90",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 91,
@@ -910,7 +910,7 @@
    "aid": "it92",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 92,
@@ -920,7 +920,7 @@
    "aid": "it92m",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 93,
@@ -939,7 +939,7 @@
    "aid": "it94",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 95,
@@ -958,7 +958,7 @@
    "aid": "it105",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 109,
@@ -968,7 +968,7 @@
    "aid": "it109",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 110,
@@ -978,7 +978,7 @@
    "aid": "it110",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 111,
@@ -1006,7 +1006,7 @@
    "aid": "it126",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 131,
@@ -1016,7 +1016,7 @@
    "aid": "it131",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 132,
@@ -1026,7 +1026,7 @@
    "aid": "it132",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 133,
@@ -1036,7 +1036,7 @@
    "aid": "it133",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 134,
@@ -1046,7 +1046,7 @@
    "aid": "it134",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 135,
@@ -1056,7 +1056,7 @@
    "aid": "it135",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 135,
@@ -1066,7 +1066,7 @@
    "aid": "it135m",
    "dup": 1,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 137,
@@ -1076,7 +1076,7 @@
    "aid": "it137",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 138,
@@ -1095,7 +1095,7 @@
    "aid": "it139",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 147,
@@ -1123,7 +1123,7 @@
    "aid": "it148",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   },
   {
    "n": 149,
@@ -1133,7 +1133,7 @@
    "aid": "it149",
    "dup": 0,
    "level": "both",
-   "coll": "ind"
+   "coll": "same"
   }
  ],
  "chapters": [

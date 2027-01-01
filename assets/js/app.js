@@ -1132,12 +1132,12 @@
           (mm.forceDate ? '<div><dt>السريان</dt><dd>' + escapeHtml(mm.forceDate) + '</dd></div>' : '') +
           (mm.independent ? '<div><dt>استقلال المصادر</dt><dd>' + escapeHtml(mm.independent) + '</dd></div>' : '') +
         '</dl>' +
-        '<div class="vsum" style="--vsum-cols:' + (4 + ((cnt.ind || 0) ? 1 : 0)) + '">' +
+        '<div class="vsum" style="--vsum-cols:' + (((cnt.ind || 0) ? 1 : 0) + ((cnt.both || 0) ? 1 : 0) + ((cnt.current || 0) ? 1 : 0) + ((cnt.auto || 0) ? 1 : 0) + ((cnt.check || 0) ? 1 : 0)) + '">' +
           ((cnt.ind || 0) ? '<div class="vsum__item vsum__item--both"><b>' + toArabicDigits(cnt.ind || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'ind')) + '</span></div>' : '') +
-          '<div class="vsum__item vsum__item--both"><b>' + toArabicDigits(cnt.both || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'both')) + '</span></div>' +
-          '<div class="vsum__item vsum__item--current"><b>' + toArabicDigits(cnt.current || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'current')) + '</span></div>' +
-          '<div class="vsum__item vsum__item--auto"><b>' + toArabicDigits(cnt.auto || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'auto')) + '</span></div>' +
-          '<div class="vsum__item vsum__item--check"><b>' + toArabicDigits(cnt.check || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'check')) + '</span></div>' +
+          ((cnt.both || 0) ? '<div class="vsum__item vsum__item--both"><b>' + toArabicDigits(cnt.both || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'both')) + '</span></div>' : '') +
+          ((cnt.current || 0) ? '<div class="vsum__item vsum__item--current"><b>' + toArabicDigits(cnt.current || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'current')) + '</span></div>' : '') +
+          ((cnt.auto || 0) ? '<div class="vsum__item vsum__item--auto"><b>' + toArabicDigits(cnt.auto || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'auto')) + '</span></div>' : '') +
+          ((cnt.check || 0) ? '<div class="vsum__item vsum__item--check"><b>' + toArabicDigits(cnt.check || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'check')) + '</span></div>' : '') +
         '</div>' +
         '<ul class="vsum__legend">' + (function () {
           var items = [];

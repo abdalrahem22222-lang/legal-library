@@ -1123,7 +1123,7 @@
       html += '<div class="srcbox" id="sources">' +
         '<div class="srcbox__head">' +
           '<span class="srcbox__title">مصدر النص والنسخة — ملخص التحقق</span>' +
-          '<span class="status-pill status-pill--ok">' + ((cnt.both || 0) ? 'مقابَل على نسخ منشورة' : 'نص منقول') + '</span>' +
+          '<span class="status-pill status-pill--ok">' + (((cnt.both || 0) + (cnt.ind || 0)) ? 'مقابَل على نسخ منشورة' : 'نص منقول') + '</span>' +
         '</div>' +
         '<dl class="srcbox__meta">' +
           '<div><dt>النسخة</dt><dd>' + escapeHtml(mm.version) + '</dd></div>' +
@@ -1133,6 +1133,7 @@
           (mm.independent ? '<div><dt>استقلال المصادر</dt><dd>' + escapeHtml(mm.independent) + '</dd></div>' : '') +
         '</dl>' +
         '<div class="vsum">' +
+          ((cnt.ind || 0) ? '<div class="vsum__item vsum__item--both"><b>' + toArabicDigits(cnt.ind || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'ind')) + '</span></div>' : '') +
           '<div class="vsum__item vsum__item--both"><b>' + toArabicDigits(cnt.both || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'both')) + '</span></div>' +
           '<div class="vsum__item vsum__item--current"><b>' + toArabicDigits(cnt.current || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'current')) + '</span></div>' +
           '<div class="vsum__item vsum__item--auto"><b>' + toArabicDigits(cnt.auto || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'auto')) + '</span></div>' +
@@ -1140,6 +1141,7 @@
         '</div>' +
         '<ul class="vsum__legend">' + (function () {
           var items = [];
+          if ((cnt.ind || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'ind')) + ':</b> نص المادة نقل من النسخة المنشورة، ثم قوبل مادة بمادة على نسخة منشورة عند ناشر مستقل، فلم يظهر أي فرق في المتن.');
           if ((cnt.both || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'both')) + ':</b> نص المادة نقل من النسخة المنشورة، ثم قوبل مادة بمادة مع ' + escapeHtml((d && d.meta && d.meta.collation && (d.meta.collation.scanLabel || d.meta.collation.label)) || 'نسخة منشورة تانية') + '، فلم يظهر فرق في المتن.');
           if ((cnt.current || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'current')) + ':</b> نص المادة منقول من نسخة منشورة واحدة، ولم تكتمل مقابلته على نسخة ثانية. ويظل النص منقولًا لا مكتوبًا.');
           if ((cnt.auto || 0) > 0) items.push('<b>' + escapeHtml(levelLabel(d, 'auto')) + ':</b> النص قوبل آليًا والمقابلة لم تكتمل، فيُقرأ مع هذا التنبيه.');
@@ -2527,7 +2529,8 @@
   /* شيب المستوى بيتولد من عدّ المواد الفعلي — مش من وجود مفتاح في meta.levels */
   function levelChip(d) {
     var c = (d && d.meta && d.meta.counts) || {};
-    var both = c.both || 0, cur = c.current || 0, auto = c.auto || 0, chk = c.check || 0;
+    var ind = c.ind || 0;
+    var both = (c.both || 0) + ind, cur = c.current || 0, auto = c.auto || 0, chk = c.check || 0;
     var total = both + cur + auto + chk;
     /* حماية: البسط مينفعش يبقى أكبر من المقام. لو حصل، بنوقّف الشيب على الحياد ونسجّل خطأ */
     if (both > total) {
@@ -2554,6 +2557,7 @@
 
   function levelLabel(d, lv) {
     if (lv === 'auto') return 'مطابقة نصية — تحتاج مراجعة';
+    if (lv === 'ind') return 'مقابَل على مصدر مستقل — لا فروق في المتن';
     var lvls = (d && d.meta && d.meta.levels) || {};
     if (lvls[lv]) return lvls[lv];
     if (lv === 'repealed') return 'ملغاة';
@@ -2608,7 +2612,7 @@
       if (d.meta) {
         d.meta.total = d.articles.length;
         if (!d.meta.counts) {
-          var cc = { both: 0, auto: 0, current: 0, check: 0 };
+          var cc = { ind: 0, both: 0, auto: 0, current: 0, check: 0 };
           d.articles.forEach(function (a) { cc[a.level || 'current'] = (cc[a.level || 'current'] || 0) + 1; });
           d.meta.counts = cc;
         }

@@ -54,19 +54,27 @@
   "sources": [
    {
     "label": "مكتبة القوانين — نص قانون العقوبات ٥٨ لسنة ١٩٣٧ (وفق آخر تعديل ٢٠٢٣)",
-    "url": "https://alhasswalawfirm.com/law-library/law-58-1937"
+    "url": "https://alhasswalawfirm.com/law-library/law-58-1937",
+    "publisher": "مؤسسة المستشار عاطف الحصوة — مكتبة القوانين",
+    "independence": "مش ثابت — دي النسخة اللي نُقل منها النص في معظم القوانين، فمش مستقلة عنه"
    },
    {
     "label": "نسخة PDF لنفس القانون من نفس المكتبة (نسخة ثانية من المكتبة نفسها)",
-    "url": "https://alhasswalawfirm.com/uploads/files/581937-1788831615343-760524606.pdf"
+    "url": "https://alhasswalawfirm.com/uploads/files/581937-1788831615343-760524606.pdf",
+    "publisher": "مؤسسة المستشار عاطف الحصوة — مكتبة القوانين",
+    "independence": "مش ثابت — دي النسخة اللي نُقل منها النص في معظم القوانين، فمش مستقلة عنه"
    },
    {
     "label": "lawhub.info — نص قانون العقوبات ٥٨/١٩٣٧ — نسخة منشورة تانية استُخدمت في المقابلة",
-    "url": "https://lawhub.info/eg/?p=11750"
+    "url": "https://lawhub.info/eg/?p=11750",
+    "publisher": "مركز القانون (lawhub.info)",
+    "independence": "مش ثابت — ناشر تجاري، ومصدر نسخته غير معلن"
    },
    {
     "label": "UNODC — مكتب الأمم المتحدة المعني بالمخدرات والجريمة (SHERLOC): نص قانون العقوبات ٥٨/١٩٣٧ بالعربية (نسخة منشورة مستقلة، عليها تمت المقابلة)",
-    "url": "https://sherloc.unodc.org/cld/uploads/res/document/egy/1937/criminal-code-of-egypt-arabic_html/Egypt_Criminal_Code_Arabic.pdf"
+    "url": "https://sherloc.unodc.org/cld/uploads/res/document/egy/1937/criminal-code-of-egypt-arabic_html/Egypt_Criminal_Code_Arabic.pdf",
+    "publisher": "مكتب الأمم المتحدة المعني بالمخدرات والجريمة (UNODC — SHERLOC)",
+    "independence": "مستقل — قاعدة قانونية تابعة للأمم المتحدة، النص منشور فيها بالعربية"
    }
   ],
   "method": "النص الأساسي من نسخة مكتبة القوانين (٥٣٨ مادة، ٣٩٥ رقمًا مع مواد مكرّرة). وقوبلت كل مادة نصًا مع ملف PDF المنشور للمكتبة نفسها: المواد المتطابقة معلَّمة «نُقلت من نسخة منشورة واحدة»، والمواد غير المتطابقة معلَّمة «مراجعة». والمواد التي ورد في المصدر أنها «ملغاة» أو «قضي بعدم دستوريتها» نُقلت إلى قسم المواد الملغاة، ولا تُحتسب في النص الساري. ولم تُكتب أي مادة من الذاكرة.",

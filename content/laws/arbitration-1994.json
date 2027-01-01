@@ -29,15 +29,21 @@
   "sources": [
    {
     "label": "مكتبة القوانين — نص القانون ٢٧ لسنة ١٩٩٤ (نُقل منه النص)",
-    "url": "https://alhasswalawfirm.com/law-library/law-27-1994"
+    "url": "https://alhasswalawfirm.com/law-library/law-27-1994",
+    "publisher": "مؤسسة المستشار عاطف الحصوة — مكتبة القوانين",
+    "independence": "مش ثابت — دي النسخة اللي نُقل منها النص في معظم القوانين، فمش مستقلة عنه"
    },
    {
     "label": "المركز القاهرة الإقليمي للتحكيم التجاري الدولي — قانون التحكيم وفقًا لآخر التعديلات (٢٠٢١)",
-    "url": "https://crcica.org/wp-content/uploads/text/ArbitrationRefrenceLaw271994update2021AR.pdf"
+    "url": "https://crcica.org/wp-content/uploads/text/ArbitrationRefrenceLaw271994update2021AR.pdf",
+    "publisher": "المركز القاهرة الإقليمي للتحكيم التجاري الدولي",
+    "independence": "مش ثابت — لم تُستخدم للمقابلة، ومصدر نسخته غير معلن"
    },
    {
     "label": "lawhub.info — نص قانون التحكيم ٢٧/١٩٩٤ — نسخة منشورة تانية استُخدمت في المقابلة",
-    "url": "https://lawhub.info/eg/?p=11708"
+    "url": "https://lawhub.info/eg/?p=11708",
+    "publisher": "مركز القانون (lawhub.info)",
+    "independence": "مش ثابت — ناشر تجاري، ومصدر نسخته غير معلن"
    }
   ],
   "issuanceArticles": 4,

@@ -27,23 +27,33 @@
   "sources": [
    {
     "label": "مكتبة القوانين — نص القانون ٧٢ لسنة ٢٠١٧",
-    "url": "https://alhasswalawfirm.com/law-library/law-72-2017"
+    "url": "https://alhasswalawfirm.com/law-library/law-72-2017",
+    "publisher": "مؤسسة المستشار عاطف الحصوة — مكتبة القوانين",
+    "independence": "مش ثابت — دي النسخة اللي نُقل منها النص في معظم القوانين، فمش مستقلة عنه"
    },
    {
     "label": "الهيئة العامة للاستثمار — نص قانون الاستثمار ٧٢ لسنة ٢٠١٧ (دليل السريان)",
-    "url": "https://gafiadmin.gafi.gov.eg/media/p5edrscs/investmentlaw72_ar-final.pdf"
+    "url": "https://gafiadmin.gafi.gov.eg/media/p5edrscs/investmentlaw72_ar-final.pdf",
+    "publisher": "الهيئة العامة للاستثمار والمناطق الحرة",
+    "independence": "مستقل — جهة حكومية"
    },
    {
     "label": "الجريدة الرسمية — القانون ١٦٠ لسنة ٢٠٢٣ بتعديل بعض أحكام قانون الاستثمار (ج.ر ٢٩ مكرر، ٢٥ يوليو ٢٠٢٣)",
-    "url": "https://faolex.fao.org/docs/pdf/egy220101.pdf"
+    "url": "https://faolex.fao.org/docs/pdf/egy220101.pdf",
+    "publisher": "منظمة الأغذية والزراعة للأمم المتحدة (FAOLEX)",
+    "independence": "مستقل — منظمة دولية تنشر النص في قاعدتها الرسمية، ومصدرها غير النسخ التجارية المصرية"
    },
    {
     "label": "الهيئة العامة للاستثمار — دليل حوافز الاستثمار في مصر (سبتمبر ٢٠٢٥)",
-    "url": "https://gafiadmin.gafi.gov.eg/media/tswbn3ri/ar-investment-incentives-update-9-2025-1.pdf"
+    "url": "https://gafiadmin.gafi.gov.eg/media/tswbn3ri/ar-investment-incentives-update-9-2025-1.pdf",
+    "publisher": "الهيئة العامة للاستثمار والمناطق الحرة",
+    "independence": "مستقل — جهة حكومية"
    },
    {
     "label": "lawhub.info — نص قانون الاستثمار ٧٢/٢٠١٧ — نسخة منشورة تانية استُخدمت في المقابلة",
-    "url": "https://lawhub.info/eg/?p=11458"
+    "url": "https://lawhub.info/eg/?p=11458",
+    "publisher": "مركز القانون (lawhub.info)",
+    "independence": "مش ثابت — ناشر تجاري، ومصدر نسخته غير معلن"
    }
   ],
   "issuanceArticles": 10,

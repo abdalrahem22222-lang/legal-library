@@ -45,7 +45,9 @@
   "sources": [
    {
     "label": "lawhub.info — نص قانون مجلس الدولة ٤٧/١٩٧٢ — نسخة منشورة تانية استُخدمت في المقابلة",
-    "url": "https://lawhub.info/eg/?p=11397"
+    "url": "https://lawhub.info/eg/?p=11397",
+    "publisher": "مركز القانون (lawhub.info)",
+    "independence": "مش ثابت — ناشر تجاري، ومصدر نسخته غير معلن"
    }
   ],
   "collation": {

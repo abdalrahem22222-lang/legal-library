@@ -53,15 +53,21 @@
   "sources": [
    {
     "label": "مكتبة القوانين — نص قانون الإجراءات الجنائية ١٥٠ لسنة ١٩٥٠",
-    "url": "https://alhasswalawfirm.com/law-library/law-150-1950"
+    "url": "https://alhasswalawfirm.com/law-library/law-150-1950",
+    "publisher": "مؤسسة المستشار عاطف الحصوة — مكتبة القوانين",
+    "independence": "مش ثابت — دي النسخة اللي نُقل منها النص في معظم القوانين، فمش مستقلة عنه"
    },
    {
     "label": "نسخة PDF لنفس القانون من نفس المكتبة (نسخة ثانية من المكتبة نفسها)",
-    "url": "https://alhasswalawfirm.com/uploads/files/1501950-1788831619834-5385881.pdf"
+    "url": "https://alhasswalawfirm.com/uploads/files/1501950-1788831619834-5385881.pdf",
+    "publisher": "مؤسسة المستشار عاطف الحصوة — مكتبة القوانين",
+    "independence": "مش ثابت — دي النسخة اللي نُقل منها النص في معظم القوانين، فمش مستقلة عنه"
    },
    {
     "label": "lawhub.info — نص قانون الإجراءات الجنائية ١٥٠/١٩٥٠ — نسخة منشورة تانية استُخدمت في المقابلة",
-    "url": "https://lawhub.info/eg/?p=11570"
+    "url": "https://lawhub.info/eg/?p=11570",
+    "publisher": "مركز القانون (lawhub.info)",
+    "independence": "مش ثابت — ناشر تجاري، ومصدر نسخته غير معلن"
    }
   ],
   "gaps": [

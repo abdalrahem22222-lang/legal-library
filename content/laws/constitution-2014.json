@@ -62,19 +62,27 @@
   "sources": [
    {
     "label": "Constitute Project — نص دستور مصر ٢٠١٩ بالعربية (نقل رقمي)",
-    "url": "https://www.constituteproject.org/constitution/Egypt_2019?lang=ar"
+    "url": "https://www.constituteproject.org/constitution/Egypt_2019?lang=ar",
+    "publisher": "Constitute Project",
+    "independence": "مش ثابت — مشروع غير حكومي، ومصدر نقلته غير معلن"
    },
    {
     "label": "الهيئة الوطنية للانتخابات (elections.eg) — النسخة الرسمية المدمجة ٢٠١٩ (PDF)",
-    "url": "https://www.elections.eg/images/pdfs/laws/Constitution_2014.pdf"
+    "url": "https://www.elections.eg/images/pdfs/laws/Constitution_2014.pdf",
+    "publisher": "الهيئة الوطنية للانتخابات",
+    "independence": "مستقل — جهة حكومية"
    },
    {
     "label": "وزارة التضامن الاجتماعي (moss.gov.eg) — نسخة دستور ٢٠١٤ الأصلية (PDF)",
-    "url": "https://moss.gov.eg/media/jxearltm/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-2014.pdf"
+    "url": "https://moss.gov.eg/media/jxearltm/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-2014.pdf",
+    "publisher": "وزارة التضامن الاجتماعي",
+    "independence": "مستقل — جهة حكومية"
    },
    {
     "label": "lawhub.info — نص دستور ٢٠١٤ المعدّل ٢٠١٩ — نسخة منشورة تانية استُخدمت في المقابلة",
-    "url": "https://lawhub.info/eg/?p=12186"
+    "url": "https://lawhub.info/eg/?p=12186",
+    "publisher": "مركز القانون (lawhub.info)",
+    "independence": "مش ثابت — ناشر تجاري، ومصدر نسخته غير معلن"
    }
   ],
   "method": "النص الأساسي مأخوذ من نقل رقمي منشور، وقوبلت كل مادة نصًا مع ملف الهيئة الوطنية للانتخابات الرسمي للنسخة المدمجة ٢٠١٩. والمقارنة على مستوى الكلمات لا الحروف، فقد توجد فروق طباعة بسيطة. ولم تُكتب أي مادة من الذاكرة.",

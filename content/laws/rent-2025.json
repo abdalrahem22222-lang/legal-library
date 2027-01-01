@@ -35,11 +35,15 @@
   "sources": [
    {
     "label": "الجريدة الرسمية — العدد ٣١ مكرر في ٤ أغسطس ٢٠٢٥ (نُقل منه النص)",
-    "url": "https://projects.sharkia.gov.eg/legislations/file/171"
+    "url": "https://projects.sharkia.gov.eg/legislations/file/171",
+    "publisher": "محافظة الشرقية — نشر الجريدة الرسمية",
+    "independence": "مستقل — جهة حكومية"
    },
    {
     "label": "lawhub.info — نص القانون ١٦٤/٢٠٢٥ (إيجار الأماكن) — نسخة منشورة تانية استُخدمت في المقابلة",
-    "url": "https://lawhub.info/eg/?p=15367"
+    "url": "https://lawhub.info/eg/?p=15367",
+    "publisher": "مركز القانون (lawhub.info)",
+    "independence": "مش ثابت — ناشر تجاري، ومصدر نسخته غير معلن"
    }
   ],
   "method": "نُقل نص المواد العشر من صورة الجريدة الرسمية صفحة بصفحة، وقوبل على طبقة النص في الملف نفسه.",

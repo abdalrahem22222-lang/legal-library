@@ -87,23 +87,33 @@
   "sources": [
    {
     "label": "الوقائع المصرية، العدد ٩٢، ١٢ أغسطس ١٩٤٣ (صورة العدد)",
-    "url": "https://manshurat.org/sites/default/files/docs/pdf/014199.pdf"
+    "url": "https://manshurat.org/sites/default/files/docs/pdf/014199.pdf",
+    "publisher": "منشورات قانونية (manshurat.org)",
+    "independence": "مش ثابت — ناشر خاص يعيد نشر صور الجريدة الرسمية"
    },
    {
     "label": "الجريدة الرسمية، العدد ٥٢ مكرر (أ)، ٣٠ ديسمبر ٢٠١٧ (صورة قانون ٢١٩ لسنة ٢٠١٧)",
-    "url": "https://manshurat.org/sites/default/files/219-2017.pdf"
+    "url": "https://manshurat.org/sites/default/files/219-2017.pdf",
+    "publisher": "منشورات قانونية (manshurat.org)",
+    "independence": "مش ثابت — ناشر خاص يعيد نشر صور الجريدة الرسمية"
    },
    {
     "label": "مكتبة القوانين — نص قانون المواريث ٧٧ لسنة ١٩٤٣ (وفق تعديل ٢٠١٧)",
-    "url": "https://alhasswalawfirm.com/law-library/law-77-1943"
+    "url": "https://alhasswalawfirm.com/law-library/law-77-1943",
+    "publisher": "مؤسسة المستشار عاطف الحصوة — مكتبة القوانين",
+    "independence": "مش ثابت — دي النسخة اللي نُقل منها النص في معظم القوانين، فمش مستقلة عنه"
    },
    {
     "label": "منشورات قانونية — صفحة القانون رقم ٧٧ لسنة ١٩٤٣",
-    "url": "https://manshurat.org/node/12494"
+    "url": "https://manshurat.org/node/12494",
+    "publisher": "منشورات قانونية (manshurat.org)",
+    "independence": "مش ثابت — ناشر خاص يعيد نشر صور الجريدة الرسمية"
    },
    {
     "label": "lawhub.info — نص قانون المواريث ٧٧/١٩٤٣ — نسخة منشورة تانية استُخدمت في المقابلة",
-    "url": "https://lawhub.info/eg/?p=11346"
+    "url": "https://lawhub.info/eg/?p=11346",
+    "publisher": "مركز القانون (lawhub.info)",
+    "independence": "مش ثابت — ناشر تجاري، ومصدر نسخته غير معلن"
    }
   ],
   "method": "أُعدت نسخة العرض من النص المنشور معدلاً حتى ٣٠ ديسمبر ٢٠١٧. قوبلت أحكام المواد ١١ و١٣ و١٥ و٢٢ بنصها في الوقائع المصرية، العدد ٩٢، ص١٩–٢٠. وتبيّن من نص التعديل المنشور في الجريدة الرسمية أن قانون ٢١٩ لسنة ٢٠١٧ أضاف المادة ٤٩ ولم يعدل قواعد الأنصبة. مستوى المقابلة مبيّن مع كل مادة.",

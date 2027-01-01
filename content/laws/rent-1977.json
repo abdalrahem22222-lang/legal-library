@@ -29,19 +29,27 @@
   "sources": [
    {
     "label": "مكتبة القوانين — نص القانون ٤٩ لسنة ١٩٧٧ (نُقل منه النص)",
-    "url": "https://alhasswalawfirm.com/law-library/law-49-1977"
+    "url": "https://alhasswalawfirm.com/law-library/law-49-1977",
+    "publisher": "مؤسسة المستشار عاطف الحصوة — مكتبة القوانين",
+    "independence": "مش ثابت — دي النسخة اللي نُقل منها النص في معظم القوانين، فمش مستقلة عنه"
    },
    {
     "label": "الجريدة الرسمية — القانون ١٦٤ لسنة ٢٠٢٥ (دليل السريان)",
-    "url": "https://projects.sharkia.gov.eg/legislations/file/171"
+    "url": "https://projects.sharkia.gov.eg/legislations/file/171",
+    "publisher": "محافظة الشرقية — نشر الجريدة الرسمية",
+    "independence": "مستقل — جهة حكومية"
    },
    {
     "label": "المحكمة الدستورية العليا — حكم القضية ١١٦ لسنة ٢٢ قضائية «دستورية» بجلسة ٦ مايو ٢٠١٧ (نص المادة ٤٣ ودليل عدم دستوريتها)",
-    "url": "https://www.sccourt.gov.eg/DjangoPortalResources/Rules_Html/8672_22_116_1_2.html"
+    "url": "https://www.sccourt.gov.eg/DjangoPortalResources/Rules_Html/8672_22_116_1_2.html",
+    "publisher": "المحكمة الدستورية العليا",
+    "independence": "مستقل — جهة حكومية"
    },
    {
     "label": "lawhub.info — نص قانون ٤٩/١٩٧٧ (تأجير الأماكن) — نسخة منشورة تانية استُخدمت في المقابلة",
-    "url": "https://lawhub.info/eg/?p=11472"
+    "url": "https://lawhub.info/eg/?p=11472",
+    "publisher": "مركز القانون (lawhub.info)",
+    "independence": "مش ثابت — ناشر تجاري، ومصدر نسخته غير معلن"
    }
   ],
   "method": "نُقل النص من نسخة رقمية واحدة، ونُقلت إشارات التعديل في آخر كل مادة إلى حاشيتها دون تفسير، وحاشية المصدر في آخر القانون نُقلت لحاشية المادة الأخيرة، وعُزلت عناوين الأبواب الملتصقة بنهايات المواد إلى فصول.",

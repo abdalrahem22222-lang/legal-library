@@ -2545,6 +2545,7 @@
       else if (_coll.independent) _kind = ' — ناشر تاني' + _pub;
       else _kind = ' — نسخة تانية من نفس الناشر';
     }
+    if (ind > 0) _kind = ' — منها ' + toArabicDigits(ind) + ' على مصدر مستقل';
     if (both > 0 && both === total) {
       return '<a class="chip chip--ok" href="#sources" title="' + escapeHtml(_coll ? ('ناشر تاني: ' + (_coll.independent || 0) + ' مادة · نفس الناشر: ' + (_coll.same || 0) + ' مادة') : '') + '">' + icon('check') + ' مقابَل' + _kind + ' — ' + cntAr(both, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + '</a>';
     }

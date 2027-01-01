@@ -943,7 +943,7 @@ body.text-only .explain{display:none}
 
 /* ================= Verified law: summary + index grid ================= */
 .vsum{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0 0}
-@media (min-width:600px){.vsum{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media (min-width:600px){.vsum{grid-template-columns:repeat(var(--vsum-cols,3),minmax(0,1fr))}}
 .vsum__item{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--card)}
 .vsum__item b{display:block;font-family:var(--font-head);font-size:18px;line-height:1.2}
 .vsum__item span{font-size:11.5px;color:var(--ink-3);line-height:1.6;display:block;margin-top:2px}

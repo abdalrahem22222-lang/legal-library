@@ -1132,7 +1132,7 @@
           (mm.forceDate ? '<div><dt>السريان</dt><dd>' + escapeHtml(mm.forceDate) + '</dd></div>' : '') +
           (mm.independent ? '<div><dt>استقلال المصادر</dt><dd>' + escapeHtml(mm.independent) + '</dd></div>' : '') +
         '</dl>' +
-        '<div class="vsum">' +
+        '<div class="vsum" style="--vsum-cols:' + (4 + ((cnt.ind || 0) ? 1 : 0)) + '">' +
           ((cnt.ind || 0) ? '<div class="vsum__item vsum__item--both"><b>' + toArabicDigits(cnt.ind || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'ind')) + '</span></div>' : '') +
           '<div class="vsum__item vsum__item--both"><b>' + toArabicDigits(cnt.both || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'both')) + '</span></div>' +
           '<div class="vsum__item vsum__item--current"><b>' + toArabicDigits(cnt.current || 0) + '</b><span>' + escapeHtml(levelLabel(d, 'current')) + '</span></div>' +
